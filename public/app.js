@@ -48,6 +48,8 @@ const games = [
 ];
 
 const home = document.querySelector("#home");
+const brand = document.querySelector(".brand");
+const backButton = document.querySelector("#back-button");
 const playArea = document.querySelector("#play-area");
 const board = document.querySelector("#board");
 const soundToggle = document.querySelector("#sound-toggle");
@@ -279,7 +281,7 @@ function showFinish() {
     startGame(game);
     readPrompt();
   });
-  board.querySelector("#game-title").focus();
+  board.querySelector("#game-title").focus({ preventScroll: true });
   if (game.rex) {
     playRexVoice("all-done");
   } else {
@@ -300,6 +302,8 @@ function route(playOnEntry = false) {
   const returning = !playArea.hidden && !entry;
   stopSound();
   playArea.hidden = !entry;
+  backButton.hidden = !entry;
+  brand.hidden = Boolean(entry);
   home.hidden = Boolean(entry);
   if (entry) {
     startGame(entry);
@@ -313,7 +317,7 @@ function route(playOnEntry = false) {
   }
 }
 
-document.querySelector("#back-button").addEventListener("click", () => { location.hash = "games"; });
+backButton.addEventListener("click", () => { location.hash = "games"; });
 window.addEventListener("hashchange", () => route());
 route();
 

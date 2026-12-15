@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `attizi:${scope.pathname}:`;
-const appCache = `${cachePrefix}v10`;
+const appCache = `${cachePrefix}v11`;
 const files = [
   "./", "./index.html", "./styles.css", "./app.js", "./rex.js", "./manifest.webmanifest",
   "./assets/attizi.png", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/maskable-512.png",

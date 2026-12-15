@@ -24,7 +24,7 @@ export function renderRexRound(board, {
         <span class="rex-mouth" aria-hidden="true"></span>
       </div>
     </div>
-    <p class="rex-tray-label" id="rex-tray-label">Tap a nugget to feed Rex</p>
+    <p class="rex-tray-label" id="rex-tray-label">Tap a nugget or swipe it up</p>
     <div class="rex-tray" role="group" aria-labelledby="rex-tray-label"></div>
     <span class="nugget rex-flying" hidden aria-hidden="true"></span>`;
 
@@ -95,7 +95,9 @@ export function renderRexRound(board, {
     button.setAttribute("aria-label", `Feed Rex the ${option.label.toLowerCase()} nugget`);
     button.style.setProperty("--nugget-color", option.color);
     button.innerHTML = `<span class="nugget" aria-hidden="true"></span><span>${option.label}</span>`;
-    button.addEventListener("click", () => {
+    let swipeStart;
+
+    function feed() {
       if (feeding) return;
       setFeeding(true);
       button.dataset.feeding = "";
@@ -117,6 +119,22 @@ export function renderRexRound(board, {
       const arc = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2 - piece.width / 2, -18, 0.77];
       moveNugget([from, arc, to], 410);
       timer = setTimeout(() => react(correct, button, from, to, piece.width), 400);
+    }
+
+    button.addEventListener("click", feed);
+    button.addEventListener("pointerdown", (event) => {
+      if (feeding || !event.isPrimary || event.pointerType === "mouse") return;
+      swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    });
+    button.addEventListener("pointerup", (event) => {
+      if (swipeStart?.id !== event.pointerId) return;
+      const rise = swipeStart.y - event.clientY;
+      const sideways = Math.abs(swipeStart.x - event.clientX);
+      swipeStart = undefined;
+      if (rise >= 24 && rise >= sideways * 0.45) feed();
+    });
+    button.addEventListener("pointercancel", (event) => {
+      if (swipeStart?.id === event.pointerId) swipeStart = undefined;
     });
     tray.append(button);
   }
