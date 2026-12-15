@@ -40,3 +40,7 @@ A three-pose sprite strip for a toddler game, on genuine transparent background.
 </details>
 
 Fredoka and Nunito are bundled under the SIL Open Font License. [Fredoka license](public/assets/fredoka-OFL.txt) · [Nunito license](public/assets/nunito-OFL.txt)
+
+## License
+
+Attizi’s source code is available under the [MIT License](LICENSE).

@@ -23,8 +23,10 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
-      - name: Version the offline cache
-        run: sed -i -E "s/cachePrefix}v[0-9]+/cachePrefix}${GITHUB_SHA}/" public/sw.js
+      - name: Prepare site files
+        run: |
+          sed -i -E "s/cachePrefix}v[0-9]+/cachePrefix}${GITHUB_SHA}/" public/sw.js
+          cp LICENSE public/LICENSE
       - uses: actions/upload-pages-artifact@v4
         with:
           path: public
