@@ -54,6 +54,7 @@ const playArea = document.querySelector("#play-area");
 const board = document.querySelector("#board");
 const soundToggle = document.querySelector("#sound-toggle");
 const installButton = document.querySelector("#install-button");
+const installDialog = document.querySelector("#install-dialog");
 const dialog = document.querySelector("#grownups-dialog");
 const rexVoice = new Audio();
 rexVoice.crossOrigin = "anonymous";
@@ -66,6 +67,7 @@ let promptClip;
 let audioContext;
 let activeNotes = [];
 let installPrompt;
+let installed = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
 let lastGameLink;
 let disposeRound;
 
@@ -297,6 +299,10 @@ function startGame(entry) {
   showRound();
 }
 
+function updateInstallButton() {
+  installButton.hidden = home.hidden || installed;
+}
+
 function route(playOnEntry = false) {
   const entry = games.find(({ id }) => location.hash === `#play-${id}`);
   const returning = !playArea.hidden && !entry;
@@ -305,6 +311,7 @@ function route(playOnEntry = false) {
   backButton.hidden = !entry;
   brand.hidden = Boolean(entry);
   home.hidden = Boolean(entry);
+  updateInstallButton();
   if (entry) {
     startGame(entry);
     window.scrollTo(0, 0);
@@ -321,20 +328,30 @@ backButton.addEventListener("click", () => { location.hash = "games"; });
 window.addEventListener("hashchange", () => route());
 route();
 
+window.addEventListener("gesturestart", (event) => {
+  if (!playArea.hidden) event.preventDefault();
+}, { passive: false });
+
 document.querySelector("#grownups").addEventListener("click", () => dialog.showModal());
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   installPrompt = event;
-  installButton.hidden = false;
+  updateInstallButton();
 });
 installButton.addEventListener("click", async () => {
-  if (!installPrompt) return;
+  if (!installPrompt) {
+    installDialog.showModal();
+    return;
+  }
   const pendingPrompt = installPrompt;
   installPrompt = undefined;
-  installButton.hidden = true;
+  updateInstallButton();
   await pendingPrompt.prompt();
 });
-window.addEventListener("appinstalled", () => { installButton.hidden = true; });
+window.addEventListener("appinstalled", () => {
+  installed = true;
+  updateInstallButton();
+});
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch((error) => {

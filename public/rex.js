@@ -39,9 +39,16 @@ export function renderRexRound(board, {
   let flight;
   let timer;
   let feeding = false;
+  let swipeStart;
 
   updatePromptControl(repeat);
   repeat.addEventListener("click", readPrompt);
+
+  function cancelSwipeOnPinch(event) {
+    if (event.touches.length > 1) swipeStart = undefined;
+  }
+
+  window.addEventListener("touchstart", cancelSwipeOnPinch, { passive: true });
 
   function setFeeding(active) {
     feeding = active;
@@ -95,8 +102,6 @@ export function renderRexRound(board, {
     button.setAttribute("aria-label", `Feed Rex the ${option.label.toLowerCase()} nugget`);
     button.style.setProperty("--nugget-color", option.color);
     button.innerHTML = `<span class="nugget" aria-hidden="true"></span><span>${option.label}</span>`;
-    let swipeStart;
-
     function feed() {
       if (feeding) return;
       setFeeding(true);
@@ -143,5 +148,6 @@ export function renderRexRound(board, {
   return () => {
     clearTimeout(timer);
     flight?.cancel();
+    window.removeEventListener("touchstart", cancelSwipeOnPinch);
   };
 }

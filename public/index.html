@@ -19,9 +19,12 @@
         <img src="./assets/icon-192.png" alt="" width="41" height="41">attizi<span>.</span>
       </a>
       <button class="pill back-button" id="back-button" type="button" hidden><span aria-hidden="true">←</span> All games</button>
-      <button class="pill sound-toggle" id="sound-toggle" type="button" aria-label="Sound" aria-pressed="true">
-        <span class="speaker" aria-hidden="true"></span><span id="sound-label">Sound on</span>
-      </button>
+      <div class="header-actions">
+        <button class="pill" id="install-button" type="button" aria-label="Install Attizi" hidden>Install</button>
+        <button class="pill sound-toggle" id="sound-toggle" type="button" aria-label="Sound" aria-pressed="true">
+          <span class="speaker" aria-hidden="true"></span><span id="sound-label">Sound on</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -66,10 +69,36 @@
       <button class="pill close-dialog" value="close" aria-label="Close">×</button>
     </form>
     <h2>For grown-ups</h2>
-    <p>Feed the T. rex helps little learners recognize colors. Play together or let your little one explore at their own pace.</p>
-    <p>When sound is on, Rex asks for a color and reacts to the nugget. You can turn sound off at any time.</p>
-    <p>Attizi has no accounts, ads, or tracking. After the first visit, the games can be played offline.</p>
-    <button class="primary" id="install-button" type="button" hidden>Install Attizi</button>
+    <p>Attizi is a collection of short learning games. Play together or let your little one explore at their own pace.</p>
+    <p>Use the sound button to turn game audio on or off.</p>
+    <p>Attizi has no accounts, ads, or tracking. Open it once while online to save the games for offline play.</p>
+  </dialog>
+
+  <dialog id="install-dialog" aria-labelledby="install-heading">
+    <form method="dialog">
+      <button class="pill close-dialog" aria-label="Close">×</button>
+    </form>
+    <h2 id="install-heading">Install Attizi</h2>
+    <details open>
+      <summary>iPad and iPhone</summary>
+      <p>In Safari, Chrome, or Firefox, open <strong>Share</strong> and choose <strong>Add to Home Screen</strong>. It may be under <strong>More</strong>. In Edge, look for <strong>Add to phone</strong> in the browser menu.</p>
+      <p>Turn on <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.</p>
+    </details>
+    <details>
+      <summary>Android</summary>
+      <p>In Chrome or Firefox, open the browser menu and choose <strong>Install</strong> or <strong>Add to Home Screen</strong>.</p>
+      <p>In Edge, choose <strong>Add to phone</strong> if it appears in the menu. Chrome also offers installation.</p>
+    </details>
+    <details>
+      <summary>Computer</summary>
+      <ul>
+        <li><strong>Chrome</strong> — <strong>More → Cast, save, and share → Install page as app</strong>.</li>
+        <li><strong>Edge</strong> — <strong>More tools → Apps → Install this site as an app</strong>.</li>
+        <li><strong>Firefox on Windows</strong> — choose the web apps button in the address bar on supported versions.</li>
+        <li><strong>Safari on Mac</strong> — choose <strong>File → Add to Dock</strong>.</li>
+      </ul>
+    </details>
+    <p>Open Attizi from its new icon once while online to save the game for offline play.</p>
   </dialog>
 </body>
 </html>
