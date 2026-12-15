@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffcf6">
+  <meta name="description" content="Play little learning games with Attizi, your fuzzy purple friend.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon-192.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" type="module"></script>
+  <title>Attizi · Little games for little monsters</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="Attizi home">
+        <img src="./assets/icon-192.png" alt="" width="41" height="41">attizi<span>.</span>
+      </a>
+      <button class="pill sound-toggle" id="sound-toggle" type="button" aria-label="Sound" aria-pressed="true">
+        <span class="speaker" aria-hidden="true"></span><span id="sound-label">Sound on</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div id="home">
+      <section class="hero" aria-labelledby="greeting">
+        <div class="hero-copy">
+          <h1 id="greeting" tabindex="-1">Hi, I’m Attizi<span>!</span></h1>
+          <p>Little games for little monsters</p>
+          <a class="primary" href="#games"><span class="play-icon" aria-hidden="true"></span>Let’s play</a>
+        </div>
+        <div class="hero-art">
+          <span class="orbit" aria-hidden="true"></span>
+          <span class="sparkle sparkle-top" aria-hidden="true">✦</span>
+          <span class="sparkle sparkle-right" aria-hidden="true">✦</span>
+          <span class="sparkle sparkle-left" aria-hidden="true">✧</span>
+          <span class="art-dot" aria-hidden="true"></span>
+          <img src="./assets/attizi.png" alt="Attizi, a fuzzy purple monster, waves hello">
+        </div>
+      </section>
+
+      <section class="games" id="games" aria-labelledby="games-heading">
+        <h2 id="games-heading">Pick a game</h2>
+        <div class="game-grid" id="game-grid"></div>
+      </section>
+    </div>
+
+    <section class="play-area" id="play-area" hidden aria-labelledby="game-title">
+      <button class="pill back-button" id="back-button" type="button"><span aria-hidden="true">←</span> All games</button>
+      <div class="board" id="board"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span class="footer-brand">attizi<span>.</span></span>
+      <button class="footer-link" id="grownups" type="button">For grown-ups <span aria-hidden="true">↗</span></button>
+    </div>
+  </footer>
+
+  <dialog id="grownups-dialog">
+    <form method="dialog">
+      <button class="pill close-dialog" value="close" aria-label="Close">×</button>
+    </form>
+    <h2>For grown-ups</h2>
+    <p>Feed the T. rex helps little learners recognize colors. Play together or let your little one explore at their own pace.</p>
+    <p>When sound is on, Rex asks for a color and reacts to the nugget. You can turn sound off at any time.</p>
+    <p>Attizi has no accounts, ads, or tracking. After the first visit, the games can be played offline.</p>
+    <button class="primary" id="install-button" type="button" hidden>Install Attizi</button>
+  </dialog>
+</body>
+</html>

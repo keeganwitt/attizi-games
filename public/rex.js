@@ -1,0 +1,129 @@
+const yumDuration = 2400;
+const yuckDuration = 3000;
+const spitDelay = 1000;
+
+export function renderRexRound(board, {
+  title, round, total, answer, options, readPrompt, playVoice, updatePromptControl, advanceRound,
+}) {
+  const request = `<span class="rex-swatch" style="--nugget-color:${answer.color}" aria-hidden="true"></span>
+    <strong>${answer.label}, please!</strong>`;
+  board.innerHTML = `
+    <div class="rex-heading">
+      <h1 id="game-title" tabindex="-1">${title}</h1>
+      <div class="progress-stars" aria-label="${round} of ${total} stars">${"★".repeat(round)}${"☆".repeat(total - round)}</div>
+    </div>
+    <div class="rex-landscape">
+      <div class="rex-bubble">
+        <h2 class="rex-message" role="status">${request}</h2>
+        <button class="pill repeat-button" type="button"><span class="speaker" aria-hidden="true"></span>Hear Rex</button>
+      </div>
+      <div class="rex-character" data-pose="ready" role="img" aria-label="Rex waits with his mouth open">
+        <img class="rex-ready" src="./assets/rex-ready.png" alt="" width="448" height="448">
+        <img class="rex-chomp" src="./assets/rex-chomp.png" alt="" width="448" height="448">
+        <img class="rex-spit" src="./assets/rex-spit.png" alt="" width="448" height="448">
+        <span class="rex-mouth" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="rex-tray-label" id="rex-tray-label">Tap a nugget to feed Rex</p>
+    <div class="rex-tray" role="group" aria-labelledby="rex-tray-label"></div>
+    <span class="nugget rex-flying" hidden aria-hidden="true"></span>`;
+
+  const repeat = board.querySelector(".repeat-button");
+  const tray = board.querySelector(".rex-tray");
+  const rex = board.querySelector(".rex-character");
+  const mouth = board.querySelector(".rex-mouth");
+  const flying = board.querySelector(".rex-flying");
+  const message = board.querySelector(".rex-message");
+  const stars = board.querySelector(".progress-stars");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let flight;
+  let timer;
+  let feeding = false;
+
+  updatePromptControl(repeat);
+  repeat.addEventListener("click", readPrompt);
+
+  function setFeeding(active) {
+    feeding = active;
+    repeat.disabled = active;
+    for (const choice of tray.children) {
+      choice.setAttribute("aria-disabled", String(active));
+    }
+  }
+
+  function moveNugget(points, duration, delay = 0) {
+    flight?.cancel();
+    flying.hidden = false;
+    flight = flying.animate(points.map(([x, y, angle, size]) => ({
+      transform: `translate(${x}px, ${y}px) rotate(${angle}deg) scale(${size})`,
+    })), { duration, delay, fill: "both", easing: "ease-in-out" });
+  }
+
+  function react(correct, button, from, to, width) {
+    rex.dataset.pose = correct ? "chomp" : "spit";
+    rex.setAttribute("aria-label", correct ? "Rex chomps the nugget" : "Rex spits the nugget back out");
+    message.textContent = correct ? "Mmm, yum!" : "Yuck!";
+    playVoice(correct ? "yum" : "yuck");
+
+    if (correct) {
+      flying.hidden = true;
+      stars.textContent = "★".repeat(round + 1) + "☆".repeat(total - round - 1);
+      stars.setAttribute("aria-label", `${round + 1} of ${total} stars`);
+      timer = setTimeout(advanceRound, yumDuration);
+      return;
+    }
+
+    if (!reducedMotion) {
+      moveNugget([to, [to[0] - width, to[1] - width / 2, -46, 0.7], from], 580, spitDelay);
+    }
+    timer = setTimeout(() => {
+      flying.hidden = true;
+      flight?.cancel();
+      delete button.dataset.feeding;
+      rex.dataset.pose = "ready";
+      rex.setAttribute("aria-label", "Rex waits with his mouth open");
+      message.innerHTML = request;
+      setFeeding(false);
+      readPrompt();
+    }, yuckDuration);
+  }
+
+  for (const option of options) {
+    const button = document.createElement("button");
+    button.className = "rex-choice";
+    button.type = "button";
+    button.setAttribute("aria-label", `Feed Rex the ${option.label.toLowerCase()} nugget`);
+    button.style.setProperty("--nugget-color", option.color);
+    button.innerHTML = `<span class="nugget" aria-hidden="true"></span><span>${option.label}</span>`;
+    button.addEventListener("click", () => {
+      if (feeding) return;
+      setFeeding(true);
+      button.dataset.feeding = "";
+      const piece = button.firstElementChild.getBoundingClientRect();
+      const target = mouth.getBoundingClientRect();
+      const bounds = board.getBoundingClientRect();
+      const from = [piece.left - bounds.left, piece.top - bounds.top, 0, 1];
+      const to = [target.left - bounds.left - piece.width / 2, target.top - bounds.top - piece.height / 2, 25, 0.36];
+      const correct = option === answer;
+
+      if (reducedMotion) {
+        react(correct, button, from, to, piece.width);
+        return;
+      }
+
+      flying.style.setProperty("--nugget-color", option.color);
+      flying.style.width = `${piece.width}px`;
+      flying.style.height = `${piece.height}px`;
+      const arc = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2 - piece.width / 2, -18, 0.77];
+      moveNugget([from, arc, to], 410);
+      timer = setTimeout(() => react(correct, button, from, to, piece.width), 400);
+    });
+    tray.append(button);
+  }
+  board.querySelector("#game-title").focus({ preventScroll: true });
+
+  return () => {
+    clearTimeout(timer);
+    flight?.cancel();
+  };
+}
