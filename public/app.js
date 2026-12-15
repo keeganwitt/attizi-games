@@ -1,4 +1,5 @@
 import { renderRexRound } from "./rex.js";
+import { balloonArt, renderBalloonRound } from "./balloons.js";
 
 const colors = [
   ["Red", "#ed4b42"], ["Blue", "#4c91ec"], ["Yellow", "#f4bd3f"],
@@ -31,6 +32,9 @@ const music = [
 const games = [
   { id: "colors", title: "Feed the T. rex", topic: "Colors", tint: "#eaf5d8", edge: "#d2e5ba", options: colors,
     listed: true, image: "rex-ready", rex: true, prompt: (item) => ({ voice: item.label.toLowerCase() }) },
+  { id: "balloons", title: "Balloon Pop", topic: "Colors", tint: "#eaf7ff", edge: "#c8e4f4", options: colors,
+    listed: true, art: balloonArt, renderRound: renderBalloonRound,
+    prompt: (item) => ({ text: `Pop the ${item.label.toLowerCase()} balloon!` }) },
   { id: "shapes", title: "Shape Match", topic: "Shapes", tint: "#e7f5e8", edge: "#d0e9d6", options: shapes,
     prompt: (item) => ({ text: `Where’s the ${item.label.toLowerCase()}?` }) },
   { id: "counting", title: "Count Stars", topic: "Numbers", tint: "#fff1cc", edge: "#f1e1ae", options: numbers,
@@ -56,8 +60,8 @@ const soundToggle = document.querySelector("#sound-toggle");
 const installButton = document.querySelector("#install-button");
 const installDialog = document.querySelector("#install-dialog");
 const dialog = document.querySelector("#grownups-dialog");
-const rexVoice = new Audio();
-rexVoice.crossOrigin = "anonymous";
+const gameAudio = new Audio();
+gameAudio.crossOrigin = "anonymous";
 const roundCount = 3;
 let soundOn = true;
 let game;
@@ -88,21 +92,26 @@ function updatePromptControl(button) {
 }
 
 function stopSound() {
-  rexVoice.pause();
+  gameAudio.pause();
   window.speechSynthesis?.cancel();
   for (const note of activeNotes) note.stop();
   activeNotes = [];
 }
 
-function playRexVoice(clip) {
+function playClip(clip) {
   if (!soundOn) return;
-  rexVoice.src = `./assets/rex-${clip}.wav`;
-  rexVoice.play().catch(() => {});
+  stopSound();
+  gameAudio.src = `./assets/${clip}.wav`;
+  gameAudio.play().catch(() => {});
+}
+
+function playRexVoice(clip) {
+  playClip(`rex-${clip}`);
 }
 
 function say(text) {
   if (!soundOn || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
+  stopSound();
   const speech = new SpeechSynthesisUtterance(text);
   speech.lang = "en";
   speech.rate = 0.85;
@@ -174,7 +183,7 @@ for (const entry of games.filter((item) => item.listed)) {
   link.href = `#play-${entry.id}`;
   setPalette(link, entry);
   link.innerHTML = `
-    <img src="./assets/${entry.image ?? entry.id}.png" width="82" height="82" alt="">
+    ${entry.art ?? `<img src="./assets/${entry.image ?? entry.id}.png" width="82" height="82" alt="">`}
     <span><strong>${entry.title}</strong><small>${entry.topic}</small></span>
     <span class="card-arrow" aria-hidden="true">›</span>`;
   link.addEventListener("click", (event) => {
@@ -213,6 +222,13 @@ function showRound() {
     disposeRound = renderRexRound(board, {
       title: game.title, round, total: roundCount, answer, options, readPrompt,
       playVoice: playRexVoice, updatePromptControl, advanceRound,
+    });
+    return;
+  }
+  if (game.renderRound) {
+    disposeRound = game.renderRound(board, {
+      title: game.title, round, total: roundCount, answer, options, prompt,
+      readPrompt, playClip, updatePromptControl, advanceRound,
     });
     return;
   }

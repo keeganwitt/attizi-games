@@ -1,6 +1,9 @@
 # Attizi
 
-Attizi is a static web app for toddler learning games. The game menu starts with **Feed the T. rex**. Rex asks for a color, then children tap a nugget on his tray. His color requests and reactions are bundled as audio clips for offline play.
+Attizi is a static web app for toddler learning games.
+
+- **Feed the T. rex**. Rex asks for a color, then children tap a nugget on his tray. His voice clips are bundled for offline play.
+- **Balloon Pop**. Match the color shown to pop a balloon in a burst of confetti. A wrong balloon makes a “Poot!” sound and deflates as it falls. Both sound effects are bundled for offline play.
 
 Attizi uses no framework, package dependencies, or build step.
 

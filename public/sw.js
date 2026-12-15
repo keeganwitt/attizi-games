@@ -1,14 +1,15 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `attizi:${scope.pathname}:`;
-const appCache = `${cachePrefix}v12`;
+const appCache = `${cachePrefix}v14`;
 const files = [
-  "./", "./index.html", "./styles.css", "./app.js", "./rex.js", "./manifest.webmanifest",
+  "./", "./index.html", "./styles.css", "./app.js", "./rex.js", "./balloons.js", "./manifest.webmanifest",
   "./assets/attizi.png", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/maskable-512.png",
   "./assets/rex-ready.png", "./assets/rex-chomp.png", "./assets/rex-spit.png",
   "./assets/rex-red.wav", "./assets/rex-blue.wav", "./assets/rex-yellow.wav", "./assets/rex-green.wav",
   "./assets/rex-purple.wav", "./assets/rex-orange.wav", "./assets/rex-pink.wav", "./assets/rex-black.wav",
   "./assets/rex-white.wav", "./assets/rex-yum.wav", "./assets/rex-yuck.wav",
   "./assets/rex-all-done.wav",
+  "./assets/balloon-pop.wav", "./assets/balloon-poot.wav",
   "./assets/shapes.png", "./assets/counting.png",
   "./assets/animals.png", "./assets/letters.png", "./assets/music.png",
   "./assets/fredoka.ttf", "./assets/nunito.ttf",
