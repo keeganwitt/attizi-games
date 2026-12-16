@@ -358,7 +358,7 @@ function showSubmenu(entry) {
     setPalette(link, child);
     link.innerHTML = `
       <img src="./assets/${child.image ?? child.id}.png" width="82" height="82" alt="">
-      <span><strong>${child.topic}</strong><small>${child.title}</small></span>
+      <span><strong>${child.topic}</strong></span>
       <span class="card-arrow" aria-hidden="true">›</span>`;
     link.addEventListener("click", (event) => {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
