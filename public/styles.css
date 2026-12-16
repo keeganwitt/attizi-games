@@ -24,10 +24,12 @@
   font: 700 16px/1.5 Nunito, "Trebuchet MS", sans-serif;
   background: var(--paper);
   color: var(--ink);
-  overscroll-behavior-y: none;
+  overscroll-behavior: none;
+  touch-action: manipulation;
 }
 
-:root:has(.back-button:not([hidden])) { touch-action: pan-y; }
+:root:has(.back-button:not([hidden])) { touch-action: none; }
+dialog { touch-action: auto; }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -236,6 +238,26 @@ body:has(.back-button:not([hidden])) .site-footer { display: none; }
 .choice-picture[data-kind="diamond"] { border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .feedback { min-height: 27px; margin: 4px 0 14px; }
 .round-actions { display: flex; justify-content: center; flex-wrap: wrap; align-items: center; gap: 12px; }
+.replay-button {
+  min-height: 60px;
+  padding-inline: 28px;
+  font-size: 1.2rem;
+  animation: replay-bounce 1.45s ease-in-out infinite;
+}
+@keyframes replay-bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 4px 0 #502783, 0 0 0 0 rgba(105, 51, 173, .38);
+  }
+  40% {
+    transform: translateY(-6px) scale(1.06);
+    box-shadow: 0 9px 0 #502783, 0 0 0 12px rgba(105, 51, 173, 0);
+  }
+  65% {
+    transform: translateY(0) scale(.98);
+    box-shadow: 0 4px 0 #502783, 0 0 0 0 rgba(105, 51, 173, 0);
+  }
+}
 .finish-mascot { width: 135px; height: 135px; object-fit: contain; margin: 8px auto; }
 .finish-copy { margin-bottom: 20px; }
 .submenu { display: grid; justify-items: center; }
@@ -741,6 +763,7 @@ dialog p { margin: 10px 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .attizi-peek { transition: opacity .15s ease; transform: translate(0, 22%); }
+  .replay-button { animation: none; }
 }
 
 @media (max-width: 760px) {

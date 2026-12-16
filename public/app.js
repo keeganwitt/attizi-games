@@ -459,7 +459,7 @@ function showFinish() {
     <h1 id="game-title" tabindex="-1">${game.finishTitle ?? "Great job!"}</h1>
     <p class="finish-copy">${game.finishCopy ?? "You did it!"}</p>
     <div class="round-actions">
-      <button class="primary replay-button" type="button">Play again</button>
+      <button class="primary replay-button" type="button"><span aria-hidden="true">▶</span> Play again</button>
       ${parent ? `<a class="pill" href="#play-${parent.id}">${parent.topic}</a>` : ""}
       <a class="pill" href="#games">${parent ? "All games" : "Pick another game"}</a>
     </div>`;
@@ -561,9 +561,15 @@ backButton.addEventListener("click", () => { location.hash = backHash; });
 window.addEventListener("hashchange", () => route());
 route();
 
-window.addEventListener("gesturestart", (event) => {
-  if (!playArea.hidden) event.preventDefault();
-}, { passive: false });
+const blockPinch = (event) => {
+  if (dialog.open || installDialog.open) return;
+  if (event.type === "touchmove" && event.touches.length < 2) return;
+  event.preventDefault();
+};
+document.addEventListener("gesturestart", blockPinch, { passive: false });
+document.addEventListener("gesturechange", blockPinch, { passive: false });
+document.addEventListener("gestureend", blockPinch, { passive: false });
+document.addEventListener("touchmove", blockPinch, { passive: false });
 
 const updateCheck = document.querySelector("#update-check");
 const checkUpdatesButton = document.querySelector("#check-updates");
