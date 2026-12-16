@@ -685,6 +685,22 @@ dialog p { margin: 10px 0; }
   .card-arrow { width: 27px; height: 27px; }
 }
 
+.update-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2px solid #f0e6fa;
+}
+
+.update-status {
+  margin: 0;
+  font-size: .92rem;
+  color: var(--muted);
+}
+
 .attizi-peek {
   position: fixed;
   right: max(12px, env(safe-area-inset-right));

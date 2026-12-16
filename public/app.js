@@ -561,7 +561,14 @@ window.addEventListener("gesturestart", (event) => {
   if (!playArea.hidden) event.preventDefault();
 }, { passive: false });
 
-document.querySelector("#grownups").addEventListener("click", () => dialog.showModal());
+const updateCheck = document.querySelector("#update-check");
+const checkUpdatesButton = document.querySelector("#check-updates");
+const updateStatus = document.querySelector("#update-status");
+
+document.querySelector("#grownups").addEventListener("click", () => {
+  updateStatus.textContent = "";
+  dialog.showModal();
+});
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   installPrompt = event;
@@ -595,6 +602,36 @@ if (!nativeApp && "serviceWorker" in navigator) {
     location.reload();
   });
   navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then((registration) => {
+    updateCheck.hidden = false;
+    checkUpdatesButton.addEventListener("click", async () => {
+      checkUpdatesButton.disabled = true;
+      updateStatus.textContent = "Checking for updates…";
+      try {
+        await registration.update();
+        const worker = registration.installing ?? registration.waiting;
+        if (!worker) {
+          updateStatus.textContent = "You’re up to date!";
+          checkUpdatesButton.disabled = false;
+          return;
+        }
+        updateStatus.textContent = "Downloading update…";
+        worker.addEventListener("statechange", () => {
+          if (worker.state === "redundant") {
+            updateStatus.textContent = "Couldn’t finish the update. Try again when online.";
+            checkUpdatesButton.disabled = false;
+          } else if (worker.state === "activated") {
+            updateStatus.textContent = "Update ready! Reloading…";
+            if (!hadController && !reloading) {
+              reloading = true;
+              location.reload();
+            }
+          }
+        });
+      } catch {
+        updateStatus.textContent = "Connect to the internet to check for updates.";
+        checkUpdatesButton.disabled = false;
+      }
+    });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
         registration.update().catch(() => {});
