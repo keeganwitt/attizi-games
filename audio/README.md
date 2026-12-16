@@ -8,7 +8,7 @@ All TTS clips below were generated with [`msedge-tts`](https://www.npmjs.com/pac
 
 | Game / Character | Clip prefix | Engine / Source | Voice model | Prosody / Transform |
 | --- | --- | --- | --- | --- |
-| **Attizi** (shared try-again & Barnyard) | `attizi-try-again.mp3`, `barnyard-*.mp3` | `msedge-tts` | `en-US-AnaNeural` | `pitch: "+4%"`, `rate: "+2%"` |
+| **Attizi** (shared try-again, Barnyard, Zoo, Tickle Attizi, At Home) | `attizi-try-again.mp3`, `barnyard-*.mp3`, `zoo-*.mp3`, `bodyparts-*.mp3`, `athome-*.mp3` | `msedge-tts` | `en-US-AnaNeural` | `pitch: "+4%"`, `rate: "+2%"` |
 | **Feed the T. rex** | `rex-*.mp3` | Gemini TTS (`.wav` masters in `audio/`) | `Fenrir` | `ffmpeg -ac 1 -b:a 96k` |
 | **Balloon Pop** (prompts & finish) | `balloon-*.mp3` (excluding `pop`/`poot`) | `msedge-tts` | `en-GB-SoniaNeural` | Default (`pitch: "0%"`, `rate: "0%"`) |
 | **Catch Fireflies** | `fireflies-*.mp3` | `msedge-tts` | `en-US-ChristopherNeural` | Default |
@@ -19,6 +19,7 @@ All TTS clips below were generated with [`msedge-tts`](https://www.npmjs.com/pac
 | **Load the Train** | `train-*.mp3` | `msedge-tts` | `en-ZA-LeahNeural` | Default |
 | **Fix the Bridge** | `bridge-*.mp3` | `msedge-tts` | `en-AU-WilliamMultilingualNeural` | Default |
 | **Dress Up** | `dressup-*.mp3` | `msedge-tts` | `en-AU-NatashaNeural` | Default |
+| **Hungry Shark** | `shark-*.mp3` | `msedge-tts` | `en-US-GuyNeural` | `pitch: "-6%"`, `rate: "+0%"` |
 | **Dino Cars** | `dinocars-*.mp3` | `msedge-tts` | `en-US-AriaNeural` | Default |
 
 ### Barnyard animal sound clips
@@ -33,6 +34,19 @@ Generated with `msedge-tts` (`en-US-AnaNeural`, `AUDIO_24KHZ_96KBITRATE_MONO_MP3
 | `barnyard-sound-cat.mp3` | `Meee-ow!` | `+20%` | `-10%` |
 | `barnyard-sound-pig.mp3` | `Oink, oink!` | `-4%` | `+8%` |
 | `barnyard-sound-sheep.mp3` | `Baaaa!` | `+12%` | `-14%` |
+
+### Zoo animal sound clips
+
+Generated with `msedge-tts` (`en-US-AnaNeural`, `AUDIO_24KHZ_96KBITRATE_MONO_MP3`) using per-animal prosody:
+
+| File | Text | Pitch | Rate |
+| --- | --- | --- | --- |
+| `zoo-sound-lion.mp3` | `Roooar!` | `-22%` | `-18%` |
+| `zoo-sound-elephant.mp3` | `Tooooot! Toot!` | `+16%` | `-10%` |
+| `zoo-sound-monkey.mp3` | `Ooh, ooh, ah, ah!` | `+22%` | `+16%` |
+| `zoo-sound-frog.mp3` | `Ribbit, ribbit!` | `-8%` | `+8%` |
+| `zoo-sound-snake.mp3` | `Hissssss!` | `+6%` | `-22%` |
+| `zoo-sound-owl.mp3` | `Hoo, hooo!` | `-14%` | `-16%` |
 
 ## Sound effects catalog
 
@@ -64,9 +78,16 @@ Generated with `msedge-tts` (`en-US-AnaNeural`, `AUDIO_24KHZ_96KBITRATE_MONO_MP3
 | **Dress Up** | Put on right clothing | `playDressPop` in `public/dressup.js` | Soft cloth swish (80 ms bandpass noise `1400 → 2600 Hz`) + upward triangle pop (`420 → 680 Hz`) |
 | **Dress Up** | Finish 4-piece outfit | `playOutfitFanfare` in `public/dressup.js` | Short 4-note ascending triangle fanfare (C5–C6) |
 | **Dress Up** | Pick wrong clothing | `playBoing` in `public/dressup.js` | Soft cartoon pitch-bent sine boing |
+| **Tickle Attizi** | Tickle right body part | `playTickleChime` in `public/bodyparts.js` | 4-note ascending triangle sparkle arpeggio (D5–F#5–A5–D6) with slight upward pitch bend |
+| **Tickle Attizi** | Tickle wrong body part | `playBoing` in `public/bodyparts.js` | Soft cartoon pitch-bent sine boing (`250 → 145 → 260 → 160 Hz`) |
 | **Dino Cars** | Dino hops into car | `playHopPop` in `public/dinocars.js` | Upward triangle hop pop (`280 → 640 Hz`) + soft seat thump |
 | **Dino Cars** | Car speeds off | `playCarZoom` in `public/dinocars.js` | Bandpass-filtered dual-sawtooth engine rev (`95 → 270 Hz`), cheerful horn toot, and high-pass wind whoosh |
 | **Dino Cars** | Wrong dino bounces back | `playCarHonk` in `public/dinocars.js` | Playful cartoon double horn (`440 Hz` + `554 Hz` bandpass-filtered sawtooth, two short blasts) |
+| **At Home** | Tap right object (bubbles / splash / crunch / chime) | `playBubblesSfx`, `playSplashSfx`, `playCrunchSfx`, `playCozyChime` in `public/athome.js` | Rising 3-pop sine bubbles (`360–980 Hz`); bandpass water splash + droplet chirp; playful 2-note triangle nibble pop; warm 3-note triangle sparkle chime (C5–G5) |
+| **At Home** | Finish routine / need round | `playRoutineFanfare` in `public/athome.js` | 4-note ascending triangle celebration fanfare (C5–C6) |
+| **At Home** | Tap wrong object | `playBoing` in `public/athome.js` | Soft cartoon pitch-bent sine boing (`240 → 140 → 250 → 155 Hz`) |
+| **Hungry Shark** | Feed right fruit/veggie | `playCrunchSplash` in `public/shark.js` | Dual crisp crunch bursts (bandpass noise `1550 Hz` & `2100 Hz` + triangle bite thumps `210–240 → 85 Hz`) layered with bandpass water splash (`420 → 2200 → 820 Hz`) and 3 sine droplet chirps |
+| **Hungry Shark** | Feed wrong fruit/veggie | `playSpitSplash` in `public/shark.js` | Goofy pitch-bent sine spit bloop (`360 → 165 → 280 Hz`) + short bandpass splash (`520 → 1450 Hz`) + double upward bubble bloops (`240 → 520 Hz`, `310 → 650 Hz`) |
 
 ## Generating new clips
 

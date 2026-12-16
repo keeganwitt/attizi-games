@@ -1,0 +1,328 @@
+.game-card .athome-card-art {
+  width: 82px;
+  height: 82px;
+  display: block;
+}
+
+.submenu-art .athome-card-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.board:has(.athome-scene) {
+  position: relative;
+  max-width: 900px;
+  min-height: 0;
+  margin-inline: auto;
+  padding: clamp(10px, min(2.2vw, 2.4dvh), 22px);
+}
+
+.athome-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px clamp(6px, 1.2dvh, 10px);
+  text-align: left;
+}
+
+.athome-heading h1 {
+  font-size: clamp(1.55rem, 4.2vw, 2.65rem);
+  letter-spacing: -.025em;
+}
+
+.athome-heading .progress-stars {
+  font-size: clamp(1rem, 2.5vw, 1.55rem);
+  white-space: nowrap;
+  color: #4d6b35;
+}
+
+.athome-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 0 4px clamp(8px, 1.4dvh, 12px);
+}
+
+.athome-prompt h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0;
+  text-align: left;
+  font-size: clamp(1.1rem, 2.9vw, 1.7rem);
+}
+
+.athome-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.athome-dot {
+  width: clamp(11px, 2vw, 15px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #38274766;
+  background: #ffffff99;
+  transition: background-color .18s ease, scale .18s ease, border-color .18s ease;
+}
+
+.athome-dot[data-filled="true"] {
+  border-color: #382747;
+  background: #57b954;
+  scale: 1.12;
+}
+
+.athome-scene {
+  position: relative;
+  isolation: isolate;
+  height: clamp(190px, 39dvh, 316px);
+  overflow: hidden;
+  border: 2px solid #e6d2bf;
+  border-radius: 24px;
+  background: #fff6e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.athome-scene[data-room="bathroom"] {
+  border-color: #b7ded9;
+  background: #e6f7f5;
+}
+
+.athome-scene[data-room="kitchen"] {
+  border-color: #e8cfa8;
+  background: #fff6e3;
+}
+
+.athome-scene[data-room="bedroom"] {
+  border-color: #cfc0ec;
+  background: #e9e0fb;
+}
+
+.athome-scene[data-room="livingroom"] {
+  border-color: #ebd0bc;
+  background: #fff0e6;
+}
+
+.athome-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.athome-scene-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 460px;
+  display: block;
+}
+
+.athome-stage.is-cheering .athome-attizi {
+  animation: athome-cheer .55s ease-in-out 2;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.athome-fx-pop {
+  animation: athome-pop .36s cubic-bezier(.22, 1.4, .45, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.athome-fx-float {
+  animation: athome-float 2.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.athome-confetti {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.athome-confetti span {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--confetti-color);
+  animation: athome-confetti-burst 1s cubic-bezier(.15, .85, .35, 1) forwards;
+}
+
+.athome-tray-label {
+  margin: clamp(6px, 1.2dvh, 12px) 0 clamp(6px, 1.1dvh, 10px);
+  font-size: clamp(.9rem, 2.2vw, 1.05rem);
+  color: var(--muted);
+}
+
+.athome-tray {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.8vw, 16px);
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.athome-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: clamp(88px, 16dvh, 124px);
+  padding: clamp(6px, 1.2vw, 12px);
+  border: 2.5px solid #dfd3ea;
+  border-radius: 22px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  box-shadow: 0 4px 0 #dfd3ea;
+  transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease, background-color .14s ease;
+}
+
+.athome-choice:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #9c67d7;
+}
+
+.athome-choice:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #dfd3ea;
+}
+
+.athome-choice:focus-visible {
+  outline: 3px solid #7c42c4;
+  outline-offset: 2px;
+}
+
+.athome-choice[data-result="wrong"] {
+  border-color: #ee565d;
+  background: #fff1f2;
+  animation: wobble .34s ease;
+}
+
+.athome-choice[data-result="correct"] {
+  border-color: #57b954;
+  background: #eefbe9;
+  box-shadow: 0 4px 0 #b8e6b4;
+}
+
+.athome-choice-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(56px, 10dvh, 84px);
+  height: clamp(56px, 10dvh, 84px);
+}
+
+.athome-item-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.athome-choice-label {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: clamp(.95rem, 2.3vw, 1.2rem);
+  line-height: 1.1;
+}
+
+.athome-feedback {
+  min-height: 1.4em;
+  margin: clamp(6px, 1dvh, 10px) 0 0;
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: #4b2d73;
+}
+
+@keyframes athome-pop {
+  0% { transform: scale(.65); opacity: .2; }
+  65% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes athome-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes athome-cheer {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-9px) scale(1.04); }
+}
+
+@keyframes athome-confetti-burst {
+  0% { transform: translate(0, 0) rotate(0deg) scale(.6); opacity: 1; }
+  100% { transform: translate(var(--burst-x), var(--burst-y)) rotate(var(--spin)) scale(1.1); opacity: 0; }
+}
+
+@media (max-width: 600px) {
+  .submenu-card .athome-card-art {
+    width: 60px;
+    height: 60px;
+  }
+
+  .athome-scene {
+    height: clamp(186px, 38dvh, 264px);
+  }
+
+  .athome-choice {
+    min-height: clamp(86px, 16dvh, 114px);
+    border-radius: 18px;
+  }
+
+  .athome-choice-art {
+    width: clamp(50px, 13vw, 68px);
+    height: clamp(50px, 13vw, 68px);
+  }
+}
+
+@media (max-height: 620px) {
+  .athome-scene {
+    height: clamp(148px, 35dvh, 206px);
+  }
+
+  .athome-tray-label {
+    margin: 4px 0 6px;
+    font-size: .85rem;
+  }
+
+  .athome-choice {
+    min-height: 76px;
+    padding: 5px;
+  }
+
+  .athome-choice-art {
+    width: 48px;
+    height: 48px;
+  }
+
+  .athome-feedback {
+    margin-top: 4px;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .athome-fx-pop,
+  .athome-fx-float,
+  .athome-stage.is-cheering .athome-attizi,
+  .athome-confetti span {
+    animation: none;
+  }
+}

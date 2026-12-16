@@ -1,6 +1,7 @@
 import { renderRexRound } from "./rex.js";
 import { balloonArt, renderBalloonRound } from "./balloons.js";
 import { barnyardAnimals, barnyardArt, renderBarnyardRound } from "./barnyard.js";
+import { zooAnimals, zooArt, renderZooRound } from "./zoo.js";
 import { fireflyCounts, firefliesArt, renderFirefliesRound } from "./fireflies.js";
 import { fishColors, fishNumbers, fishArt, renderFishRound } from "./fish.js";
 import { basketColorOptions, basketSizeOptions, basketsArt, renderBasketsRound } from "./baskets.js";
@@ -17,6 +18,23 @@ import {
   dressupGirlArt,
   renderDressupRound,
 } from "./dressup.js";
+import { bodyParts, bodyPartsArt, renderBodyPartsRound } from "./bodyparts.js";
+import {
+  athomeRoutines,
+  athomeNeedOptions,
+  athomeArt,
+  athomeRoutinesArt,
+  athomeNeedArt,
+  renderAtHomeRound,
+} from "./athome.js";
+import {
+  sharkFruits,
+  sharkVeggies,
+  sharkArt,
+  sharkFruitsArt,
+  sharkVeggiesArt,
+  renderSharkRound,
+} from "./shark.js";
 import { dinoCarOptions, dinoCarsArt, renderDinoCarsRound } from "./dinocars.js";
 
 const colors = [
@@ -64,6 +82,13 @@ const games = [
     prompt: (item) => ({
       text: `Who says “${item.sound}”?`,
       clip: `barnyard-${item.id}.mp3`,
+    }) },
+  { id: "zoo", title: "Zoo", topic: "Animals", tint: "#eef7e0", edge: "#d4e6b8",
+    listed: true, art: zooArt, options: zooAnimals, renderRound: renderZooRound,
+    finishClip: "zoo-all-done.mp3", finishTitle: "Hooray!", finishCopy: "You met all the zoo friends!",
+    prompt: (item) => ({
+      text: `Who says “${item.sound}”?`,
+      clip: `zoo-${item.id}.mp3`,
     }) },
   { id: "fireflies", title: "Catch Fireflies", topic: "Numbers", tint: "#e6ecfc", edge: "#c8d5f5",
     listed: true, art: firefliesArt, options: fireflyCounts, renderRound: renderFirefliesRound,
@@ -191,10 +216,34 @@ const games = [
       const first = clothingById[item.items[0]];
       return { text: first.promptText, clip: first.clip };
     } },
+  { id: "bodyparts", title: "Tickle Attizi", topic: "Body Parts", tint: "#f3e8ff", edge: "#dec9f5",
+    listed: true, art: bodyPartsArt, options: bodyParts, renderRound: renderBodyPartsRound,
+    finishClip: "bodyparts-all-done.mp3", finishTitle: "Hehe!", finishCopy: "Attizi is all tickled out!",
+    prompt: (item) => ({ text: item.promptText, clip: item.clip }) },
+  { id: "athome", title: "At Home", topic: "Routines & Needs", tint: "#fff2df", edge: "#eed4b2",
+    listed: true, art: athomeArt, submenuPrompt: "What should we play at home?", submenu: ["athome-routines", "athome-need"] },
+  { id: "athome-routines", title: "Daily Routines", topic: "Daily Routines", tint: "#e6f7f2", edge: "#bfe3d8",
+    options: athomeRoutines, art: athomeRoutinesArt, parent: "athome", renderRound: renderAtHomeRound,
+    finishClip: "athome-routines-done.mp3", finishTitle: "All ready!", finishCopy: "You helped Attizi all day long!",
+    prompt: (item) => ({ text: item.steps[0].promptText, clip: item.steps[0].clip }) },
+  { id: "athome-need", title: "What Do I Need?", topic: "What Do I Need?", tint: "#f2e9ff", edge: "#d8c4f4",
+    options: athomeNeedOptions, art: athomeNeedArt, parent: "athome", renderRound: renderAtHomeRound,
+    finishClip: "athome-need-done.mp3", finishTitle: "Great helper!", finishCopy: "You knew just what Attizi needed!",
+    prompt: (item) => ({ text: item.promptText, clip: item.clip }) },
   { id: "dinocars", title: "Dino Cars", topic: "Shapes", tint: "#fff1df", edge: "#f0d3b0",
     listed: true, art: dinoCarsArt, options: dinoCarOptions, renderRound: renderDinoCarsRound,
     finishClip: "dinocars-all-done.mp3", finishTitle: "Zoom, zoom!", finishCopy: "All the dinosaurs drove away!",
     prompt: () => ({ text: "Who fits in this car?", clip: "dinocars-prompt.mp3" }) },
+  { id: "shark", title: "Hungry Shark", topic: "Fruits & Veggies", tint: "#e3f6ff", edge: "#bce2f5",
+    listed: true, art: sharkArt, submenuPrompt: "What should Shark eat?", submenu: ["shark-fruits", "shark-veggies"] },
+  { id: "shark-fruits", title: "Hungry Shark", topic: "Fruits", tint: "#fff3dc", edge: "#f0d5a8",
+    options: sharkFruits, art: sharkFruitsArt, parent: "shark", renderRound: renderSharkRound,
+    finishClip: "shark-all-done.mp3", finishTitle: "Chomp chomp!", finishCopy: "Shark’s tummy is full of yummy snacks!",
+    prompt: (item) => ({ text: item.promptText, clip: item.clip }) },
+  { id: "shark-veggies", title: "Hungry Shark", topic: "Vegetables", tint: "#e6f7df", edge: "#bfe3b6",
+    options: sharkVeggies, art: sharkVeggiesArt, parent: "shark", renderRound: renderSharkRound,
+    finishClip: "shark-all-done.mp3", finishTitle: "Chomp chomp!", finishCopy: "Shark’s tummy is full of yummy snacks!",
+    prompt: (item) => ({ text: item.promptText, clip: item.clip }) },
 ];
 
 const skills = [
@@ -215,13 +264,22 @@ const skills = [
     games: ["train-shapes", "bridge-shapes", "dinocars"] },
   { id: "animals", title: "Animals", image: "animals", tint: "#eef7e0", edge: "#d4e6b8",
     prompt: "Pick an animals game!",
-    games: ["barnyard"] },
+    games: ["barnyard", "zoo"] },
   { id: "music", title: "Music", image: "music", tint: "#fde9ef", edge: "#f1d5e1",
     prompt: "Pick a music game!",
     games: ["xylophone-free", "xylophone-copy"] },
   { id: "clothes", title: "Clothes", art: dressupArt, tint: "#fff0f4", edge: "#f1d0de",
     prompt: "Pick a clothes game!",
     games: ["dressup-boy", "dressup-girl"] },
+  { id: "bodyparts", title: "Body Parts", art: bodyPartsArt, tint: "#f3e8ff", edge: "#dec9f5",
+    prompt: "Pick a body parts game!",
+    games: ["bodyparts"] },
+  { id: "athome", title: "At Home", art: athomeArt, tint: "#fff2df", edge: "#eed4b2",
+    prompt: "Pick an at-home game!",
+    games: ["athome-routines", "athome-need"] },
+  { id: "food", title: "Fruits & Veggies", art: sharkArt, tint: "#e3f6ff", edge: "#bce2f5",
+    prompt: "Pick a fruits & veggies game!",
+    games: ["shark-fruits", "shark-veggies"] },
 ];
 
 const home = document.querySelector("#home");
