@@ -1,14 +1,10 @@
 # Attizi
 
-Attizi is a static web app for toddler learning games.
-
-- **Feed the T. rex**. Rex asks for a color, then children tap or swipe a nugget from his tray.
-- **T. rex ABCs**. Feed Rex the letter he asks for, from A to Z. His voice clips are bundled for offline play.
-- **Balloon Pop**. Match the color shown to pop a balloon in a burst of confetti. A wrong balloon makes a “Poot!” sound and deflates as it falls. Both sound effects are bundled for offline play.
-
-The web version uses plain HTML, CSS, and JavaScript and runs directly from `public/`.
+Attizi is a static web app for toddler learning games covering colors, letters, numbers, shapes, sizes, animals, music, and everyday skills, with bundled voice prompts and sound effects for offline play.
 
 [Play Attizi](https://keeganwitt.github.io/attizi-games/)
+
+The web version uses plain HTML, CSS, and JavaScript and runs directly from `public/`.
 
 ## Play locally
 
@@ -50,7 +46,7 @@ Run the platform’s sync command after editing shared web files. It packages th
 
 See [the editable SVG artwork and export guide](artwork/README.md) for the mascot, game illustrations, and app icons, and [the audio sources and voice guide](audio/README.md) for voice models, prosody transforms, and `.mp3` export settings.
 
-Attizi’s mascot and game illustrations were generated with the built-in image generation tool. The app uses the final flat cartoon variants exported as `.webp`. Rex’s nine color requests, 26 letter requests, two reactions, finish line, and Balloon Pop sound effects are stored as `.wav` masters in `audio/` and shipped as mono `.mp3` clips in `public/assets/`.
+Attizi’s mascot and game illustrations were generated with the built-in image generation tool. The app uses the final flat cartoon variants exported as `.webp`. Voice prompts and sound effects are stored as `.wav` masters in `audio/` and shipped as mono `.mp3` clips in `public/assets/`.
 
 <details>
 <summary>Image prompts</summary>
