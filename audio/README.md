@@ -19,6 +19,7 @@ All TTS clips below were generated with [`msedge-tts`](https://www.npmjs.com/pac
 | **Load the Train** | `train-*.mp3` | `msedge-tts` | `en-ZA-LeahNeural` | Default |
 | **Fix the Bridge** | `bridge-*.mp3` | `msedge-tts` | `en-AU-WilliamMultilingualNeural` | Default |
 | **Dress Up** | `dressup-*.mp3` | `msedge-tts` | `en-AU-NatashaNeural` | Default |
+| **Dino Cars** | `dinocars-*.mp3` | `msedge-tts` | `en-US-AriaNeural` | Default |
 
 ### Barnyard animal sound clips
 
@@ -63,6 +64,9 @@ Generated with `msedge-tts` (`en-US-AnaNeural`, `AUDIO_24KHZ_96KBITRATE_MONO_MP3
 | **Dress Up** | Put on right clothing | `playDressPop` in `public/dressup.js` | Soft cloth swish (80 ms bandpass noise `1400 → 2600 Hz`) + upward triangle pop (`420 → 680 Hz`) |
 | **Dress Up** | Finish 4-piece outfit | `playOutfitFanfare` in `public/dressup.js` | Short 4-note ascending triangle fanfare (C5–C6) |
 | **Dress Up** | Pick wrong clothing | `playBoing` in `public/dressup.js` | Soft cartoon pitch-bent sine boing |
+| **Dino Cars** | Dino hops into car | `playHopPop` in `public/dinocars.js` | Upward triangle hop pop (`280 → 640 Hz`) + soft seat thump |
+| **Dino Cars** | Car speeds off | `playCarZoom` in `public/dinocars.js` | Bandpass-filtered dual-sawtooth engine rev (`95 → 270 Hz`), cheerful horn toot, and high-pass wind whoosh |
+| **Dino Cars** | Wrong dino bounces back | `playCarHonk` in `public/dinocars.js` | Playful cartoon double horn (`440 Hz` + `554 Hz` bandpass-filtered sawtooth, two short blasts) |
 
 ## Generating new clips
 

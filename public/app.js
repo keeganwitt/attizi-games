@@ -17,6 +17,7 @@ import {
   dressupGirlArt,
   renderDressupRound,
 } from "./dressup.js";
+import { dinoCarOptions, dinoCarsArt, renderDinoCarsRound } from "./dinocars.js";
 
 const colors = [
   ["Red", "#ed4b42"], ["Blue", "#4c91ec"], ["Yellow", "#f4bd3f"],
@@ -190,6 +191,10 @@ const games = [
       const first = clothingById[item.items[0]];
       return { text: first.promptText, clip: first.clip };
     } },
+  { id: "dinocars", title: "Dino Cars", topic: "Shapes", tint: "#fff1df", edge: "#f0d3b0",
+    listed: true, art: dinoCarsArt, options: dinoCarOptions, renderRound: renderDinoCarsRound,
+    finishClip: "dinocars-all-done.mp3", finishTitle: "Zoom, zoom!", finishCopy: "All the dinosaurs drove away!",
+    prompt: () => ({ text: "Who fits in this car?", clip: "dinocars-prompt.mp3" }) },
 ];
 
 const skills = [
@@ -207,7 +212,7 @@ const skills = [
     games: ["baskets-sizes", "buildings-sizes"] },
   { id: "shapes", title: "Shapes", image: "shapes", tint: "#eaf7e8", edge: "#c8e5c4",
     prompt: "Pick a shapes game!",
-    games: ["train-shapes", "bridge-shapes"] },
+    games: ["train-shapes", "bridge-shapes", "dinocars"] },
   { id: "animals", title: "Animals", image: "animals", tint: "#eef7e0", edge: "#d4e6b8",
     prompt: "Pick an animals game!",
     games: ["barnyard"] },

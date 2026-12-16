@@ -1,0 +1,496 @@
+.dinocars-card-art {
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+}
+.dinocars-card-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.submenu-art .dinocars-card-art {
+  width: 100%;
+  height: 100%;
+}
+
+.board:has(.dinocars-playfield) {
+  position: relative;
+  max-width: 920px;
+  min-height: 0;
+  margin-inline: auto;
+  padding: clamp(10px, min(2.4vw, 2.3dvh), 20px);
+}
+
+.dinocars-playfield {
+  display: grid;
+  gap: clamp(8px, 1.4dvh, 14px);
+}
+
+.dinocars-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dinocars-heading h1 {
+  font-size: clamp(1.5rem, 4.1vw, 2.4rem);
+}
+
+.dinocars-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.board .dinocars-prompt h2 {
+  margin: 0;
+  max-width: none;
+  font-size: clamp(1.06rem, 2.8vw, 1.54rem);
+  text-align: left;
+}
+
+.dinocars-stage {
+  position: relative;
+  overflow: hidden;
+  height: clamp(200px, 37dvh, 300px);
+  border: 3px solid #2d2142;
+  border-radius: 24px;
+  background: linear-gradient(180deg, #98dcff 0%, #dcf4ff 64%, #7ec965 64%, #6ab852 100%);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dinocars-sky {
+  position: absolute;
+  inset: 0 0 36% 0;
+  pointer-events: none;
+}
+.dinocars-sun {
+  position: absolute;
+  top: clamp(10px, 2dvh, 18px);
+  right: clamp(14px, 3vw, 28px);
+  width: clamp(34px, 6vw, 52px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffd84d;
+  border: 3px solid #2d2142;
+  box-shadow: 0 0 0 8px #ffe98e66;
+}
+.dinocars-cloud {
+  position: absolute;
+  height: clamp(16px, 2.8vw, 24px);
+  border-radius: 999px;
+  background: #fffdf8f0;
+  border: 2px solid #2d214222;
+}
+.dinocars-cloud::before,
+.dinocars-cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: #fffdf8f0;
+}
+.dinocars-cloud-1 {
+  top: 14%;
+  left: 10%;
+  width: clamp(50px, 9.5vw, 84px);
+}
+.dinocars-cloud-1::before {
+  width: 48%;
+  height: 135%;
+  top: -55%;
+  left: 18%;
+}
+.dinocars-cloud-1::after {
+  width: 36%;
+  height: 108%;
+  top: -36%;
+  right: 16%;
+}
+.dinocars-cloud-2 {
+  top: 22%;
+  left: 56%;
+  width: clamp(44px, 8vw, 72px);
+}
+.dinocars-cloud-2::before {
+  width: 50%;
+  height: 130%;
+  top: -50%;
+  left: 22%;
+}
+
+.dinocars-hills {
+  position: absolute;
+  inset: 38% 0 32% 0;
+  pointer-events: none;
+}
+.dinocars-hill {
+  position: absolute;
+  bottom: 0;
+  border-radius: 50% 50% 0 0;
+  border-top: 2.5px solid #2d214233;
+}
+.dinocars-hill-1 {
+  left: -8%;
+  width: 58%;
+  height: 78%;
+  background: #8fd66d;
+}
+.dinocars-hill-2 {
+  right: -10%;
+  width: 60%;
+  height: 88%;
+  background: #7bc75c;
+}
+
+.dinocars-road {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 30%;
+  background: #6c677c;
+  border-top: 4px solid #2d2142;
+  pointer-events: none;
+}
+.dinocars-road-dashes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52%;
+  height: 7px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(
+    90deg,
+    #ffd84d 0 34px,
+    transparent 34px 66px
+  );
+  opacity: 0.9;
+}
+
+.dinocars-car {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  width: clamp(210px, 44vw, 310px);
+  aspect-ratio: 280 / 150;
+  transform: translateX(-50%);
+  pointer-events: none;
+  will-change: transform;
+}
+.dinocars-car[data-hovered="true"] {
+  filter: drop-shadow(0 0 14px #ffd84dcc);
+}
+.dinocars-car[data-state="entering"] {
+  animation: dinocars-enter 540ms cubic-bezier(.22, 1, .36, 1) forwards;
+}
+.dinocars-car[data-state="honk"] {
+  animation: dinocars-honk 460ms ease-in-out;
+}
+.dinocars-car[data-state="seated"] {
+  animation: dinocars-bounce 300ms cubic-bezier(.34, 1.56, .64, 1);
+}
+.dinocars-car[data-state="zooming"] {
+  animation: dinocars-zoom 1050ms cubic-bezier(.55, 0, .92, .36) forwards;
+}
+
+.dinocars-car-back,
+.dinocars-car-front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10%;
+  height: 80%;
+}
+.dinocars-car-back {
+  z-index: 1;
+}
+.dinocars-car-front {
+  z-index: 3;
+}
+.dinocars-car-back svg,
+.dinocars-car-front svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dinocars-seat {
+  position: absolute;
+  left: 25%;
+  bottom: 36%;
+  width: 44%;
+  aspect-ratio: 120 / 100;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+}
+.dinocars-silhouette,
+.dinocars-driver {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+}
+.dinocars-silhouette svg,
+.dinocars-driver svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.dinocars-silhouette {
+  filter: drop-shadow(0 0 6px #fffdf8cc);
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+.dinocars-car[data-hovered="true"] .dinocars-silhouette {
+  transform: scale(1.07);
+}
+.dinocars-silhouette svg * {
+  fill: #2d2142 !important;
+  stroke: #2d2142 !important;
+}
+.dinocars-silhouette svg .dino-detail {
+  display: none;
+}
+.dinocars-seat[data-filled="true"] .dinocars-silhouette {
+  opacity: 0;
+}
+.dinocars-driver {
+  opacity: 0;
+  transform: scale(0.75) translateY(-10px);
+  transition: transform 220ms cubic-bezier(.34, 1.56, .64, 1), opacity 160ms ease;
+}
+.dinocars-seat[data-filled="true"] .dinocars-driver {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.dinocars-wheel {
+  position: absolute;
+  bottom: 0;
+  width: 21%;
+  aspect-ratio: 1;
+  z-index: 4;
+}
+.dinocars-wheel svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.dinocars-wheel-back {
+  left: 16%;
+}
+.dinocars-wheel-front {
+  right: 17%;
+}
+.dinocars-car[data-state="entering"] .dinocars-wheel {
+  animation: dinocars-spin 360ms linear infinite;
+}
+.dinocars-car[data-state="zooming"] .dinocars-wheel {
+  animation: dinocars-spin 160ms linear infinite;
+}
+
+.dinocars-exhaust {
+  position: absolute;
+  left: -4%;
+  bottom: 22%;
+  width: 1px;
+  height: 1px;
+  z-index: 0;
+}
+.dinocars-puff {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fffdf8d8;
+  border: 2.5px solid #2d214244;
+  animation: dinocars-puff 520ms ease-out forwards;
+}
+
+.dinocars-confetti {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  z-index: 6;
+}
+.dinocars-confetti-bit {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  border: 1.5px solid #2d2142;
+  animation: dinocars-confetti 880ms cubic-bezier(.16, .84, .44, 1) forwards;
+}
+
+.dinocars-tray {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 18px);
+}
+
+.dinocars-choice {
+  display: grid;
+  place-items: center;
+  min-height: clamp(88px, 17dvh, 134px);
+  padding: clamp(8px, 1.5vw, 14px);
+  border: 3px solid #2d2142;
+  border-radius: 22px;
+  background: #fffdf8;
+  box-shadow: 0 5px 0 #2d214222;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 140ms ease, box-shadow 140ms ease, opacity 180ms ease;
+}
+.dinocars-choice:hover:not(:disabled):not(.is-dragging) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #2d214228;
+}
+.dinocars-choice:active:not(:disabled):not(.is-dragging) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #2d214222;
+}
+.dinocars-choice.is-dragging {
+  position: relative;
+  z-index: 20;
+  cursor: grabbing;
+  box-shadow: 0 14px 24px #2d214230;
+  transition: none;
+}
+.dinocars-choice[data-used="true"] {
+  opacity: 0.25;
+  pointer-events: none;
+}
+.dinocars-choice[data-result="wrong"] {
+  border-color: #ed4b42;
+  background: #fff1f0;
+  animation: dinocars-shake 340ms ease-in-out;
+}
+.dinocars-choice-art {
+  width: clamp(72px, 14vw, 118px);
+  aspect-ratio: 120 / 100;
+  display: block;
+}
+.dinocars-choice-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dinocars-feedback {
+  min-height: 1.4em;
+  margin: 0;
+  text-align: center;
+}
+
+@keyframes dinocars-enter {
+  0% {
+    transform: translateX(-160%);
+  }
+  82% {
+    transform: translateX(-46%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes dinocars-zoom {
+  0% {
+    transform: translateX(-50%) scaleX(1);
+  }
+  18% {
+    transform: translateX(-58%) scaleX(0.96) rotate(-2deg);
+  }
+  100% {
+    transform: translateX(175%) scaleX(1.04) rotate(1deg);
+  }
+}
+
+@keyframes dinocars-honk {
+  0%, 100% {
+    transform: translateX(-50%) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-52%) rotate(-3deg) scaleY(1.04);
+  }
+  45% {
+    transform: translateX(-48%) rotate(3deg) scaleY(0.97);
+  }
+  70% {
+    transform: translateX(-51%) rotate(-2deg) scaleY(1.03);
+  }
+}
+
+@keyframes dinocars-bounce {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  45% {
+    transform: translateX(-50%) translateY(6px) scaleY(0.95);
+  }
+}
+
+@keyframes dinocars-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dinocars-puff {
+  0% {
+    opacity: 0.95;
+    transform: translate(0, 0) scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-54px, var(--py, -16px)) scale(1.6);
+  }
+}
+
+@keyframes dinocars-confetti {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(1.1);
+  }
+}
+
+@keyframes dinocars-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+@media (max-height: 680px) {
+  .dinocars-stage {
+    height: clamp(168px, 34dvh, 240px);
+  }
+  .dinocars-choice {
+    min-height: clamp(74px, 15dvh, 108px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dinocars-car,
+  .dinocars-wheel,
+  .dinocars-choice {
+    animation: none !important;
+  }
+}

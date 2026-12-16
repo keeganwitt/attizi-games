@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `attizi:${scope.pathname}:`;
-const appCache = `${cachePrefix}v36`;
+const appCache = `${cachePrefix}v37`;
 const files = [
   "./", "./index.html", "./styles.css", "./app.js", "./rex.js", "./balloons.js",
   "./barnyard.js", "./barnyard.css",
@@ -12,6 +12,7 @@ const files = [
   "./train.js", "./train.css",
   "./dressup.js", "./dressup.css",
   "./bridge.js", "./bridge.css",
+  "./dinocars.js", "./dinocars.css",
   "./manifest.webmanifest",
   "./assets/attizi.webp", "./assets/attizi-try-again.mp3", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/maskable-512.png",
   "./assets/rex-ready.webp", "./assets/rex-chomp.webp", "./assets/rex-spit.webp",
@@ -58,6 +59,7 @@ const files = [
   "./assets/bridge-green.mp3", "./assets/bridge-purple.mp3", "./assets/bridge-orange.mp3",
   "./assets/bridge-circle.mp3", "./assets/bridge-square.mp3", "./assets/bridge-triangle.mp3",
   "./assets/bridge-star.mp3", "./assets/bridge-diamond.mp3", "./assets/bridge-all-done.mp3",
+  "./assets/dinocars-prompt.mp3", "./assets/dinocars-all-done.mp3",
   "./assets/colors.webp", "./assets/shapes.webp", "./assets/counting.webp",
   "./assets/animals.webp", "./assets/letters.webp", "./assets/music.webp",
   "./assets/fredoka.woff2", "./assets/nunito.woff2",
