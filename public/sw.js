@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `attizi:${scope.pathname}:`;
-const appCache = `${cachePrefix}v15`;
+const appCache = `${cachePrefix}v16`;
 const files = [
   "./", "./index.html", "./styles.css", "./app.js", "./rex.js", "./balloons.js", "./manifest.webmanifest",
   "./assets/attizi.png", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/maskable-512.png",
@@ -17,7 +17,11 @@ const files = [
 ];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(appCache).then((cache) => cache.addAll(files)));
+  event.waitUntil(
+    caches.open(appCache)
+      .then((cache) => cache.addAll(files.map((file) => new Request(file, { cache: "reload" }))))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener("activate", (event) => {

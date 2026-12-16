@@ -75,6 +75,7 @@ let installPrompt;
 let installed = nativeApp || navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
 let lastGameLink;
 let disposeRound;
+let pendingUpdate = false;
 
 try {
   soundOn = localStorage.getItem("attizi-sound") !== "off";
@@ -338,6 +339,10 @@ function route(playOnEntry = false) {
   }
   if (returning) {
     leaveRound();
+    if (pendingUpdate) {
+      location.reload();
+      return;
+    }
     (lastGameLink ?? document.querySelector(".game-card")).focus();
   }
 }
@@ -372,7 +377,18 @@ window.addEventListener("appinstalled", () => {
 });
 
 if (!nativeApp && "serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch((error) => {
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let reloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController || reloading) return;
+    if (!playArea.hidden) {
+      pendingUpdate = true;
+      return;
+    }
+    reloading = true;
+    location.reload();
+  });
+  navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch((error) => {
     console.error("Attizi could not set up offline play.", error);
   });
 }
