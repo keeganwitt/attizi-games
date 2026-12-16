@@ -122,7 +122,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.06; font-weight: 600; }
 .hero-copy { padding: 39px 0 46px clamp(35px, 5vw, 76px); z-index: 1; }
 .hero h1 { font-size: clamp(3.2rem, 6.1vw, 5.75rem); letter-spacing: -.036em; }
 .hero h1 span { color: #8751c0; }
-.hero p { font-size: clamp(1rem, 2.1vw, 1.32rem); color: var(--muted); margin: 14px 0 26px; }
+.hero p { font-size: clamp(1rem, 2.1vw, 1.32rem); color: var(--muted); margin-top: 14px; }
 .primary {
   display: inline-flex;
   gap: 11px;
@@ -139,12 +139,6 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.06; font-weight: 600; }
 }
 .primary:hover { background: #7540b9; }
 .primary:active { translate: 0 2px; box-shadow: 0 2px 0 #502783; }
-.play-icon {
-  width: 13px;
-  height: 14px;
-  background: currentColor;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-}
 .hero-art { min-height: 350px; position: relative; align-self: stretch; display: grid; place-items: center; }
 .orbit {
   position: absolute;
@@ -244,6 +238,16 @@ body:has(.back-button:not([hidden])) .site-footer { display: none; }
 .round-actions { display: flex; justify-content: center; flex-wrap: wrap; align-items: center; gap: 12px; }
 .finish-mascot { width: 135px; height: 135px; object-fit: contain; margin: 8px auto; }
 .finish-copy { margin-bottom: 20px; }
+.submenu { display: grid; justify-items: center; }
+.submenu-mascot { width: clamp(96px, 22dvh, 175px); aspect-ratio: 1; object-fit: contain; margin-bottom: 6px; }
+.submenu-copy { margin: 8px 0 clamp(14px, 3dvh, 26px); font-size: clamp(1rem, 2.5vw, 1.35rem); color: var(--muted); }
+.submenu-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2.5vw, 20px);
+  width: min(100%, 660px);
+}
+.submenu-card { background: #fffdf8; }
 @keyframes wobble { 25% { translate: -4px; } 75% { translate: 4px; } }
 
 .board:has(.rex-landscape) {
@@ -690,6 +694,10 @@ dialog p { margin: 10px 0; }
   .game-card strong { font-size: 1rem; }
   .game-card small { margin-top: 2px; font-size: .75rem; }
   .card-arrow { display: none; }
+  .submenu-choices { grid-template-columns: 1fr; }
+  .submenu-card { grid-template-columns: 60px 1fr 27px; gap: 10px; min-height: 82px; padding: 10px 14px; text-align: left; }
+  .submenu-card img { width: 60px; height: 60px; }
+  .submenu-card .card-arrow { display: grid; }
 }
 
 @media (max-height: 800px) {
@@ -721,8 +729,7 @@ dialog p { margin: 10px 0; }
   .hero { grid-template-columns: 1.1fr 1fr; margin-top: 9px; }
   .hero-copy { padding-block: 7px; }
   .hero h1 { font-size: clamp(1.75rem, 5.6vw, 3rem); }
-  .hero p { margin: 5px 0 9px; }
-  .hero .primary { min-height: 44px; }
+  .hero p { margin-top: 5px; }
   .games { margin-block: 10px 12px; }
   .games h2 { font-size: 1.6rem; margin-bottom: 8px; }
   .game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -750,6 +757,9 @@ dialog p { margin: 10px 0; }
   .balloon-choice { min-height: 92px; }
   .balloon-feedback { margin-top: 4px; font-size: 1.2rem; }
   .finish-mascot { width: 94px; height: 94px; }
+  .submenu-mascot { width: 76px; }
+  .submenu-copy { margin: 4px 0 10px; }
+  .submenu-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

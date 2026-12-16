@@ -30,10 +30,12 @@ const music = [
 ];
 
 const games = [
+  { id: "rex", title: "Feed the T. rex", topic: "Colors & Letters", tint: "#eaf5d8", edge: "#d2e5ba",
+    listed: true, image: "rex-ready", submenu: ["colors", "letters"] },
   { id: "colors", title: "Feed the T. rex", topic: "Colors", tint: "#eaf5d8", edge: "#d2e5ba", options: colors,
-    listed: true, image: "rex-ready", rex: true, prompt: (item) => ({ voice: item.label.toLowerCase() }) },
+    image: "colors", parent: "rex", rex: true, prompt: (item) => ({ voice: item.label.toLowerCase() }) },
   { id: "letters", title: "T. rex ABCs", topic: "Letters", tint: "#f1e8fc", edge: "#e5d5f6", options: letters,
-    listed: true, rex: true, prompt: (item) => ({ voice: item.label.toLowerCase() }) },
+    image: "letters", parent: "rex", rex: true, prompt: (item) => ({ voice: item.label.toLowerCase() }) },
   { id: "balloons", title: "Balloon Pop", topic: "Colors", tint: "#eaf7ff", edge: "#c8e4f4", options: colors,
     listed: true, art: balloonArt, renderRound: renderBalloonRound, finishClip: "balloon-all-done.mp3",
     prompt: (item) => ({
@@ -79,6 +81,7 @@ let installed = nativeApp || navigator.standalone === true || matchMedia("(displ
 let lastGameLink;
 let disposeRound;
 let pendingUpdate = false;
+let backHash = "games";
 
 try {
   soundOn = localStorage.getItem("attizi-sound") !== "off";
@@ -294,6 +297,7 @@ function showRound() {
 }
 
 function showFinish() {
+  const parent = game.parent ? games.find(({ id }) => id === game.parent) : undefined;
   board.innerHTML = `
     <div class="progress-stars" aria-label="3 of 3 stars">★★★</div>
     <img class="finish-mascot" src="./assets/${game.rex ? "rex-chomp" : "attizi"}.png" alt="">
@@ -301,7 +305,8 @@ function showFinish() {
     <p class="finish-copy">${game.rex ? "Thanks for feeding Rex!" : "You found all three stars!"}</p>
     <div class="round-actions">
       <button class="primary replay-button" type="button">Play again</button>
-      <a class="pill" href="#games">Pick another game</a>
+      ${parent ? `<a class="pill" href="#play-${parent.id}">${parent.topic}</a>` : ""}
+      <a class="pill" href="#games">${parent ? "All games" : "Pick another game"}</a>
     </div>`;
   board.querySelector(".replay-button").addEventListener("click", () => {
     startGame(game);
@@ -315,6 +320,38 @@ function showFinish() {
   } else {
     say("Great job! You found all three stars!");
   }
+}
+
+function showSubmenu(entry) {
+  leaveRound();
+  setPalette(board, entry);
+  board.innerHTML = `
+    <div class="submenu">
+      <img class="submenu-mascot" src="./assets/${entry.image}.png" alt="">
+      <h1 id="game-title" tabindex="-1">${entry.title}</h1>
+      <p class="submenu-copy">What should Rex eat?</p>
+      <div class="submenu-choices"></div>
+    </div>`;
+  const list = board.querySelector(".submenu-choices");
+  for (const childId of entry.submenu) {
+    const child = games.find(({ id }) => id === childId);
+    const link = document.createElement("a");
+    link.className = "game-card submenu-card";
+    link.href = `#play-${child.id}`;
+    setPalette(link, child);
+    link.innerHTML = `
+      <img src="./assets/${child.image ?? child.id}.png" width="82" height="82" alt="">
+      <span><strong>${child.topic}</strong><small>${child.title}</small></span>
+      <span class="card-arrow" aria-hidden="true">›</span>`;
+    link.addEventListener("click", (event) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState(null, "", link.href);
+      route(true);
+    });
+    list.append(link);
+  }
+  board.querySelector("#game-title").focus({ preventScroll: true });
 }
 
 function startGame(entry) {
@@ -331,13 +368,21 @@ function updateInstallButton() {
 
 function route(playOnEntry = false) {
   const entry = games.find(({ id }) => location.hash === `#play-${id}`);
+  const parent = entry?.parent ? games.find(({ id }) => id === entry.parent) : undefined;
   const returning = !playArea.hidden && !entry;
   stopSound();
   playArea.hidden = !entry;
   backButton.hidden = !entry;
+  backHash = parent ? `play-${parent.id}` : "games";
+  backButton.innerHTML = `<span aria-hidden="true">←</span> ${parent ? parent.title : "All games"}`;
   brand.hidden = Boolean(entry);
   home.hidden = Boolean(entry);
   updateInstallButton();
+  if (entry?.submenu) {
+    showSubmenu(entry);
+    window.scrollTo(0, 0);
+    return;
+  }
   if (entry) {
     startGame(entry);
     window.scrollTo(0, 0);
@@ -354,7 +399,7 @@ function route(playOnEntry = false) {
   }
 }
 
-backButton.addEventListener("click", () => { location.hash = "games"; });
+backButton.addEventListener("click", () => { location.hash = backHash; });
 window.addEventListener("hashchange", () => route());
 route();
 
