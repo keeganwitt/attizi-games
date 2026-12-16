@@ -48,6 +48,8 @@ Run the platform’s sync command after editing shared web files. It packages th
 
 ## Art and fonts
 
+See [the editable SVG artwork and export guide](artwork/README.md) for the mascot, game illustrations, and app icons.
+
 Attizi’s mascot and game illustrations were generated with the built-in image generation tool. The app uses the final flat cartoon variants. Rex’s nine color requests, 26 letter requests, two reactions, and finish line are bundled from the provided WAV files.
 
 <details>

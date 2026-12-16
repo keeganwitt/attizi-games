@@ -15,3 +15,7 @@ Attizi is a touch-first learning game collection for toddlers. Treat the iPad to
 - Bundle game assets locally. Add new files to the service worker’s precache list and update its cache version. Verify a web game can be reopened and played offline after the first online load.
 - Run `npm run sync:android` or `npm run sync:ios` to refresh the native bundles after editing shared files. Keep generated bundles and build outputs out of version control.
 - Verify gameplay with touch input at iPad portrait and landscape sizes and on a small phone. Check the menu, the tray or choices, and the finish screen. For native changes, build and test Android when available and use Xcode on macOS for iOS.
+
+## Artwork
+
+- Keep editable SVG masters in [artwork](artwork/README.md). Use them as the source for new raster exports and place web exports in `public/assets/`.
