@@ -35,8 +35,11 @@ const games = [
   { id: "letters", title: "T. rex ABCs", topic: "Letters", tint: "#f1e8fc", edge: "#e5d5f6", options: letters,
     listed: true, rex: true, prompt: (item) => ({ voice: item.label.toLowerCase() }) },
   { id: "balloons", title: "Balloon Pop", topic: "Colors", tint: "#eaf7ff", edge: "#c8e4f4", options: colors,
-    listed: true, art: balloonArt, renderRound: renderBalloonRound,
-    prompt: (item) => ({ text: `Pop the ${item.label.toLowerCase()} balloon!` }) },
+    listed: true, art: balloonArt, renderRound: renderBalloonRound, finishClip: "balloon-all-done.mp3",
+    prompt: (item) => ({
+      text: `Pop the ${item.label.toLowerCase()} balloons!`,
+      clip: `balloon-${item.label.toLowerCase()}.mp3`,
+    }) },
   { id: "shapes", title: "Shape Match", topic: "Shapes", tint: "#e7f5e8", edge: "#d0e9d6", options: shapes,
     prompt: (item) => ({ text: `Where’s the ${item.label.toLowerCase()}?` }) },
   { id: "counting", title: "Count Stars", topic: "Numbers", tint: "#fff1cc", edge: "#f1e1ae", options: numbers,
@@ -89,7 +92,7 @@ function paintSoundToggle() {
 }
 
 function updatePromptControl(button) {
-  const soundAvailable = promptClip.voice || (promptClip.notes ? "AudioContext" in window : "speechSynthesis" in window);
+  const soundAvailable = promptClip.voice || promptClip.clip || (promptClip.notes ? "AudioContext" in window : "speechSynthesis" in window);
   button.hidden = !soundOn || !soundAvailable;
 }
 
@@ -103,7 +106,7 @@ function stopSound() {
 function playClip(clip) {
   if (!soundOn) return;
   stopSound();
-  gameAudio.src = `./assets/${clip}.wav`;
+  gameAudio.src = `./assets/${clip.includes(".") ? clip : `${clip}.wav`}`;
   gameAudio.play().catch(() => {});
   return gameAudio;
 }
@@ -149,6 +152,8 @@ function playNotes(notes) {
 function readPrompt() {
   if (promptClip.voice) {
     playRexVoice(promptClip.voice);
+  } else if (promptClip.clip) {
+    playClip(promptClip.clip);
   } else if (promptClip.notes) {
     playNotes(promptClip.notes);
   } else {
@@ -305,6 +310,8 @@ function showFinish() {
   board.querySelector("#game-title").focus({ preventScroll: true });
   if (game.rex) {
     playRexVoice("all-done");
+  } else if (game.finishClip) {
+    playClip(game.finishClip);
   } else {
     say("Great job! You found all three stars!");
   }
