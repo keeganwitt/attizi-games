@@ -19,9 +19,9 @@ export function renderRexRound(board, {
         <button class="pill repeat-button" type="button"><span class="speaker" aria-hidden="true"></span>Hear Rex</button>
       </div>
       <div class="rex-character" data-pose="ready" role="img" aria-label="Rex waits with his mouth open">
-        <img class="rex-ready" src="./assets/rex-ready.png" alt="" width="448" height="448">
-        <img class="rex-chomp" src="./assets/rex-chomp.png" alt="" width="448" height="448">
-        <img class="rex-spit" src="./assets/rex-spit.png" alt="" width="448" height="448">
+        <img class="rex-ready" src="./assets/rex-ready.webp" alt="" width="448" height="448">
+        <img class="rex-chomp" src="./assets/rex-chomp.webp" alt="" width="448" height="448">
+        <img class="rex-spit" src="./assets/rex-spit.webp" alt="" width="448" height="448">
         <span class="rex-mouth" aria-hidden="true"></span>
       </div>
     </div>

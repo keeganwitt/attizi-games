@@ -1,6 +1,6 @@
 @font-face {
   font-family: Fredoka;
-  src: url("./assets/fredoka.ttf") format("truetype");
+  src: url("./assets/fredoka.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
@@ -8,7 +8,7 @@
 
 @font-face {
   font-family: Nunito;
-  src: url("./assets/nunito.ttf") format("truetype");
+  src: url("./assets/nunito.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 900;
   font-display: swap;
@@ -175,7 +175,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.06; font-weight: 600; }
 }
 .game-card:hover { translate: 0 -3px; box-shadow: 0 6px 0 var(--edge); }
 .game-card:active { translate: 0 2px; box-shadow: 0 1px 0 var(--edge); }
-.game-card img, .balloon-card-art { width: 82px; height: 82px; object-fit: contain; }
+.game-card img, .balloon-card-art, .barnyard-card-art, .fireflies-card-art, .fish-card-art, .baskets-card-art, .xylophone-card-art, .buildings-card-art, .train-card-art { width: 82px; height: 82px; object-fit: contain; }
 .game-card strong { display: block; font: 600 clamp(1.19rem, 1.8vw, 1.48rem)/1.12 var(--display); }
 .game-card small { display: block; margin-top: 4px; font-size: .82rem; color: var(--muted); }
 .card-arrow {
@@ -681,8 +681,50 @@ dialog p { margin: 10px 0; }
 
 @media (max-width: 950px) {
   .game-card { grid-template-columns: 62px 1fr 27px; gap: 9px; padding-inline: 11px; }
-  .game-card img, .balloon-card-art { width: 62px; height: 62px; }
+  .game-card img, .balloon-card-art, .barnyard-card-art, .fireflies-card-art, .fish-card-art, .baskets-card-art, .xylophone-card-art, .buildings-card-art, .train-card-art { width: 62px; height: 62px; }
   .card-arrow { width: 27px; height: 27px; }
+}
+
+.attizi-peek {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(0px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(18px, 115%) rotate(8deg);
+  transition: transform .34s cubic-bezier(.22, 1.32, .36, 1), opacity .22s ease;
+}
+
+.attizi-peek[data-state="peek"] {
+  opacity: 1;
+  transform: translate(0, 22%) rotate(-6deg);
+}
+
+.attizi-peek img {
+  width: clamp(92px, 18vw, 134px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 6px 12px rgba(45, 33, 66, .2));
+}
+
+.attizi-peek-bubble {
+  margin: 0 10px -8px 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--edge, #e3d5f5);
+  background: #fffdf8;
+  color: var(--ink);
+  font: 600 .92rem/1.15 var(--display);
+  box-shadow: 0 4px 12px rgba(45, 33, 66, .14);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attizi-peek { transition: opacity .15s ease; transform: translate(0, 22%); }
 }
 
 @media (max-width: 760px) {
@@ -718,7 +760,7 @@ dialog p { margin: 10px 0; }
   .games { margin-block: 25px 32px; }
   .game-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 86px), 1fr)); gap: 8px; }
   .game-card { grid-template-columns: 1fr; gap: 3px; min-height: 92px; padding: 6px 4px; text-align: center; }
-  .game-card img, .balloon-card-art { justify-self: center; height: 42px; width: 52px; }
+  .game-card img, .balloon-card-art, .barnyard-card-art, .fireflies-card-art, .fish-card-art, .baskets-card-art, .xylophone-card-art, .buildings-card-art, .train-card-art { justify-self: center; height: 42px; width: 52px; }
   .game-card strong { font-size: 1rem; }
   .game-card small { margin-top: 2px; font-size: .75rem; }
   .card-arrow { display: none; }
@@ -762,7 +804,7 @@ dialog p { margin: 10px 0; }
   .games h2 { font-size: 1.6rem; margin-bottom: 8px; }
   .game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .game-card { grid-template-columns: 46px minmax(0, 1fr); min-height: 68px; gap: 6px; padding: 6px 8px; }
-  .game-card img, .balloon-card-art { width: 46px; height: 46px; }
+  .game-card img, .balloon-card-art, .barnyard-card-art, .fireflies-card-art, .fish-card-art, .baskets-card-art, .xylophone-card-art, .buildings-card-art, .train-card-art { width: 46px; height: 46px; }
   .game-card strong { font-size: 1.08rem; }
   .card-arrow { display: none; }
   .footer-inner { min-height: 44px; }

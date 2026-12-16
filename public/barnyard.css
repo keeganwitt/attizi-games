@@ -1,0 +1,386 @@
+.barnyard-card-art {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+}
+
+.submenu-art .barnyard-card-art {
+  width: 100%;
+  height: 100%;
+}
+
+.board:has(.barnyard-scene) {
+  position: relative;
+  max-width: 900px;
+  min-height: 0;
+  margin-inline: auto;
+  padding: clamp(10px, min(2.4vw, 2.6dvh), 24px);
+}
+
+.barnyard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+
+.barnyard-heading h1 {
+  font-size: clamp(1.7rem, 5vw, 3.1rem);
+  letter-spacing: -.025em;
+}
+
+.barnyard-heading .progress-stars {
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  white-space: nowrap;
+  color: #4d6b35;
+}
+
+.barnyard-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-block: clamp(8px, 1.8dvh, 16px);
+}
+
+.board .barnyard-prompt h2 {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 8px 18px;
+  min-height: 44px;
+  border: 2px solid #d5e4be;
+  border-radius: 30px;
+  background: #fffdf6;
+  font-size: clamp(1.15rem, 3.8vw, 1.95rem);
+  color: #2d2142;
+}
+
+.barnyard-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: clamp(230px, 50dvh, 410px);
+  padding: clamp(10px, 2vw, 22px) clamp(8px, 2.4vw, 24px) clamp(14px, 2.8dvh, 26px);
+  border: 2px solid #c6dfb2;
+  border-radius: 24px;
+  background: #d8f1ff;
+  touch-action: manipulation;
+}
+
+.barnyard-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.barnyard-animals {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2.4vw, 24px);
+  width: min(100%, 720px);
+  align-items: end;
+}
+
+.barnyard-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.barnyard-animal {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(2px, 0.8dvh, 6px);
+  width: 100%;
+  min-height: clamp(118px, 24dvh, 188px);
+  padding: clamp(6px, 1.2vw, 12px) clamp(4px, 1vw, 10px);
+  border: 2px solid #ffffffcc;
+  border-radius: 24px;
+  background: #fffdf6d9;
+  box-shadow: 0 5px 0 #749f4a55;
+  touch-action: manipulation;
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease, background-color .16s ease;
+}
+
+.barnyard-animal:not(:disabled):hover {
+  transform: translateY(-4px);
+  border-color: var(--purple);
+  background: #fffdf6f5;
+  box-shadow: 0 8px 0 #749f4a66;
+}
+
+.barnyard-animal:not(:disabled):active {
+  transform: translateY(2px) scale(.97);
+  box-shadow: 0 2px 0 #749f4a55;
+}
+
+.barnyard-animal[data-result="correct"] {
+  border-color: #3f9148;
+  background: #fffbe6;
+  box-shadow: 0 0 0 4px #ffd84d99, 0 6px 0 #3f914855;
+  animation: barnyard-celebrate .55s ease-out;
+}
+
+.barnyard-animal[data-speaking="true"] {
+  animation: barnyard-speak .42s ease-in-out 2;
+}
+
+.barnyard-animal[data-result="wrong"] {
+  border-color: #c2808e;
+  background: #fff4f6;
+  animation: barnyard-wobble .36s ease-in-out;
+}
+
+.barnyard-animal-svg {
+  width: clamp(72px, 16vw, 128px);
+  max-height: clamp(72px, 18dvh, 128px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 3px 0 #2d214222);
+}
+
+.barnyard-animal-label {
+  display: inline-block;
+  padding: 2px 11px;
+  border-radius: 999px;
+  background: #f3ecfa;
+  border: 1px solid #dfd2f0;
+  font-family: var(--display);
+  font-size: clamp(.9rem, 2.3vw, 1.18rem);
+  font-weight: 600;
+  color: #2d2142;
+  line-height: 1.2;
+}
+
+.barnyard-sparkles {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.barnyard-sparkle {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--barnyard-sparkle-color, #ffd84d);
+  box-shadow: 0 0 8px var(--barnyard-sparkle-color, #ffd84d);
+  animation: barnyard-glitter 1.15s ease-out var(--barnyard-sparkle-delay, 0ms) both;
+}
+
+.barnyard-sparkle-star {
+  width: 16px;
+  height: 16px;
+  border-radius: 0;
+  clip-path: polygon(50% 0%, 63% 35%, 100% 50%, 63% 65%, 50% 100%, 37% 65%, 0% 50%, 37% 35%);
+}
+
+.barnyard-attizi {
+  position: absolute;
+  right: clamp(6px, 2vw, 18px);
+  bottom: -4px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+  transform: translateY(120%);
+  opacity: 0;
+  transition: transform .36s cubic-bezier(.22, 1.28, .36, 1), opacity .22s ease;
+}
+
+.barnyard-attizi[data-mood="yay"] {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+.barnyard-attizi[data-mood="peek"] {
+  transform: translateY(40%) rotate(-7deg);
+  opacity: 1;
+}
+
+.barnyard-attizi-img {
+  width: clamp(82px, 16vw, 132px);
+  max-height: clamp(82px, 24dvh, 132px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 10px #2d214233);
+}
+
+.barnyard-attizi[data-mood="yay"] .barnyard-attizi-img {
+  animation: barnyard-attizi-hop .55s ease-in-out 2;
+}
+
+.barnyard-attizi-bubble {
+  margin-bottom: -8px;
+  margin-right: 10px;
+  padding: 6px 12px;
+  border: 2px solid #2d2142;
+  border-radius: 16px;
+  background: #fffdf6;
+  box-shadow: 0 3px 0 #2d214222;
+  font-family: var(--display);
+  font-size: clamp(.82rem, 2.2vw, 1.05rem);
+  font-weight: 600;
+  color: #2d2142;
+  white-space: nowrap;
+}
+
+.barnyard-feedback {
+  min-height: 1.45em;
+  margin-top: 6px;
+  font: 600 clamp(1.05rem, 3.4vw, 1.55rem)/1.35 var(--display);
+  color: var(--purple);
+}
+
+@keyframes barnyard-glitter {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.2) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--barnyard-sparkle-x)), calc(-50% + var(--barnyard-sparkle-y))) scale(1.15) rotate(var(--barnyard-sparkle-spin));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--barnyard-sparkle-x)), calc(-50% + var(--barnyard-sparkle-y) + 26px)) scale(.4) rotate(calc(var(--barnyard-sparkle-spin) + 90deg));
+  }
+}
+
+@keyframes barnyard-celebrate {
+  0% { transform: scale(1); }
+  40% { transform: translateY(-8px) scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes barnyard-speak {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  35% { transform: translateY(-7px) rotate(-3deg); }
+  70% { transform: translateY(-4px) rotate(3deg); }
+}
+
+@keyframes barnyard-wobble {
+  20% { transform: translateX(-6px) rotate(-2deg); }
+  50% { transform: translateX(6px) rotate(2deg); }
+  80% { transform: translateX(-4px) rotate(-1deg); }
+}
+
+@keyframes barnyard-attizi-hop {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-10px) scale(1.04); }
+}
+
+@media (max-width: 950px) {
+  .barnyard-card-art {
+    width: 62px;
+    height: 62px;
+  }
+}
+
+@media (max-width: 480px) {
+  .barnyard-card-art {
+    justify-self: center;
+    height: 42px;
+    width: 52px;
+  }
+
+  .barnyard-scene {
+    height: clamp(210px, 47dvh, 320px);
+    padding: 8px 6px 12px;
+  }
+
+  .barnyard-animals {
+    gap: 6px;
+  }
+
+  .barnyard-animal {
+    min-height: clamp(106px, 22dvh, 148px);
+    border-radius: 18px;
+  }
+
+  .barnyard-animal-svg {
+    width: clamp(62px, 22vw, 90px);
+  }
+
+  .barnyard-attizi-img {
+    width: 78px;
+  }
+}
+
+@media (max-height: 500px) {
+  .barnyard-card-art {
+    width: 46px;
+    height: 46px;
+  }
+
+  .board:has(.barnyard-scene) {
+    padding: 8px;
+  }
+
+  .barnyard-heading h1 {
+    font-size: 1.65rem;
+  }
+
+  .barnyard-prompt {
+    margin-block: 5px;
+  }
+
+  .board .barnyard-prompt h2 {
+    min-height: 36px;
+    padding: 4px 14px;
+    font-size: clamp(1rem, 3.4vw, 1.35rem);
+  }
+
+  .barnyard-scene {
+    height: clamp(150px, 46dvh, 220px);
+    padding: 6px 10px 8px;
+  }
+
+  .barnyard-animal {
+    min-height: clamp(92px, 28dvh, 126px);
+    padding: 4px 6px;
+    border-radius: 16px;
+  }
+
+  .barnyard-animal-svg {
+    width: clamp(56px, 14dvh, 84px);
+    max-height: clamp(56px, 17dvh, 84px);
+  }
+
+  .barnyard-attizi-img {
+    width: 72px;
+  }
+
+  .barnyard-feedback {
+    margin-top: 3px;
+    font-size: 1.05rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barnyard-animal,
+  .barnyard-attizi,
+  .barnyard-attizi-img,
+  .barnyard-sparkle {
+    animation: none !important;
+    transition: none !important;
+  }
+}

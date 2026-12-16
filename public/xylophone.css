@@ -1,0 +1,419 @@
+.game-card .xylophone-card-art {
+  width: 82px;
+  height: 82px;
+  display: block;
+}
+
+.submenu-art .xylophone-card-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.board:has(.xylophone-stage) {
+  max-width: 900px;
+  min-height: 0;
+  margin-inline: auto;
+  padding: clamp(10px, min(2.6vw, 2.6dvh), 24px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(6px, 1.4dvh, 14px);
+}
+
+.xylophone-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+
+.xylophone-heading h1 {
+  font-size: clamp(1.65rem, 4.8vw, 3rem);
+  letter-spacing: -0.025em;
+}
+
+.xylophone-heading .progress-stars {
+  font-size: clamp(1rem, 2.8vw, 1.6rem);
+  white-space: nowrap;
+}
+
+.xylophone-mode-badge {
+  font: 700 clamp(1.1rem, 2.8vw, 1.55rem)/1 var(--display);
+  color: var(--purple);
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.xylophone-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.board .xylophone-prompt h2 {
+  margin: 0;
+  max-width: none;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  font-size: clamp(1.1rem, 3.1vw, 1.75rem);
+  text-align: left;
+}
+
+.xylophone-tune-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.xylophone-tune-dot {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 700 1rem/1 var(--display);
+  border: 2px solid #cbb6e6;
+  background: #fff;
+  color: #a994c6;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.xylophone-tune-dot[data-matched="true"] {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: #fff;
+  transform: scale(1.12);
+}
+
+.xylophone-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.xylophone-song-btn[aria-pressed="true"] {
+  background: #efe3fb;
+  border-color: var(--purple);
+}
+
+.xylophone-done-btn {
+  min-height: 44px;
+  padding: 8px 18px;
+  font-size: 0.92rem;
+}
+
+.xylophone-stage {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(22px, 4.5dvh, 42px) clamp(8px, 2vw, 22px) clamp(12px, 2.2dvh, 22px);
+  border-radius: 26px;
+  border: 2px solid #e7d4ba;
+  background: linear-gradient(180deg, #fffdf9 0%, #fff6e8 100%);
+  box-shadow: inset 0 -6px 0 #ebd8bc;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: visible;
+}
+
+.xylophone-frame {
+  position: absolute;
+  left: clamp(6px, 1.5vw, 16px);
+  right: clamp(6px, 1.5vw, 16px);
+  bottom: clamp(18px, 4dvh, 36px);
+  height: clamp(24px, 5dvh, 42px);
+  border-radius: 14px;
+  background: linear-gradient(180deg, #deb98a 0%, #c89d68 100%);
+  border: 2px solid #b18550;
+  box-shadow: 0 5px 0 #9f7543;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.xylophone-bars {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(5px, 1.5vw, 16px);
+  height: clamp(180px, 43dvh, 320px);
+}
+
+.xylophone-bar {
+  position: relative;
+  height: calc(var(--bar-height) * 100%);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.12s ease;
+}
+
+.xylophone-bar:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 4px;
+  border-radius: 20px;
+}
+
+.xylophone-monster {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 74px);
+  margin-bottom: -10px;
+  pointer-events: none;
+  transform-origin: center bottom;
+  transition: transform 0.16s ease;
+}
+
+.xylophone-monster-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 3px 0 #2d214222);
+}
+
+.xylophone-bar-body {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 92px;
+  border-radius: clamp(14px, 2.4vw, 22px);
+  background: linear-gradient(180deg, var(--bar-shine) 0%, var(--bar-color) 24%, var(--bar-color) 100%);
+  border: 3px solid var(--bar-edge);
+  box-shadow:
+    inset 0 4px 0 #ffffff55,
+    inset 0 -6px 0 #0000001c,
+    0 6px 0 var(--bar-edge),
+    0 10px 14px #2d21421f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(10px, 2dvh, 18px) 4px clamp(10px, 1.8dvh, 16px);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+}
+
+.xylophone-rivet {
+  width: clamp(8px, 1.4vw, 12px);
+  height: clamp(8px, 1.4vw, 12px);
+  border-radius: 50%;
+  background: #fff9ef;
+  border: 2px solid var(--bar-edge);
+  box-shadow: inset 0 2px 0 #00000018;
+}
+
+.xylophone-note-label {
+  font: 700 clamp(1.2rem, 3.2vw, 2rem)/1 var(--display);
+  color: #fff;
+  text-shadow: 0 2px 0 var(--bar-edge);
+}
+
+.xylophone-bar:hover .xylophone-bar-body {
+  filter: brightness(1.05);
+}
+
+.xylophone-bar:active .xylophone-bar-body,
+.xylophone-bar[data-playing="true"] .xylophone-bar-body {
+  transform: translateY(4px) scale(0.98);
+  box-shadow:
+    inset 0 4px 0 #ffffff77,
+    0 2px 0 var(--bar-edge),
+    0 0 22px var(--bar-shine);
+  filter: brightness(1.1);
+}
+
+.xylophone-bar[data-playing="true"] .xylophone-monster {
+  animation: xylophone-monster-dance 0.36s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+.xylophone-bar[data-playing="wobble"] {
+  animation: xylophone-bar-wobble 0.3s ease-in-out;
+}
+
+.xylophone-bar[data-target="true"] .xylophone-bar-body {
+  box-shadow:
+    inset 0 4px 0 #ffffff88,
+    0 6px 0 var(--bar-edge),
+    0 0 0 5px #fff7c2,
+    0 0 24px 6px #ffd24d;
+  animation: xylophone-target-pulse 1.1s ease-in-out infinite;
+}
+
+.xylophone-bar[data-target="true"] .xylophone-monster {
+  animation: xylophone-monster-beckon 1.1s ease-in-out infinite;
+}
+
+.xylophone-float-note {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  font: 700 clamp(1.35rem, 3.4vw, 2rem)/1 var(--display);
+  color: var(--note-color, var(--purple));
+  text-shadow: 0 2px 0 #fff, 0 0 8px #fff;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  animation: xylophone-note-rise 0.8s ease-out var(--note-delay, 0ms) forwards;
+}
+
+.xylophone-feedback {
+  min-height: 1.5em;
+  margin: 0;
+  font: 700 clamp(1rem, 2.5vw, 1.3rem)/1.25 var(--display);
+  color: var(--purple);
+}
+
+@keyframes xylophone-monster-dance {
+  0% { transform: translateY(0) scale(1) rotate(0deg); }
+  35% { transform: translateY(-16px) scale(1.16, 1.08) rotate(-7deg); }
+  70% { transform: translateY(-6px) scale(1.06, 0.96) rotate(6deg); }
+  100% { transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+@keyframes xylophone-monster-beckon {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-9px) scale(1.1); }
+}
+
+@keyframes xylophone-target-pulse {
+  0%, 100% {
+    box-shadow:
+      inset 0 4px 0 #ffffff88,
+      0 6px 0 var(--bar-edge),
+      0 0 0 4px #fff7c2,
+      0 0 18px 4px #ffd24d;
+  }
+  50% {
+    box-shadow:
+      inset 0 4px 0 #ffffffaa,
+      0 6px 0 var(--bar-edge),
+      0 0 0 7px #fff7c2,
+      0 0 30px 10px #ffc539;
+  }
+}
+
+@keyframes xylophone-bar-wobble {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+@keyframes xylophone-note-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--note-drift) * 0.35), -16px) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--note-drift)), -64px) scale(0.9);
+  }
+}
+
+@media (max-width: 950px) {
+  .game-card .xylophone-card-art {
+    width: 62px;
+    height: 62px;
+  }
+}
+
+@media (max-width: 600px) {
+  .xylophone-prompt {
+    justify-content: center;
+  }
+
+  .board .xylophone-prompt h2 {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .xylophone-bars {
+    gap: 5px;
+    height: clamp(165px, 41dvh, 260px);
+  }
+
+  .xylophone-monster {
+    margin-bottom: -6px;
+  }
+
+  .xylophone-bar-body {
+    border-width: 2.5px;
+    border-radius: 13px;
+    padding-block: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-card .xylophone-card-art {
+    justify-self: center;
+    width: 52px;
+    height: 42px;
+  }
+}
+
+@media (max-height: 500px) {
+  .game-card .xylophone-card-art {
+    width: 46px;
+    height: 46px;
+  }
+
+  .board:has(.xylophone-stage) {
+    padding: 8px 10px;
+    gap: 5px;
+  }
+
+  .xylophone-heading h1 {
+    font-size: 1.5rem;
+  }
+
+  .board .xylophone-prompt h2 {
+    font-size: clamp(0.98rem, 3.2vw, 1.3rem);
+  }
+
+  .xylophone-stage {
+    padding: 14px 10px 8px;
+    border-radius: 18px;
+  }
+
+  .xylophone-bars {
+    height: clamp(132px, 42dvh, 200px);
+  }
+
+  .xylophone-monster {
+    width: min(100%, 48px);
+    margin-bottom: -6px;
+  }
+
+  .xylophone-bar-body {
+    min-height: 64px;
+    padding-block: 6px;
+  }
+
+  .xylophone-feedback {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xylophone-bar[data-target="true"] .xylophone-bar-body {
+    box-shadow:
+      inset 0 4px 0 #ffffff88,
+      0 6px 0 var(--bar-edge),
+      0 0 0 6px #ffd24d;
+  }
+}

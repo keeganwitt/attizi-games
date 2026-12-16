@@ -1,25 +1,18 @@
 import { renderRexRound } from "./rex.js";
 import { balloonArt, renderBalloonRound } from "./balloons.js";
+import { barnyardAnimals, barnyardArt, renderBarnyardRound } from "./barnyard.js";
+import { fireflyCounts, firefliesArt, renderFirefliesRound } from "./fireflies.js";
+import { fishColors, fishNumbers, fishArt, renderFishRound } from "./fish.js";
+import { basketColorOptions, basketSizeOptions, basketsArt, renderBasketsRound } from "./baskets.js";
+import { xylophoneFreeOptions, xylophoneCopyOptions, xylophoneArt, renderXylophoneRound } from "./xylophone.js";
+import { buildingColorOptions, buildingSizeOptions, buildingsArt, renderBuildingsRound } from "./buildings.js";
+import { trainColorOptions, trainShapeOptions, trainNumberOptions, trainArt, renderTrainRound } from "./train.js";
 
 const colors = [
   ["Red", "#ed4b42"], ["Blue", "#4c91ec"], ["Yellow", "#f4bd3f"],
   ["Green", "#57b954"], ["Purple", "#9c67d7"], ["Orange", "#f78b32"],
   ["Pink", "#ef8cbb"], ["Black", "#25232a"], ["White", "#ffffff"],
 ].map(([label, color]) => ({ label, color }));
-
-const shapes = [
-  ["Circle", "#a169d8"], ["Square", "#50b786"], ["Triangle", "#f4b83f"], ["Diamond", "#f66775"],
-].map(([label, color]) => ({ label, color, kind: label.toLowerCase() }));
-
-const numbers = Array.from({ length: 5 }, (_, index) => ({
-  label: String(index + 1),
-  picture: String(index + 1),
-}));
-
-const animals = [
-  ["Cow", "🐮", "moo"], ["Duck", "🦆", "quack"], ["Dog", "🐶", "woof"],
-  ["Cat", "🐱", "meow"], ["Pig", "🐷", "oink"], ["Sheep", "🐑", "baa"],
-].map(([label, picture, sound]) => ({ label, picture, sound }));
 
 const letters = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (label) => ({ label, letter: label, color: "#f5bc64" }));
 const balloonLetterColors = ["#ed4b42", "#4c91ec", "#f4bd3f", "#57b954", "#9c67d7", "#f78b32", "#ef8cbb"];
@@ -28,12 +21,6 @@ const balloonLetters = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (label, index) =
   letter: label,
   color: balloonLetterColors[index % balloonLetterColors.length],
 }));
-
-const music = [
-  { label: "Up", picture: "↗", notes: [262, 330, 392] },
-  { label: "Down", picture: "↘", notes: [392, 330, 262] },
-  { label: "Same", picture: "→", notes: [330, 330, 330] },
-];
 
 const games = [
   { id: "rex", title: "Feed the T. rex", topic: "Colors & Letters", tint: "#eaf5d8", edge: "#d2e5ba",
@@ -56,17 +43,106 @@ const games = [
       text: `Pop the letter ${item.label} balloons!`,
       clip: `balloon-letter-${item.label.toLowerCase()}.mp3`,
     }) },
-  { id: "shapes", title: "Shape Match", topic: "Shapes", tint: "#e7f5e8", edge: "#d0e9d6", options: shapes,
-    prompt: (item) => ({ text: `Where’s the ${item.label.toLowerCase()}?` }) },
-  { id: "counting", title: "Count Stars", topic: "Numbers", tint: "#fff1cc", edge: "#f1e1ae", options: numbers,
-    prompt: (item) => ({ text: "How many stars?", picture: "★ ".repeat(Number(item.label)).trim(), description: `${item.label} stars` }) },
-  { id: "animals", title: "Animal Friends", topic: "Animals", tint: "#e8f3ff", edge: "#d1e4f7", options: animals,
-    prompt: (item) => ({ text: `Who says “${item.sound}”?` }) },
-  { id: "music", title: "Music Play", topic: "Sounds", tint: "#fde9ef", edge: "#f1d5e1", options: music,
+  { id: "barnyard", title: "Barnyard", topic: "Animals", tint: "#eef7e0", edge: "#d4e6b8",
+    listed: true, art: barnyardArt, options: barnyardAnimals, renderRound: renderBarnyardRound,
+    finishClip: "barnyard-all-done.mp3",
     prompt: (item) => ({
-      text: "Which way do the notes go?",
-      picture: { Up: "▂ ▄ ▆", Down: "▆ ▄ ▂", Same: "▄ ▄ ▄" }[item.label],
-      description: `Notes go ${item.label.toLowerCase()}`,
+      text: `Who says “${item.sound}”?`,
+      clip: `barnyard-${item.id}.mp3`,
+    }) },
+  { id: "fireflies", title: "Catch Fireflies", topic: "Numbers", tint: "#e6ecfc", edge: "#c8d5f5",
+    listed: true, art: firefliesArt, options: fireflyCounts, renderRound: renderFirefliesRound,
+    finishClip: "fireflies-all-done.mp3",
+    prompt: (item) => ({
+      text: `Catch ${item.count} ${item.count === 1 ? "firefly" : "fireflies"}!`,
+      clip: `fireflies-catch-${item.count}.mp3`,
+    }) },
+  { id: "fish", title: "Swimming Fish", topic: "Colors & Numbers", tint: "#e3f5fd", edge: "#bfe3f5",
+    listed: true, art: fishArt, submenuPrompt: "Which fish should we find?", submenu: ["fish-colors", "fish-numbers"] },
+  { id: "fish-colors", title: "Swimming Fish", topic: "Colors", tint: "#e3f5fd", edge: "#bfe3f5",
+    options: fishColors, image: "colors", parent: "fish", renderRound: renderFishRound,
+    finishClip: "fish-all-done.mp3",
+    prompt: (item) => ({
+      text: `Tap the ${item.label.toLowerCase()} fish!`,
+      clip: `fish-${item.label.toLowerCase()}.mp3`,
+    }) },
+  { id: "fish-numbers", title: "Fish Numbers", topic: "Numbers", tint: "#fff1cc", edge: "#f1e1ae",
+    options: fishNumbers, image: "counting", parent: "fish", renderRound: renderFishRound,
+    finishClip: "fish-all-done.mp3",
+    prompt: (item) => ({
+      text: `Tap the number ${item.number} fish!`,
+      clip: `fish-${item.number}.mp3`,
+    }) },
+  { id: "baskets", title: "Sorting Baskets", topic: "Colors & Sizes", tint: "#fff0dc", edge: "#f2d5b1",
+    listed: true, art: basketsArt, submenuPrompt: "How should we sort?", submenu: ["baskets-colors", "baskets-sizes"] },
+  { id: "baskets-colors", title: "Sorting Baskets", topic: "Colors", tint: "#fff0dc", edge: "#f2d5b1",
+    options: basketColorOptions, image: "colors", parent: "baskets", renderRound: renderBasketsRound,
+    finishClip: "baskets-all-done.mp3",
+    prompt: (item) => ({
+      text: `Put this in the ${item.label.toLowerCase()} basket!`,
+      clip: `baskets-${item.label.toLowerCase()}.mp3`,
+    }) },
+  { id: "baskets-sizes", title: "Big & Small Baskets", topic: "Big & Small", tint: "#e7f5e8", edge: "#d0e9d6",
+    options: basketSizeOptions, image: "shapes", parent: "baskets", renderRound: renderBasketsRound,
+    finishClip: "baskets-all-done.mp3",
+    prompt: (item) => ({
+      text: `Put the ${item.size} one in the ${item.size} basket!`,
+      clip: `baskets-${item.size}.mp3`,
+    }) },
+  { id: "xylophone", title: "Monster Band", topic: "Music", tint: "#fde9ef", edge: "#f1d5e1",
+    listed: true, art: xylophoneArt, submenuPrompt: "How should we play music?", submenu: ["xylophone-free", "xylophone-copy"] },
+  { id: "xylophone-free", title: "Monster Band", topic: "Free Play", tint: "#fde9ef", edge: "#f1d5e1",
+    options: xylophoneFreeOptions, image: "music", parent: "xylophone", renderRound: renderXylophoneRound,
+    finishClip: "xylophone-all-done.mp3",
+    prompt: () => ({
+      text: "Tap the rainbow bars to make music!",
+      clip: "xylophone-free.mp3",
+    }) },
+  { id: "xylophone-copy", title: "Copy the Tune", topic: "Copy the Tune", tint: "#f1e8fc", edge: "#e5d5f6",
+    options: xylophoneCopyOptions, image: "music", parent: "xylophone", renderRound: renderXylophoneRound,
+    finishClip: "xylophone-all-done.mp3",
+    prompt: () => ({
+      text: "Listen, then tap the glowing monster!",
+      clip: "xylophone-copy.mp3",
+    }) },
+  { id: "buildings", title: "Stack Buildings", topic: "Colors & Sizes", tint: "#e8f3ff", edge: "#cde0f8",
+    listed: true, art: buildingsArt, submenuPrompt: "How should we build?", submenu: ["buildings-colors", "buildings-sizes"] },
+  { id: "buildings-colors", title: "Stack Buildings", topic: "Colors", tint: "#e8f3ff", edge: "#cde0f8",
+    options: buildingColorOptions, image: "colors", parent: "buildings", renderRound: renderBuildingsRound,
+    finishClip: "buildings-all-done.mp3",
+    prompt: (item) => ({
+      text: `Stack the ${item.label.toLowerCase()} floor!`,
+      clip: item.clip,
+    }) },
+  { id: "buildings-sizes", title: "Big to Small Tower", topic: "Big to Small", tint: "#fff1cc", edge: "#f1e1ae",
+    options: buildingSizeOptions, image: "shapes", parent: "buildings", renderRound: renderBuildingsRound,
+    finishClip: "buildings-all-done.mp3",
+    prompt: () => ({
+      text: "Stack the biggest floor next!",
+      clip: "buildings-biggest.mp3",
+    }) },
+  { id: "train", title: "Load the Train", topic: "Colors, Shapes & Numbers", tint: "#eaf7e8", edge: "#c8e5c4",
+    listed: true, art: trainArt, submenuPrompt: "What should we load?", submenu: ["train-colors", "train-shapes", "train-numbers"] },
+  { id: "train-colors", title: "Color Train", topic: "Colors", tint: "#eaf7e8", edge: "#c8e5c4",
+    options: trainColorOptions, image: "colors", parent: "train", renderRound: renderTrainRound,
+    finishClip: "train-all-done.mp3",
+    prompt: () => ({
+      text: "Load the matching colors onto the train!",
+      clip: "train-colors.mp3",
+    }) },
+  { id: "train-shapes", title: "Shape Train", topic: "Shapes", tint: "#e7f5e8", edge: "#d0e9d6",
+    options: trainShapeOptions, image: "shapes", parent: "train", renderRound: renderTrainRound,
+    finishClip: "train-all-done.mp3",
+    prompt: () => ({
+      text: "Load the matching shapes onto the train!",
+      clip: "train-shapes.mp3",
+    }) },
+  { id: "train-numbers", title: "Number Train", topic: "Numbers", tint: "#fff1cc", edge: "#f1e1ae",
+    options: trainNumberOptions, image: "counting", parent: "train", renderRound: renderTrainRound,
+    finishClip: "train-all-done.mp3",
+    prompt: () => ({
+      text: "Load the matching numbers onto the train!",
+      clip: "train-numbers.mp3",
     }) },
 ];
 
@@ -75,6 +151,8 @@ const brand = document.querySelector(".brand");
 const backButton = document.querySelector("#back-button");
 const playArea = document.querySelector("#play-area");
 const board = document.querySelector("#board");
+const attiziPeek = document.querySelector("#attizi-peek");
+const attiziPeekBubble = attiziPeek.querySelector(".attizi-peek-bubble");
 const soundToggle = document.querySelector("#sound-toggle");
 const installButton = document.querySelector("#install-button");
 const installDialog = document.querySelector("#install-dialog");
@@ -94,6 +172,9 @@ let installPrompt;
 let installed = nativeApp || navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
 let lastGameLink;
 let disposeRound;
+let attiziPeekTimer;
+let attiziRepeatTimer;
+let attiziOnEnd;
 let pendingUpdate = false;
 let backHash = "games";
 
@@ -113,7 +194,17 @@ function updatePromptControl(button) {
   button.hidden = !soundOn || !soundAvailable;
 }
 
+function cancelAttiziRepeat() {
+  clearTimeout(attiziRepeatTimer);
+  attiziRepeatTimer = undefined;
+  if (attiziOnEnd) {
+    gameAudio.removeEventListener("ended", attiziOnEnd);
+    attiziOnEnd = undefined;
+  }
+}
+
 function stopSound() {
+  cancelAttiziRepeat();
   gameAudio.pause();
   window.speechSynthesis?.cancel();
   for (const note of activeNotes) note.stop();
@@ -123,9 +214,53 @@ function stopSound() {
 function playClip(clip) {
   if (!soundOn) return;
   stopSound();
-  gameAudio.src = `./assets/${clip.includes(".") ? clip : `${clip}.wav`}`;
+  gameAudio.src = `./assets/${clip.includes(".") ? clip : `${clip}.mp3`}`;
   gameAudio.play().catch(() => {});
   return gameAudio;
+}
+
+function hideAttiziPeek() {
+  clearTimeout(attiziPeekTimer);
+  attiziPeekTimer = undefined;
+  cancelAttiziRepeat();
+  delete attiziPeek.dataset.state;
+}
+
+function showAttiziTryAgain(message = "Oops, not that one!", onDone = readPrompt) {
+  clearTimeout(attiziPeekTimer);
+  attiziPeekBubble.textContent = message;
+  attiziPeek.dataset.state = "peek";
+  const activeGame = game;
+  const activeRound = round;
+  const audio = playClip("attizi-try-again.mp3");
+  const scheduleHide = (delay) => {
+    clearTimeout(attiziPeekTimer);
+    attiziPeekTimer = setTimeout(() => {
+      attiziPeekTimer = undefined;
+      delete attiziPeek.dataset.state;
+    }, delay);
+  };
+  if (audio) {
+    attiziOnEnd = () => {
+      attiziOnEnd = undefined;
+      scheduleHide(250);
+      if (typeof onDone === "function") {
+        attiziRepeatTimer = setTimeout(() => {
+          attiziRepeatTimer = undefined;
+          if (!playArea.hidden && game === activeGame && round === activeRound) onDone();
+        }, 260);
+      }
+    };
+    audio.addEventListener("ended", attiziOnEnd, { once: true });
+    audio.addEventListener("error", () => {
+      cancelAttiziRepeat();
+      scheduleHide(900);
+    }, { once: true });
+    scheduleHide(3200);
+  } else {
+    scheduleHide(1400);
+  }
+  return audio;
 }
 
 function playRexVoice(clip) {
@@ -208,7 +343,7 @@ for (const entry of games.filter((item) => item.listed)) {
   link.href = `#play-${entry.id}`;
   setPalette(link, entry);
   link.innerHTML = `
-    ${entry.art ?? `<img src="./assets/${entry.image ?? entry.id}.png" width="82" height="82" alt="">`}
+    ${entry.art ?? `<img src="./assets/${entry.image ?? entry.id}.webp" width="82" height="82" alt="">`}
     <span><strong>${entry.title}</strong><small>${entry.topic}</small></span>
     <span class="card-arrow" aria-hidden="true">›</span>`;
   link.addEventListener("click", (event) => {
@@ -222,13 +357,14 @@ for (const entry of games.filter((item) => item.listed)) {
 }
 
 function leaveRound() {
+  hideAttiziPeek();
   disposeRound?.();
   disposeRound = undefined;
 }
 
 function advanceRound() {
   round++;
-  if (round === roundCount) {
+  if (round === answers.length) {
     leaveRound();
     showFinish();
     return;
@@ -245,15 +381,16 @@ function showRound() {
   const options = shuffled([answer, ...shuffled(game.options.filter((option) => option !== answer)).slice(0, 2)]);
   if (game.rex) {
     disposeRound = renderRexRound(board, {
-      title: game.title, round, total: roundCount, answer, options, readPrompt,
+      title: game.title, round, total: answers.length, answer, options, readPrompt,
       playVoice: playRexVoice, updatePromptControl, advanceRound,
     });
     return;
   }
   if (game.renderRound) {
     disposeRound = game.renderRound(board, {
-      title: game.title, round, total: roundCount, answer, options, prompt,
-      readPrompt, playClip, updatePromptControl, advanceRound,
+      title: game.title, round, total: answers.length, answer, options, prompt,
+      readPrompt, playClip, updatePromptControl, advanceRound, isSoundOn: () => soundOn,
+      showAttiziTryAgain,
     });
     return;
   }
@@ -314,7 +451,7 @@ function showFinish() {
   const parent = game.parent ? games.find(({ id }) => id === game.parent) : undefined;
   board.innerHTML = `
     <div class="progress-stars" aria-label="3 of 3 stars">★★★</div>
-    <img class="finish-mascot" src="./assets/${game.rex ? "rex-chomp" : "attizi"}.png" alt="">
+    <img class="finish-mascot" src="./assets/${game.rex ? "rex-chomp" : "attizi"}.webp" alt="">
     <h1 id="game-title" tabindex="-1">${game.rex ? "Rex is full!" : "Great job!"}</h1>
     <p class="finish-copy">${game.rex ? "Thanks for feeding Rex!" : "You found all three stars!"}</p>
     <div class="round-actions">
@@ -341,7 +478,7 @@ function showSubmenu(entry) {
   setPalette(board, entry);
   const mascot = entry.art
     ? `<div class="submenu-mascot submenu-art" aria-hidden="true">${entry.art}</div>`
-    : `<img class="submenu-mascot" src="./assets/${entry.image}.png" alt="">`;
+    : `<img class="submenu-mascot" src="./assets/${entry.image}.webp" alt="">`;
   board.innerHTML = `
     <div class="submenu">
       ${mascot}
@@ -357,7 +494,7 @@ function showSubmenu(entry) {
     link.href = `#play-${child.id}`;
     setPalette(link, child);
     link.innerHTML = `
-      <img src="./assets/${child.image ?? child.id}.png" width="82" height="82" alt="">
+      <img src="./assets/${child.image ?? child.id}.webp" width="82" height="82" alt="">
       <span><strong>${child.topic}</strong></span>
       <span class="card-arrow" aria-hidden="true">›</span>`;
     link.addEventListener("click", (event) => {
@@ -457,7 +594,13 @@ if (!nativeApp && "serviceWorker" in navigator) {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch((error) => {
+  navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then((registration) => {
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        registration.update().catch(() => {});
+      }
+    });
+  }).catch((error) => {
     console.error("Attizi could not set up offline play.", error);
   });
 }

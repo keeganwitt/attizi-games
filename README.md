@@ -50,7 +50,7 @@ Run the platform’s sync command after editing shared web files. It packages th
 
 See [the editable SVG artwork and export guide](artwork/README.md) for the mascot, game illustrations, and app icons.
 
-Attizi’s mascot and game illustrations were generated with the built-in image generation tool. The app uses the final flat cartoon variants. Rex’s nine color requests, 26 letter requests, two reactions, and finish line are bundled from the provided WAV files.
+Attizi’s mascot and game illustrations were generated with the built-in image generation tool. The app uses the final flat cartoon variants exported as `.webp`. Rex’s nine color requests, 26 letter requests, two reactions, finish line, and Balloon Pop sound effects are stored as `.wav` masters in `audio/` and shipped as mono `.mp3` clips in `public/assets/`.
 
 <details>
 <summary>Image prompts</summary>
