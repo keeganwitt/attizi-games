@@ -22,6 +22,12 @@ const animals = [
 ].map(([label, picture, sound]) => ({ label, picture, sound }));
 
 const letters = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (label) => ({ label, letter: label, color: "#f5bc64" }));
+const balloonLetterColors = ["#ed4b42", "#4c91ec", "#f4bd3f", "#57b954", "#9c67d7", "#f78b32", "#ef8cbb"];
+const balloonLetters = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (label, index) => ({
+  label,
+  letter: label,
+  color: balloonLetterColors[index % balloonLetterColors.length],
+}));
 
 const music = [
   { label: "Up", picture: "↗", notes: [262, 330, 392] },
@@ -31,16 +37,24 @@ const music = [
 
 const games = [
   { id: "rex", title: "Feed the T. rex", topic: "Colors & Letters", tint: "#eaf5d8", edge: "#d2e5ba",
-    listed: true, image: "rex-ready", submenu: ["colors", "letters"] },
+    listed: true, image: "rex-ready", submenuPrompt: "What should Rex eat?", submenu: ["colors", "letters"] },
   { id: "colors", title: "Feed the T. rex", topic: "Colors", tint: "#eaf5d8", edge: "#d2e5ba", options: colors,
     image: "colors", parent: "rex", rex: true, prompt: (item) => ({ voice: item.label.toLowerCase() }) },
   { id: "letters", title: "T. rex ABCs", topic: "Letters", tint: "#f1e8fc", edge: "#e5d5f6", options: letters,
     image: "letters", parent: "rex", rex: true, prompt: (item) => ({ voice: item.label.toLowerCase() }) },
-  { id: "balloons", title: "Balloon Pop", topic: "Colors", tint: "#eaf7ff", edge: "#c8e4f4", options: colors,
-    listed: true, art: balloonArt, renderRound: renderBalloonRound, finishClip: "balloon-all-done.mp3",
+  { id: "balloons", title: "Balloon Pop", topic: "Colors & Letters", tint: "#eaf7ff", edge: "#c8e4f4",
+    listed: true, art: balloonArt, submenuPrompt: "What should we pop?", submenu: ["balloons-colors", "balloons-letters"] },
+  { id: "balloons-colors", title: "Balloon Pop", topic: "Colors", tint: "#eaf7ff", edge: "#c8e4f4", options: colors,
+    image: "colors", parent: "balloons", renderRound: renderBalloonRound, finishClip: "balloon-all-done.mp3",
     prompt: (item) => ({
       text: `Pop the ${item.label.toLowerCase()} balloons!`,
       clip: `balloon-${item.label.toLowerCase()}.mp3`,
+    }) },
+  { id: "balloons-letters", title: "Balloon ABCs", topic: "Letters", tint: "#f1e8fc", edge: "#e5d5f6", options: balloonLetters,
+    image: "letters", parent: "balloons", renderRound: renderBalloonRound, finishClip: "balloon-all-done.mp3",
+    prompt: (item) => ({
+      text: `Pop the letter ${item.label} balloons!`,
+      clip: `balloon-letter-${item.label.toLowerCase()}.mp3`,
     }) },
   { id: "shapes", title: "Shape Match", topic: "Shapes", tint: "#e7f5e8", edge: "#d0e9d6", options: shapes,
     prompt: (item) => ({ text: `Where’s the ${item.label.toLowerCase()}?` }) },
@@ -325,11 +339,14 @@ function showFinish() {
 function showSubmenu(entry) {
   leaveRound();
   setPalette(board, entry);
+  const mascot = entry.art
+    ? `<div class="submenu-mascot submenu-art" aria-hidden="true">${entry.art}</div>`
+    : `<img class="submenu-mascot" src="./assets/${entry.image}.png" alt="">`;
   board.innerHTML = `
     <div class="submenu">
-      <img class="submenu-mascot" src="./assets/${entry.image}.png" alt="">
+      ${mascot}
       <h1 id="game-title" tabindex="-1">${entry.title}</h1>
-      <p class="submenu-copy">What should Rex eat?</p>
+      <p class="submenu-copy">${entry.submenuPrompt}</p>
       <div class="submenu-choices"></div>
     </div>`;
   const list = board.querySelector(".submenu-choices");

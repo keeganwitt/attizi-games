@@ -1,8 +1,10 @@
-const balloon = `<span class="balloon-shape" aria-hidden="true">
-  <span class="balloon-body"></span><span class="balloon-string"></span>
+function balloonMarkup(letter = "") {
+  return `<span class="balloon-shape" aria-hidden="true">
+  <span class="balloon-body">${letter ? `<span class="balloon-letter">${letter}</span>` : ""}</span><span class="balloon-string"></span>
 </span>`;
+}
 
-export const balloonArt = `<span class="balloon-card-art" aria-hidden="true">${balloon.repeat(3)}</span>`;
+export const balloonArt = `<span class="balloon-card-art" aria-hidden="true">${balloonMarkup().repeat(3)}</span>`;
 
 const confettiColors = ["#ee565d", "#ffc539", "#3fafe5", "#8b57d5", "#61be74", "#f88abe"];
 const popsPerRound = 3;
@@ -13,8 +15,9 @@ function updateStars(stars, earned, total) {
   stars.setAttribute("aria-label", `${earned} of ${total} stars`);
 }
 
-function updatePops(dots, popped, label) {
-  dots.setAttribute("aria-label", `${popped} of ${popsPerRound} ${label.toLowerCase()} balloons popped`);
+function updatePops(dots, popped, answer) {
+  const target = answer.letter ? `letter ${answer.letter}` : answer.label.toLowerCase();
+  dots.setAttribute("aria-label", `${popped} of ${popsPerRound} ${target} balloons popped`);
   for (let index = 0; index < dots.children.length; index++) {
     dots.children[index].dataset.popped = String(index < popped);
   }
@@ -36,6 +39,9 @@ function burst(container) {
 export function renderBalloonRound(board, {
   title, round, total, answer, options, prompt, readPrompt, playClip, updatePromptControl, advanceRound,
 }) {
+  const badge = answer.letter
+    ? `<span class="balloon-letter-badge" style="--balloon-color:${answer.color}" aria-hidden="true">${answer.letter}</span>`
+    : `<span class="balloon-swatch" style="--balloon-color:${answer.color}" aria-hidden="true"></span>`;
   board.innerHTML = `
     <div class="balloon-heading">
       <h1 id="game-title" tabindex="-1">${title}</h1>
@@ -43,7 +49,7 @@ export function renderBalloonRound(board, {
     </div>
     <div class="balloon-prompt">
       <h2 id="balloon-prompt">
-        <span class="balloon-swatch" style="--balloon-color:${answer.color}" aria-hidden="true"></span>
+        ${badge}
         <span>${prompt.text}</span>
         <span class="balloon-pops" style="--balloon-color:${answer.color}" role="img">
           ${'<span class="balloon-pop-dot" aria-hidden="true"></span>'.repeat(popsPerRound)}
@@ -76,7 +82,7 @@ export function renderBalloonRound(board, {
   let sinceTarget = 0;
 
   updateStars(stars, round, total);
-  updatePops(popDots, 0, answer.label);
+  updatePops(popDots, 0, answer);
   updatePromptControl(repeat);
   repeat.addEventListener("click", readPrompt);
 
@@ -121,7 +127,7 @@ export function renderBalloonRound(board, {
 
     if (correct) {
       popped++;
-      updatePops(popDots, popped, answer.label);
+      updatePops(popDots, popped, answer);
       burst(item.slot.lastElementChild);
 
       if (popped >= popsPerRound) {
@@ -142,7 +148,7 @@ export function renderBalloonRound(board, {
       return;
     }
 
-    feedback.textContent = `Poot! Look for ${answer.label.toLowerCase()}.`;
+    feedback.textContent = `Poot! Look for ${answer.letter ? answer.letter : answer.label.toLowerCase()}.`;
     schedule(() => {
       removeBalloon(item);
       if (reducedMotion && !finishing) spawnStaticBalloon(item.lane);
@@ -154,7 +160,8 @@ export function renderBalloonRound(board, {
     slot.className = "balloon-slot";
     const tilt = Math.round(Math.random() * 18 - 9);
     slot.style.setProperty("--balloon-tilt", `${tilt}deg`);
-    slot.innerHTML = `<button class="balloon-choice" type="button" aria-label="${option.label} balloon">${balloon}</button>
+    const buttonLabel = option.letter ? `Letter ${option.letter} balloon` : `${option.label} balloon`;
+    slot.innerHTML = `<button class="balloon-choice" type="button" aria-label="${buttonLabel}">${balloonMarkup(option.letter)}</button>
       <div class="balloon-confetti" aria-hidden="true"></div>`;
     const button = slot.firstElementChild;
     button.style.setProperty("--balloon-color", option.color);

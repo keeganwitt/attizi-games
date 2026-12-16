@@ -240,6 +240,7 @@ body:has(.back-button:not([hidden])) .site-footer { display: none; }
 .finish-copy { margin-bottom: 20px; }
 .submenu { display: grid; justify-items: center; }
 .submenu-mascot { width: clamp(96px, 22dvh, 175px); aspect-ratio: 1; object-fit: contain; margin-bottom: 6px; }
+.submenu-art .balloon-card-art { width: 100%; height: 100%; }
 .submenu-copy { margin: 8px 0 clamp(14px, 3dvh, 26px); font-size: clamp(1rem, 2.5vw, 1.35rem); color: var(--muted); }
 .submenu-choices {
   display: grid;
@@ -470,6 +471,19 @@ body:has(.back-button:not([hidden])) .site-footer { display: none; }
   border-radius: 50%;
   background: var(--balloon-color);
 }
+.balloon-letter-badge {
+  width: clamp(24px, 4.6vw, 32px);
+  aspect-ratio: 1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 2px solid #382747;
+  border-radius: 50%;
+  background: var(--balloon-color);
+  color: #fffdf8;
+  font: 700 clamp(.9rem, 2.5vw, 1.25rem)/1 var(--display);
+  text-shadow: 0 1px 0 #382747;
+}
 .balloon-pops {
   display: inline-flex;
   align-items: center;
@@ -562,6 +576,20 @@ body:has(.back-button:not([hidden])) .site-footer { display: none; }
   border-radius: 51% 49% 49% 51% / 43% 43% 57% 57%;
   background: var(--balloon-color);
   box-shadow: inset -7px -8px #2d214226;
+}
+.balloon-letter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 700 clamp(1.85rem, 5dvh, 3rem)/1 var(--display);
+  color: #fffdf8;
+  text-shadow:
+    -2px -2px 0 #382747,
+    2px -2px 0 #382747,
+    -2px 2px 0 #382747,
+    2px 2px 0 #382747,
+    0 3px 0 #382747;
 }
 .balloon-body::before, .balloon-body::after {
   content: "";
