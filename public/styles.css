@@ -724,7 +724,8 @@ dialog p { margin: 10px 0; }
 
 @media (max-width: 950px) {
   .game-card { grid-template-columns: 62px 1fr 27px; gap: 9px; padding-inline: 11px; }
-  .game-card img, .balloon-card-art, .barnyard-card-art, .fireflies-card-art, .fish-card-art, .baskets-card-art, .xylophone-card-art, .buildings-card-art, .train-card-art, .bridge-card-art { width: 62px; height: 62px; }
+  #home .game-card > :first-child, #board .submenu-card > :first-child { width: 62px; height: 62px; }
+  .submenu-choices[data-many] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .card-arrow { width: 27px; height: 27px; }
 }
 
@@ -790,7 +791,6 @@ dialog p { margin: 10px 0; }
 @media (max-width: 760px) {
   .shell { width: calc(100% - 42px); }
   .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .submenu-choices[data-many] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero, .hero-art { min-height: 285px; }
   .hero-art img { height: 248px; width: 79%; }
   .hero h1 { font-size: clamp(2.6rem, 7.5vw, 4.5rem); }
@@ -821,22 +821,13 @@ dialog p { margin: 10px 0; }
   .games { margin-block: 25px 32px; }
   .game-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 86px), 1fr)); gap: 8px; }
   .game-card { grid-template-columns: 1fr; gap: 3px; min-height: 92px; padding: 6px 4px; text-align: center; }
-  .game-card img, .balloon-card-art, .barnyard-card-art, .fireflies-card-art, .fish-card-art, .baskets-card-art, .xylophone-card-art, .buildings-card-art, .train-card-art, .bridge-card-art { justify-self: center; height: 42px; width: 52px; }
+  #home .game-card > :first-child { justify-self: center; height: 42px; width: 52px; }
   .game-card strong { font-size: 1rem; }
   .game-card small { margin-top: 2px; font-size: .75rem; }
   .card-arrow { display: none; }
   .submenu-choices, .submenu-choices[data-many] { grid-template-columns: 1fr; }
   .submenu-card { grid-template-columns: 60px 1fr 27px; gap: 10px; min-height: 82px; padding: 10px 14px; text-align: left; }
-  .submenu-card img,
-  .submenu-card .balloon-card-art,
-  .submenu-card .barnyard-card-art,
-  .submenu-card .fireflies-card-art,
-  .submenu-card .fish-card-art,
-  .submenu-card .baskets-card-art,
-  .submenu-card .xylophone-card-art,
-  .submenu-card .buildings-card-art,
-  .submenu-card .train-card-art,
-  .submenu-card .dressup-card-art { width: 60px; height: 60px; }
+  #board .submenu-card > :first-child { width: 60px; height: 60px; }
   .submenu-card .card-arrow { display: grid; }
 }
 
@@ -875,7 +866,7 @@ dialog p { margin: 10px 0; }
   .games h2 { font-size: 1.6rem; }
   .game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .game-card { grid-template-columns: 46px minmax(0, 1fr); min-height: 68px; gap: 6px; padding: 6px 8px; }
-  .game-card img, .balloon-card-art, .barnyard-card-art, .fireflies-card-art, .fish-card-art, .baskets-card-art, .xylophone-card-art, .buildings-card-art, .train-card-art, .bridge-card-art { width: 46px; height: 46px; }
+  #home .game-card > :first-child, #board .submenu-card > :first-child { width: 46px; height: 46px; }
   .game-card strong { font-size: 1.08rem; }
   .card-arrow { display: none; }
   .footer-inner { min-height: 44px; }

@@ -195,7 +195,7 @@ const games = [
 const skills = [
   { id: "colors", title: "Colors", image: "colors", tint: "#eaf5d8", edge: "#d2e5ba",
     prompt: "Pick a colors game!",
-    games: ["colors", "balloons-colors", "fish-colors", "baskets-colors", "buildings-colors", "train-colors"] },
+    games: ["colors", "balloons-colors", "fish-colors", "baskets-colors", "buildings-colors", "train-colors", "bridge-colors"] },
   { id: "numbers", title: "Numbers", image: "counting", tint: "#fff1cc", edge: "#f1e1ae",
     prompt: "Pick a numbers game!",
     games: ["fireflies", "fish-numbers", "train-numbers"] },
@@ -207,7 +207,7 @@ const skills = [
     games: ["baskets-sizes", "buildings-sizes"] },
   { id: "shapes", title: "Shapes", image: "shapes", tint: "#eaf7e8", edge: "#c8e5c4",
     prompt: "Pick a shapes game!",
-    games: ["train-shapes"] },
+    games: ["train-shapes", "bridge-shapes"] },
   { id: "animals", title: "Animals", image: "animals", tint: "#eef7e0", edge: "#d4e6b8",
     prompt: "Pick an animals game!",
     games: ["barnyard"] },
