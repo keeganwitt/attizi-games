@@ -16,6 +16,8 @@
   <link rel="stylesheet" href="./xylophone.css">
   <link rel="stylesheet" href="./buildings.css">
   <link rel="stylesheet" href="./train.css">
+  <link rel="stylesheet" href="./dressup.css">
+  <link rel="stylesheet" href="./bridge.css">
   <script src="./app.js" type="module"></script>
   <title>Attizi · Little games for little monsters</title>
 </head>
@@ -53,7 +55,10 @@
       </section>
 
       <section class="games" id="games" aria-labelledby="games-heading">
-        <h2 id="games-heading">Pick a game</h2>
+        <div class="games-header">
+          <h2 id="games-heading">Pick a game</h2>
+          <button class="pill browse-toggle" id="browse-toggle" type="button">By skill</button>
+        </div>
         <div class="game-grid" id="game-grid"></div>
       </section>
     </div>

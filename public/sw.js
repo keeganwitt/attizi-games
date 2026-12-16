@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `attizi:${scope.pathname}:`;
-const appCache = `${cachePrefix}v29`;
+const appCache = `${cachePrefix}v34`;
 const files = [
   "./", "./index.html", "./styles.css", "./app.js", "./rex.js", "./balloons.js",
   "./barnyard.js", "./barnyard.css",
@@ -10,6 +10,8 @@ const files = [
   "./xylophone.js", "./xylophone.css",
   "./buildings.js", "./buildings.css",
   "./train.js", "./train.css",
+  "./dressup.js", "./dressup.css",
+  "./bridge.js", "./bridge.css",
   "./manifest.webmanifest",
   "./assets/attizi.webp", "./assets/attizi-try-again.mp3", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/maskable-512.png",
   "./assets/rex-ready.webp", "./assets/rex-chomp.webp", "./assets/rex-spit.webp",
@@ -48,6 +50,14 @@ const files = [
   "./assets/buildings-all-done.mp3",
   "./assets/train-colors.mp3", "./assets/train-shapes.mp3", "./assets/train-numbers.mp3",
   "./assets/train-yay.mp3", "./assets/train-all-done.mp3",
+  "./assets/dressup-shirt.mp3", "./assets/dressup-pants.mp3", "./assets/dressup-shorts.mp3",
+  "./assets/dressup-dress.mp3", "./assets/dressup-coat.mp3", "./assets/dressup-socks.mp3",
+  "./assets/dressup-shoes.mp3", "./assets/dressup-boots.mp3", "./assets/dressup-hat.mp3",
+  "./assets/dressup-yay.mp3", "./assets/dressup-all-done.mp3",
+  "./assets/bridge-red.mp3", "./assets/bridge-blue.mp3", "./assets/bridge-yellow.mp3",
+  "./assets/bridge-green.mp3", "./assets/bridge-purple.mp3", "./assets/bridge-orange.mp3",
+  "./assets/bridge-circle.mp3", "./assets/bridge-square.mp3", "./assets/bridge-triangle.mp3",
+  "./assets/bridge-star.mp3", "./assets/bridge-diamond.mp3", "./assets/bridge-all-done.mp3",
   "./assets/colors.webp", "./assets/shapes.webp", "./assets/counting.webp",
   "./assets/animals.webp", "./assets/letters.webp", "./assets/music.webp",
   "./assets/fredoka.woff2", "./assets/nunito.woff2",

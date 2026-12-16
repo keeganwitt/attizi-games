@@ -72,42 +72,86 @@ function playSplashChime(celebrate = false) {
   const ctx = getAudioContext();
   if (!ctx) return;
   const now = ctx.currentTime;
+  const totalDuration = celebrate ? 0.56 : 0.42;
+  const sampleCount = Math.floor(ctx.sampleRate * totalDuration);
 
-  const noiseDuration = 0.11;
-  const sampleCount = Math.floor(ctx.sampleRate * noiseDuration);
   const noiseBuffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
   const channel = noiseBuffer.getChannelData(0);
   for (let index = 0; index < sampleCount; index++) {
-    channel[index] = (Math.random() * 2 - 1) * (1 - index / sampleCount);
+    const progress = index / sampleCount;
+    const flutter = 0.65 + 0.35 * Math.sin(progress * Math.PI * 19);
+    channel[index] = (Math.random() * 2 - 1) * Math.pow(1 - progress, 1.35) * flutter;
   }
-  const noise = ctx.createBufferSource();
-  noise.buffer = noiseBuffer;
-  const filter = ctx.createBiquadFilter();
-  filter.type = "bandpass";
-  filter.frequency.setValueAtTime(1200, now);
-  filter.frequency.exponentialRampToValueAtTime(2600, now + noiseDuration);
-  filter.Q.value = 1.6;
-  const noiseGain = ctx.createGain();
-  noiseGain.gain.setValueAtTime(0.08, now);
-  noiseGain.gain.exponentialRampToValueAtTime(0.001, now + noiseDuration);
-  noise.connect(filter).connect(noiseGain).connect(ctx.destination);
-  noise.start(now);
-  noise.stop(now + noiseDuration);
 
-  const notes = celebrate ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 783.99, 1046.5];
-  notes.forEach((frequency, index) => {
+  const surge = ctx.createBufferSource();
+  surge.buffer = noiseBuffer;
+  const surgeFilter = ctx.createBiquadFilter();
+  surgeFilter.type = "bandpass";
+  surgeFilter.frequency.setValueAtTime(340, now);
+  surgeFilter.frequency.exponentialRampToValueAtTime(2400, now + 0.085);
+  surgeFilter.frequency.exponentialRampToValueAtTime(850, now + totalDuration);
+  surgeFilter.Q.value = 1.05;
+  const surgeGain = ctx.createGain();
+  surgeGain.gain.setValueAtTime(0.001, now);
+  surgeGain.gain.linearRampToValueAtTime(celebrate ? 0.42 : 0.34, now + 0.025);
+  surgeGain.gain.exponentialRampToValueAtTime(0.001, now + totalDuration);
+  surge.connect(surgeFilter).connect(surgeGain).connect(ctx.destination);
+  surge.start(now);
+  surge.stop(now + totalDuration);
+
+  const slosh = ctx.createBufferSource();
+  slosh.buffer = noiseBuffer;
+  const sloshFilter = ctx.createBiquadFilter();
+  sloshFilter.type = "lowpass";
+  sloshFilter.frequency.setValueAtTime(680, now);
+  sloshFilter.frequency.exponentialRampToValueAtTime(240, now + 0.22);
+  const sloshGain = ctx.createGain();
+  sloshGain.gain.setValueAtTime(0.001, now);
+  sloshGain.gain.linearRampToValueAtTime(0.28, now + 0.02);
+  sloshGain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+  slosh.connect(sloshFilter).connect(sloshGain).connect(ctx.destination);
+  slosh.start(now);
+  slosh.stop(now + 0.25);
+
+  const spray = ctx.createBufferSource();
+  spray.buffer = noiseBuffer;
+  const sprayFilter = ctx.createBiquadFilter();
+  sprayFilter.type = "highpass";
+  sprayFilter.frequency.setValueAtTime(2100, now);
+  const sprayGain = ctx.createGain();
+  sprayGain.gain.setValueAtTime(0.001, now + 0.03);
+  sprayGain.gain.linearRampToValueAtTime(0.16, now + 0.09);
+  sprayGain.gain.exponentialRampToValueAtTime(0.001, now + totalDuration);
+  spray.connect(sprayFilter).connect(sprayGain).connect(ctx.destination);
+  spray.start(now + 0.02);
+  spray.stop(now + totalDuration);
+
+  const drops = celebrate
+    ? [
+      { delay: 0.11, from: 620, to: 1480, dur: 0.045 },
+      { delay: 0.19, from: 820, to: 1850, dur: 0.042 },
+      { delay: 0.27, from: 540, to: 1320, dur: 0.048 },
+      { delay: 0.35, from: 920, to: 2050, dur: 0.04 },
+    ]
+    : [
+      { delay: 0.1, from: 660, to: 1520, dur: 0.042 },
+      { delay: 0.19, from: 860, to: 1880, dur: 0.04 },
+      { delay: 0.28, from: 580, to: 1380, dur: 0.044 },
+    ];
+  for (const drop of drops) {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
-    const start = now + index * 0.075;
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(frequency, start);
-    gain.gain.setValueAtTime(0.001, start);
-    gain.gain.linearRampToValueAtTime(0.15, start + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.24);
+    const t0 = now + drop.delay;
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(drop.from, t0);
+    osc.frequency.exponentialRampToValueAtTime(drop.to, t0 + drop.dur);
+    gain.gain.setValueAtTime(0.001, t0);
+    gain.gain.linearRampToValueAtTime(0.065, t0 + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0 + drop.dur);
     osc.connect(gain).connect(ctx.destination);
-    osc.start(start);
-    osc.stop(start + 0.25);
-  });
+    osc.start(t0);
+    osc.stop(t0 + drop.dur + 0.01);
+  }
 }
 
 function playBloopSound() {

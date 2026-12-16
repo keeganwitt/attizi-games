@@ -56,31 +56,55 @@ function playStackSound(stepIndex, soundEnabled) {
   const ctx = getAudioContext();
   if (!ctx) return;
   const now = ctx.currentTime;
+  const pitchShift = 1 + (stepIndex % 3) * 0.08;
 
   const thud = ctx.createOscillator();
   const thudGain = ctx.createGain();
   thud.type = "triangle";
-  thud.frequency.setValueAtTime(155, now);
-  thud.frequency.exponentialRampToValueAtTime(58, now + 0.11);
+  thud.frequency.setValueAtTime(135 * pitchShift, now);
+  thud.frequency.exponentialRampToValueAtTime(52, now + 0.11);
   thudGain.gain.setValueAtTime(0.001, now);
-  thudGain.gain.linearRampToValueAtTime(0.24, now + 0.012);
-  thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+  thudGain.gain.linearRampToValueAtTime(0.32, now + 0.008);
+  thudGain.gain.exponentialRampToValueAtTime(0.001, now + 0.125);
   thud.connect(thudGain).connect(ctx.destination);
   thud.start(now);
-  thud.stop(now + 0.14);
+  thud.stop(now + 0.13);
 
-  const notes = [523.25, 659.25, 783.99];
-  const chime = ctx.createOscillator();
-  const chimeGain = ctx.createGain();
-  const chimeStart = now + 0.04;
-  chime.type = "sine";
-  chime.frequency.setValueAtTime(notes[stepIndex % notes.length], chimeStart);
-  chimeGain.gain.setValueAtTime(0.001, chimeStart);
-  chimeGain.gain.linearRampToValueAtTime(0.16, chimeStart + 0.018);
-  chimeGain.gain.exponentialRampToValueAtTime(0.001, chimeStart + 0.34);
-  chime.connect(chimeGain).connect(ctx.destination);
-  chime.start(chimeStart);
-  chime.stop(chimeStart + 0.35);
+  for (const { freq, level, decay } of [
+    { freq: 290 * pitchShift, level: 0.22, decay: 0.075 },
+    { freq: 475 * pitchShift, level: 0.12, decay: 0.055 },
+  ]) {
+    const knock = ctx.createOscillator();
+    const knockGain = ctx.createGain();
+    knock.type = "sine";
+    knock.frequency.setValueAtTime(freq, now);
+    knock.frequency.exponentialRampToValueAtTime(freq * 0.86, now + decay);
+    knockGain.gain.setValueAtTime(0.001, now);
+    knockGain.gain.linearRampToValueAtTime(level, now + 0.004);
+    knockGain.gain.exponentialRampToValueAtTime(0.001, now + decay);
+    knock.connect(knockGain).connect(ctx.destination);
+    knock.start(now);
+    knock.stop(now + decay + 0.01);
+  }
+
+  const clickSamples = Math.floor(ctx.sampleRate * 0.028);
+  const clickBuffer = ctx.createBuffer(1, clickSamples, ctx.sampleRate);
+  const channel = clickBuffer.getChannelData(0);
+  for (let index = 0; index < clickSamples; index++) {
+    channel[index] = (Math.random() * 2 - 1) * Math.pow(1 - index / clickSamples, 2.2);
+  }
+  const click = ctx.createBufferSource();
+  click.buffer = clickBuffer;
+  const clickFilter = ctx.createBiquadFilter();
+  clickFilter.type = "bandpass";
+  clickFilter.frequency.setValueAtTime(1500 * pitchShift, now);
+  clickFilter.Q.value = 1.8;
+  const clickGain = ctx.createGain();
+  clickGain.gain.setValueAtTime(0.24, now);
+  clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+  click.connect(clickFilter).connect(clickGain).connect(ctx.destination);
+  click.start(now);
+  click.stop(now + 0.03);
 }
 
 function playTowerFanfare(soundEnabled) {

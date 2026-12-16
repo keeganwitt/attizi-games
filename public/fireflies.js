@@ -146,23 +146,67 @@ export function renderFirefliesRound(board, {
       audioCtx ??= new AudioContext();
       if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
       const now = audioCtx.currentTime;
-      const baseFreq = chimeFrequencies[(stepNumber - 1) % chimeFrequencies.length];
-      [baseFreq, baseFreq * 1.5].forEach((freq, idx) => {
+      const scale = 1 + ((stepNumber - 1) % 5) * 0.03;
+
+      const thud = audioCtx.createOscillator();
+      const thudGain = audioCtx.createGain();
+      thud.type = "sine";
+      thud.frequency.setValueAtTime(220 * scale, now);
+      thud.frequency.exponentialRampToValueAtTime(115 * scale, now + 0.025);
+      thudGain.gain.setValueAtTime(0.0001, now);
+      thudGain.gain.linearRampToValueAtTime(0.18, now + 0.003);
+      thudGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+      thud.connect(thudGain).connect(audioCtx.destination);
+      thud.start(now);
+      thud.stop(now + 0.05);
+      thud.addEventListener("ended", () => {
+        thud.disconnect();
+        thudGain.disconnect();
+      }, { once: true });
+
+      for (const { freq, level, decay } of [
+        { freq: 660 * scale, level: 0.2, decay: 0.052 },
+        { freq: 1090 * scale, level: 0.09, decay: 0.036 },
+        { freq: 1640 * scale, level: 0.035, decay: 0.022 },
+      ]) {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
-        osc.type = idx === 0 ? "sine" : "triangle";
-        osc.frequency.setValueAtTime(freq, now + idx * 0.045);
-        gain.gain.setValueAtTime(0.0001, now + idx * 0.045);
-        gain.gain.linearRampToValueAtTime(idx === 0 ? 0.11 : 0.055, now + idx * 0.045 + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.045 + 0.32);
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(level, now + 0.0025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
         osc.connect(gain).connect(audioCtx.destination);
-        osc.start(now + idx * 0.045);
-        osc.stop(now + idx * 0.045 + 0.34);
+        osc.start(now);
+        osc.stop(now + decay + 0.008);
         osc.addEventListener("ended", () => {
           osc.disconnect();
           gain.disconnect();
         }, { once: true });
-      });
+      }
+
+      const brushSamples = Math.floor(audioCtx.sampleRate * 0.016);
+      const brushBuffer = audioCtx.createBuffer(1, brushSamples, audioCtx.sampleRate);
+      const channel = brushBuffer.getChannelData(0);
+      for (let index = 0; index < brushSamples; index++) {
+        channel[index] = (Math.random() * 2 - 1) * Math.pow(1 - index / brushSamples, 2.2);
+      }
+      const brush = audioCtx.createBufferSource();
+      brush.buffer = brushBuffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(950, now);
+      const brushGain = audioCtx.createGain();
+      brushGain.gain.setValueAtTime(0.12, now);
+      brushGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.016);
+      brush.connect(filter).connect(brushGain).connect(audioCtx.destination);
+      brush.start(now);
+      brush.stop(now + 0.018);
+      brush.addEventListener("ended", () => {
+        brush.disconnect();
+        filter.disconnect();
+        brushGain.disconnect();
+      }, { once: true });
     } catch {}
   }
 

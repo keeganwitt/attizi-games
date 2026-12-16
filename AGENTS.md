@@ -21,5 +21,5 @@ Attizi is a touch-first learning game collection for toddlers. Treat the iPad to
 ## Assets
 
 - Keep editable SVG masters in [artwork](artwork/README.md). Export gameplay illustrations as `.webp` (preserving transparency) into `public/assets/`, and keep web/native launcher icons (`icon-192.png`, `icon-512.png`, `maskable-512.png`) as `.png` for manifest and iOS compatibility.
-- Keep uncompressed `.wav` audio masters in `audio/` outside `public/`. Ship mono `.mp3` clips (64–96 kbps) in `public/assets/`.
+- Keep uncompressed `.wav` audio masters in [audio](audio/README.md) outside `public/`. Ship mono `.mp3` clips (64–96 kbps) in `public/assets/` and record the voice model, prosody transforms, and encoding in [audio/README.md](audio/README.md) whenever adding or changing game audio.
 - Ship bundled web fonts in `public/assets/` as `.woff2` alongside their license files.

@@ -158,7 +158,24 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.06; font-weight: 600; }
 .art-dot { position: absolute; background: #e8a8b6; width: 13px; height: 13px; border-radius: 50%; top: 26%; left: 16%; }
 
 .games { margin-block: 32px 43px; scroll-margin-top: 18px; }
-.games h2 { font-size: clamp(1.85rem, 3vw, 2.35rem); margin: 0 0 18px 2px; letter-spacing: -.015em; }
+.games-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 18px 2px;
+}
+.games h2 { font-size: clamp(1.85rem, 3vw, 2.35rem); letter-spacing: -.015em; }
+.browse-toggle {
+  border-color: #e7dfd8;
+  background: transparent;
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 800;
+  padding: 0 14px;
+  white-space: nowrap;
+}
+.browse-toggle:hover { background: #f6effb; border-color: #e3d5f5; color: var(--purple); }
 .game-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 17px; }
 .game-card {
   display: grid;
@@ -177,7 +194,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.06; font-weight: 600; }
 }
 .game-card:hover { translate: 0 -3px; box-shadow: 0 6px 0 var(--edge); }
 .game-card:active { translate: 0 2px; box-shadow: 0 1px 0 var(--edge); }
-.game-card img, .balloon-card-art, .barnyard-card-art, .fireflies-card-art, .fish-card-art, .baskets-card-art, .xylophone-card-art, .buildings-card-art, .train-card-art { width: 82px; height: 82px; object-fit: contain; }
+.game-card img, .balloon-card-art, .barnyard-card-art, .fireflies-card-art, .fish-card-art, .baskets-card-art, .xylophone-card-art, .buildings-card-art, .train-card-art, .bridge-card-art { width: 82px; height: 82px; object-fit: contain; }
 .game-card strong { display: block; font: 600 clamp(1.19rem, 1.8vw, 1.48rem)/1.12 var(--display); }
 .game-card small { display: block; margin-top: 4px; font-size: .82rem; color: var(--muted); }
 .card-arrow {
@@ -269,6 +286,10 @@ body:has(.back-button:not([hidden])) .site-footer { display: none; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(10px, 2.5vw, 20px);
   width: min(100%, 660px);
+}
+.submenu-choices[data-many] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 940px);
 }
 .submenu-card { background: #fffdf8; }
 @keyframes wobble { 25% { translate: -4px; } 75% { translate: 4px; } }
@@ -703,7 +724,7 @@ dialog p { margin: 10px 0; }
 
 @media (max-width: 950px) {
   .game-card { grid-template-columns: 62px 1fr 27px; gap: 9px; padding-inline: 11px; }
-  .game-card img, .balloon-card-art, .barnyard-card-art, .fireflies-card-art, .fish-card-art, .baskets-card-art, .xylophone-card-art, .buildings-card-art, .train-card-art { width: 62px; height: 62px; }
+  .game-card img, .balloon-card-art, .barnyard-card-art, .fireflies-card-art, .fish-card-art, .baskets-card-art, .xylophone-card-art, .buildings-card-art, .train-card-art, .bridge-card-art { width: 62px; height: 62px; }
   .card-arrow { width: 27px; height: 27px; }
 }
 
@@ -769,6 +790,7 @@ dialog p { margin: 10px 0; }
 @media (max-width: 760px) {
   .shell { width: calc(100% - 42px); }
   .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .submenu-choices[data-many] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero, .hero-art { min-height: 285px; }
   .hero-art img { height: 248px; width: 79%; }
   .hero h1 { font-size: clamp(2.6rem, 7.5vw, 4.5rem); }
@@ -799,13 +821,22 @@ dialog p { margin: 10px 0; }
   .games { margin-block: 25px 32px; }
   .game-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 86px), 1fr)); gap: 8px; }
   .game-card { grid-template-columns: 1fr; gap: 3px; min-height: 92px; padding: 6px 4px; text-align: center; }
-  .game-card img, .balloon-card-art, .barnyard-card-art, .fireflies-card-art, .fish-card-art, .baskets-card-art, .xylophone-card-art, .buildings-card-art, .train-card-art { justify-self: center; height: 42px; width: 52px; }
+  .game-card img, .balloon-card-art, .barnyard-card-art, .fireflies-card-art, .fish-card-art, .baskets-card-art, .xylophone-card-art, .buildings-card-art, .train-card-art, .bridge-card-art { justify-self: center; height: 42px; width: 52px; }
   .game-card strong { font-size: 1rem; }
   .game-card small { margin-top: 2px; font-size: .75rem; }
   .card-arrow { display: none; }
-  .submenu-choices { grid-template-columns: 1fr; }
+  .submenu-choices, .submenu-choices[data-many] { grid-template-columns: 1fr; }
   .submenu-card { grid-template-columns: 60px 1fr 27px; gap: 10px; min-height: 82px; padding: 10px 14px; text-align: left; }
-  .submenu-card img { width: 60px; height: 60px; }
+  .submenu-card img,
+  .submenu-card .balloon-card-art,
+  .submenu-card .barnyard-card-art,
+  .submenu-card .fireflies-card-art,
+  .submenu-card .fish-card-art,
+  .submenu-card .baskets-card-art,
+  .submenu-card .xylophone-card-art,
+  .submenu-card .buildings-card-art,
+  .submenu-card .train-card-art,
+  .submenu-card .dressup-card-art { width: 60px; height: 60px; }
   .submenu-card .card-arrow { display: grid; }
 }
 
@@ -815,7 +846,7 @@ dialog p { margin: 10px 0; }
   .hero-art { min-height: clamp(125px, 32dvh, 270px); }
   .hero-art img { height: clamp(118px, 30dvh, 248px); }
   .games { margin-block: 16px 19px; }
-  .games h2 { margin-bottom: 10px; }
+  .games-header { margin-bottom: 10px; }
   .footer-inner { min-height: 48px; }
 }
 
@@ -840,10 +871,11 @@ dialog p { margin: 10px 0; }
   .hero h1 { font-size: clamp(1.75rem, 5.6vw, 3rem); }
   .hero p { margin-top: 5px; }
   .games { margin-block: 10px 12px; }
-  .games h2 { font-size: 1.6rem; margin-bottom: 8px; }
+  .games-header { margin-bottom: 8px; }
+  .games h2 { font-size: 1.6rem; }
   .game-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .game-card { grid-template-columns: 46px minmax(0, 1fr); min-height: 68px; gap: 6px; padding: 6px 8px; }
-  .game-card img, .balloon-card-art, .barnyard-card-art, .fireflies-card-art, .fish-card-art, .baskets-card-art, .xylophone-card-art, .buildings-card-art, .train-card-art { width: 46px; height: 46px; }
+  .game-card img, .balloon-card-art, .barnyard-card-art, .fireflies-card-art, .fish-card-art, .baskets-card-art, .xylophone-card-art, .buildings-card-art, .train-card-art, .bridge-card-art { width: 46px; height: 46px; }
   .game-card strong { font-size: 1.08rem; }
   .card-arrow { display: none; }
   .footer-inner { min-height: 44px; }
@@ -869,6 +901,7 @@ dialog p { margin: 10px 0; }
   .submenu-mascot { width: 76px; }
   .submenu-copy { margin: 4px 0 10px; }
   .submenu-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .submenu-choices[data-many] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

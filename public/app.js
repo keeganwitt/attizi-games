@@ -7,6 +7,16 @@ import { basketColorOptions, basketSizeOptions, basketsArt, renderBasketsRound }
 import { xylophoneFreeOptions, xylophoneCopyOptions, xylophoneArt, renderXylophoneRound } from "./xylophone.js";
 import { buildingColorOptions, buildingSizeOptions, buildingsArt, renderBuildingsRound } from "./buildings.js";
 import { trainColorOptions, trainShapeOptions, trainNumberOptions, trainArt, renderTrainRound } from "./train.js";
+import { bridgeColorOptions, bridgeShapeOptions, bridgeArt, renderBridgeRound } from "./bridge.js";
+import {
+  clothingById,
+  dressupBoyOutfits,
+  dressupGirlOutfits,
+  dressupArt,
+  dressupBoyArt,
+  dressupGirlArt,
+  renderDressupRound,
+} from "./dressup.js";
 
 const colors = [
   ["Red", "#ed4b42"], ["Blue", "#4c91ec"], ["Yellow", "#f4bd3f"],
@@ -148,9 +158,71 @@ const games = [
       text: "Load the matching numbers onto the train!",
       clip: "train-numbers.mp3",
     }) },
+  { id: "bridge", title: "Fix the Bridge", topic: "Colors & Shapes", tint: "#fff3d6", edge: "#eed9a6",
+    listed: true, art: bridgeArt, submenuPrompt: "How should we fix the bridge?", submenu: ["bridge-colors", "bridge-shapes"] },
+  { id: "bridge-colors", title: "Fix the Bridge", topic: "Colors", tint: "#fff3d6", edge: "#eed9a6",
+    options: bridgeColorOptions, image: "colors", parent: "bridge", renderRound: renderBridgeRound,
+    finishClip: "bridge-all-done.mp3", finishTitle: "Hooray!", finishCopy: "You fixed every bridge!",
+    prompt: (item) => ({
+      text: `Fix the bridge with the ${item.label.toLowerCase()} piece!`,
+      clip: `bridge-${item.label.toLowerCase()}.mp3`,
+    }) },
+  { id: "bridge-shapes", title: "Shape Bridge", topic: "Shapes", tint: "#e7f5e8", edge: "#d0e9d6",
+    options: bridgeShapeOptions, image: "shapes", parent: "bridge", renderRound: renderBridgeRound,
+    finishClip: "bridge-all-done.mp3", finishTitle: "Hooray!", finishCopy: "You fixed every bridge!",
+    prompt: (item) => ({
+      text: `Fix the bridge with the ${item.label.toLowerCase()} piece!`,
+      clip: `bridge-${item.label.toLowerCase()}.mp3`,
+    }) },
+  { id: "dressup", title: "Dress Up", topic: "Clothes", tint: "#fff0f4", edge: "#f1d0de",
+    listed: true, art: dressupArt, submenuPrompt: "Who should we dress?", submenu: ["dressup-boy", "dressup-girl"] },
+  { id: "dressup-boy", title: "Dress Up", topic: "Boy", tint: "#e6f4ff", edge: "#c5dff5",
+    options: dressupBoyOutfits, art: dressupBoyArt, parent: "dressup", renderRound: renderDressupRound,
+    finishClip: "dressup-all-done.mp3", finishTitle: "Looking great!", finishCopy: "You dressed up all three outfits!",
+    prompt: (item) => {
+      const first = clothingById[item.items[0]];
+      return { text: first.promptText, clip: first.clip };
+    } },
+  { id: "dressup-girl", title: "Dress Up", topic: "Girl", tint: "#fff0f4", edge: "#f1d0de",
+    options: dressupGirlOutfits, art: dressupGirlArt, parent: "dressup", renderRound: renderDressupRound,
+    finishClip: "dressup-all-done.mp3", finishTitle: "Looking great!", finishCopy: "You dressed up all three outfits!",
+    prompt: (item) => {
+      const first = clothingById[item.items[0]];
+      return { text: first.promptText, clip: first.clip };
+    } },
+];
+
+const skills = [
+  { id: "colors", title: "Colors", image: "colors", tint: "#eaf5d8", edge: "#d2e5ba",
+    prompt: "Pick a colors game!",
+    games: ["colors", "balloons-colors", "fish-colors", "baskets-colors", "buildings-colors", "train-colors"] },
+  { id: "numbers", title: "Numbers", image: "counting", tint: "#fff1cc", edge: "#f1e1ae",
+    prompt: "Pick a numbers game!",
+    games: ["fireflies", "fish-numbers", "train-numbers"] },
+  { id: "letters", title: "Letters", image: "letters", tint: "#f1e8fc", edge: "#e5d5f6",
+    prompt: "Pick a letters game!",
+    games: ["letters", "balloons-letters"] },
+  { id: "sizes", title: "Sizes", image: "shapes", tint: "#e7f5e8", edge: "#d0e9d6",
+    prompt: "Pick a sizes game!",
+    games: ["baskets-sizes", "buildings-sizes"] },
+  { id: "shapes", title: "Shapes", image: "shapes", tint: "#eaf7e8", edge: "#c8e5c4",
+    prompt: "Pick a shapes game!",
+    games: ["train-shapes"] },
+  { id: "animals", title: "Animals", image: "animals", tint: "#eef7e0", edge: "#d4e6b8",
+    prompt: "Pick an animals game!",
+    games: ["barnyard"] },
+  { id: "music", title: "Music", image: "music", tint: "#fde9ef", edge: "#f1d5e1",
+    prompt: "Pick a music game!",
+    games: ["xylophone-free", "xylophone-copy"] },
+  { id: "clothes", title: "Clothes", art: dressupArt, tint: "#fff0f4", edge: "#f1d0de",
+    prompt: "Pick a clothes game!",
+    games: ["dressup-boy", "dressup-girl"] },
 ];
 
 const home = document.querySelector("#home");
+const gamesHeading = document.querySelector("#games-heading");
+const browseToggle = document.querySelector("#browse-toggle");
+const gameGrid = document.querySelector("#game-grid");
 const brand = document.querySelector(".brand");
 const backButton = document.querySelector("#back-button");
 const playArea = document.querySelector("#play-area");
@@ -181,6 +253,8 @@ let attiziRepeatTimer;
 let attiziOnEnd;
 let pendingUpdate = false;
 let backHash = "games";
+let browseMode = "games";
+let activeSkill;
 
 try {
   soundOn = localStorage.getItem("attizi-sound") !== "off";
@@ -341,24 +415,44 @@ function setPalette(element, { tint, edge }) {
   element.style.setProperty("--edge", edge);
 }
 
-for (const entry of games.filter((item) => item.listed)) {
-  const link = document.createElement("a");
-  link.className = "game-card";
-  link.href = `#play-${entry.id}`;
-  setPalette(link, entry);
-  link.innerHTML = `
-    ${entry.art ?? `<img src="./assets/${entry.image ?? entry.id}.webp" width="82" height="82" alt="">`}
-    <span><strong>${entry.title}</strong><small>${entry.topic}</small></span>
-    <span class="card-arrow" aria-hidden="true">›</span>`;
-  link.addEventListener("click", (event) => {
-    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    lastGameLink = link;
-    history.pushState(null, "", link.href);
-    route(true);
-  });
-  document.querySelector("#game-grid").append(link);
+function skillCountLabel(skill) {
+  const uniqueParents = new Set(skill.games.map((id) => games.find((item) => item.id === id)?.parent ?? id)).size;
+  if (uniqueParents === 1 && skill.games.length > 1) return `${skill.games.length} modes`;
+  return `${skill.games.length} ${skill.games.length === 1 ? "game" : "games"}`;
 }
+
+function renderHomeGrid() {
+  const isSkills = browseMode === "skills";
+  gamesHeading.textContent = isSkills ? "Pick a skill" : "Pick a game";
+  browseToggle.textContent = isSkills ? "By game" : "By skill";
+  gameGrid.innerHTML = "";
+  const items = isSkills ? skills : games.filter((item) => item.listed);
+  for (const entry of items) {
+    const link = document.createElement("a");
+    link.className = "game-card";
+    link.href = isSkills ? `#skill-${entry.id}` : `#play-${entry.id}`;
+    setPalette(link, entry);
+    const subtitle = isSkills ? skillCountLabel(entry) : entry.topic;
+    link.innerHTML = `
+      ${entry.art ?? `<img src="./assets/${entry.image ?? entry.id}.webp" width="82" height="82" alt="">`}
+      <span><strong>${entry.title}</strong><small>${subtitle}</small></span>
+      <span class="card-arrow" aria-hidden="true">›</span>`;
+    link.addEventListener("click", (event) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      lastGameLink = link;
+      history.pushState(null, "", link.href);
+      route(true);
+    });
+    gameGrid.append(link);
+  }
+}
+
+browseToggle.addEventListener("click", () => {
+  browseMode = browseMode === "skills" ? "games" : "skills";
+  history.replaceState(null, "", browseMode === "skills" ? "#skills" : "#games");
+  renderHomeGrid();
+});
 
 function leaveRound() {
   hideAttiziPeek();
@@ -453,6 +547,12 @@ function showRound() {
 
 function showFinish() {
   const parent = game.parent ? games.find(({ id }) => id === game.parent) : undefined;
+  const secondaryPill = activeSkill
+    ? (activeSkill.games.length > 1 ? `<a class="pill" href="#skill-${activeSkill.id}">${activeSkill.title}</a>` : "")
+    : (parent ? `<a class="pill" href="#play-${parent.id}">${parent.topic}</a>` : "");
+  const homePill = activeSkill
+    ? `<a class="pill" href="#skills">All skills</a>`
+    : `<a class="pill" href="#games">${parent ? "All games" : "Pick another game"}</a>`;
   board.innerHTML = `
     <div class="progress-stars" aria-label="3 of 3 stars">★★★</div>
     <img class="finish-mascot" src="./assets/${game.rex ? "rex-chomp" : "attizi"}.webp" alt="">
@@ -460,8 +560,8 @@ function showFinish() {
     <p class="finish-copy">${game.finishCopy ?? "You did it!"}</p>
     <div class="round-actions">
       <button class="primary replay-button" type="button"><span aria-hidden="true">▶</span> Play again</button>
-      ${parent ? `<a class="pill" href="#play-${parent.id}">${parent.topic}</a>` : ""}
-      <a class="pill" href="#games">${parent ? "All games" : "Pick another game"}</a>
+      ${secondaryPill}
+      ${homePill}
     </div>`;
   board.querySelector(".replay-button").addEventListener("click", () => {
     startGame(game);
@@ -498,8 +598,49 @@ function showSubmenu(entry) {
     link.href = `#play-${child.id}`;
     setPalette(link, child);
     link.innerHTML = `
-      <img src="./assets/${child.image ?? child.id}.webp" width="82" height="82" alt="">
+      ${child.art ?? `<img src="./assets/${child.image ?? child.id}.webp" width="82" height="82" alt="">`}
       <span><strong>${child.topic}</strong></span>
+      <span class="card-arrow" aria-hidden="true">›</span>`;
+    link.addEventListener("click", (event) => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      history.pushState(null, "", link.href);
+      route(true);
+    });
+    list.append(link);
+  }
+  board.querySelector("#game-title").focus({ preventScroll: true });
+}
+
+function showSkillSubmenu(skill) {
+  leaveRound();
+  setPalette(board, skill);
+  const mascot = skill.art
+    ? `<div class="submenu-mascot submenu-art" aria-hidden="true">${skill.art}</div>`
+    : `<img class="submenu-mascot" src="./assets/${skill.image}.webp" alt="">`;
+  board.innerHTML = `
+    <div class="submenu">
+      ${mascot}
+      <h1 id="game-title" tabindex="-1">${skill.title}</h1>
+      <p class="submenu-copy">${skill.prompt}</p>
+      <div class="submenu-choices"></div>
+    </div>`;
+  const list = board.querySelector(".submenu-choices");
+  if (skill.games.length >= 4) list.dataset.many = "";
+  for (const gameId of skill.games) {
+    const child = games.find(({ id }) => id === gameId);
+    const parent = child.parent ? games.find(({ id }) => id === child.parent) : undefined;
+    const link = document.createElement("a");
+    link.className = "game-card submenu-card";
+    link.href = `#skill-${skill.id}/${child.id}`;
+    setPalette(link, child);
+    const art = child.art ?? parent?.art
+      ?? `<img src="./assets/${parent?.image ?? child.image ?? child.id}.webp" width="82" height="82" alt="">`;
+    const title = parent?.title ?? child.title;
+    const subtitle = child.topic !== skill.title ? `<small>${child.topic}</small>` : "";
+    link.innerHTML = `
+      ${art}
+      <span><strong>${title}</strong>${subtitle}</span>
       <span class="card-arrow" aria-hidden="true">›</span>`;
     link.addEventListener("click", (event) => {
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -525,17 +666,36 @@ function updateInstallButton() {
 }
 
 function route(playOnEntry = false) {
-  const entry = games.find(({ id }) => location.hash === `#play-${id}`);
+  const skillMatch = location.hash.match(/^#skill-([^/]+)(?:\/(.+))?$/);
+  const skill = skillMatch ? skills.find(({ id }) => id === skillMatch[1]) : undefined;
+  const entry = skill
+    ? (skillMatch[2] && skill.games.includes(skillMatch[2]) ? games.find(({ id }) => id === skillMatch[2]) : undefined)
+    : games.find(({ id }) => location.hash === `#play-${id}`);
   const parent = entry?.parent ? games.find(({ id }) => id === entry.parent) : undefined;
-  const returning = !playArea.hidden && !entry;
+  const inPlayArea = Boolean(entry || skill);
+  const returning = !playArea.hidden && !inPlayArea;
+  activeSkill = skill;
   stopSound();
-  playArea.hidden = !entry;
-  backButton.hidden = !entry;
-  backHash = parent ? `play-${parent.id}` : "games";
-  backButton.innerHTML = `<span aria-hidden="true">←</span> ${parent ? parent.title : "All games"}`;
-  brand.hidden = Boolean(entry);
-  home.hidden = Boolean(entry);
+  playArea.hidden = !inPlayArea;
+  backButton.hidden = !inPlayArea;
+  if (skill && entry) {
+    backHash = `skill-${skill.id}`;
+    backButton.innerHTML = `<span aria-hidden="true">←</span> ${skill.title}`;
+  } else if (skill) {
+    backHash = "skills";
+    backButton.innerHTML = `<span aria-hidden="true">←</span> All skills`;
+  } else {
+    backHash = parent ? `play-${parent.id}` : "games";
+    backButton.innerHTML = `<span aria-hidden="true">←</span> ${parent ? parent.title : "All games"}`;
+  }
+  brand.hidden = inPlayArea;
+  home.hidden = inPlayArea;
   updateInstallButton();
+  if (skill && !entry) {
+    showSkillSubmenu(skill);
+    window.scrollTo(0, 0);
+    return;
+  }
   if (entry?.submenu) {
     showSubmenu(entry);
     window.scrollTo(0, 0);
@@ -547,13 +707,18 @@ function route(playOnEntry = false) {
     if (playOnEntry || navigator.userActivation?.hasBeenActive) readPrompt();
     return;
   }
+  const nextMode = location.hash === "#skills" ? "skills" : "games";
+  if (browseMode !== nextMode || !gameGrid.children.length) {
+    browseMode = nextMode;
+    renderHomeGrid();
+  }
   if (returning) {
     leaveRound();
     if (pendingUpdate) {
       location.reload();
       return;
     }
-    (lastGameLink ?? document.querySelector(".game-card")).focus();
+    (lastGameLink?.isConnected ? lastGameLink : gameGrid.querySelector(".game-card"))?.focus();
   }
 }
 

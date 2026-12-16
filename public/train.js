@@ -72,26 +72,81 @@ function playCrateLoad(soundEnabled, activeNodes) {
   if (!soundEnabled) return;
   const ctx = getSfxContext();
   if (!ctx) return;
-  const notes = [523.25, 659.25, 783.99];
-  notes.forEach((freq, index) => {
+  const now = ctx.currentTime;
+
+  const thump = ctx.createOscillator();
+  const thumpGain = ctx.createGain();
+  thump.type = "triangle";
+  thump.frequency.setValueAtTime(118, now);
+  thump.frequency.exponentialRampToValueAtTime(42, now + 0.13);
+  thumpGain.gain.setValueAtTime(0.001, now);
+  thumpGain.gain.linearRampToValueAtTime(0.34, now + 0.008);
+  thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.145);
+  thump.connect(thumpGain).connect(ctx.destination);
+  activeNodes.add(thump);
+  thump.addEventListener("ended", () => {
+    activeNodes.delete(thump);
+    thump.disconnect();
+    thumpGain.disconnect();
+  }, { once: true });
+  thump.start(now);
+  thump.stop(now + 0.15);
+
+  for (const { freq, level, decay, delay } of [
+    { freq: 342, level: 0.14, decay: 0.16, delay: 0 },
+    { freq: 587, level: 0.11, decay: 0.13, delay: 0 },
+    { freq: 912, level: 0.08, decay: 0.1, delay: 0 },
+    { freq: 1360, level: 0.05, decay: 0.075, delay: 0 },
+    { freq: 740, level: 0.06, decay: 0.06, delay: 0.07 },
+  ]) {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
-    const start = ctx.currentTime + index * 0.06;
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(freq, start);
-    gain.gain.setValueAtTime(0.001, start);
-    gain.gain.linearRampToValueAtTime(0.15, start + 0.018);
-    gain.gain.exponentialRampToValueAtTime(0.001, start + 0.24);
-    osc.connect(gain).connect(ctx.destination);
+    const t0 = now + delay;
+    osc.type = "square";
+    osc.frequency.setValueAtTime(freq, t0);
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(freq, t0);
+    filter.Q.value = 3.2;
+    gain.gain.setValueAtTime(0.001, t0);
+    gain.gain.linearRampToValueAtTime(level, t0 + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0 + decay);
+    osc.connect(filter).connect(gain).connect(ctx.destination);
     activeNodes.add(osc);
     osc.addEventListener("ended", () => {
       activeNodes.delete(osc);
       osc.disconnect();
+      filter.disconnect();
       gain.disconnect();
     }, { once: true });
-    osc.start(start);
-    osc.stop(start + 0.25);
-  });
+    osc.start(t0);
+    osc.stop(t0 + decay + 0.01);
+  }
+
+  const hitSamples = Math.floor(ctx.sampleRate * 0.032);
+  const hitBuffer = ctx.createBuffer(1, hitSamples, ctx.sampleRate);
+  const channel = hitBuffer.getChannelData(0);
+  for (let index = 0; index < hitSamples; index++) {
+    channel[index] = (Math.random() * 2 - 1) * Math.pow(1 - index / hitSamples, 2);
+  }
+  const hit = ctx.createBufferSource();
+  hit.buffer = hitBuffer;
+  const hitFilter = ctx.createBiquadFilter();
+  hitFilter.type = "highpass";
+  hitFilter.frequency.setValueAtTime(1400, now);
+  const hitGain = ctx.createGain();
+  hitGain.gain.setValueAtTime(0.22, now);
+  hitGain.gain.exponentialRampToValueAtTime(0.001, now + 0.032);
+  hit.connect(hitFilter).connect(hitGain).connect(ctx.destination);
+  activeNodes.add(hit);
+  hit.addEventListener("ended", () => {
+    activeNodes.delete(hit);
+    hit.disconnect();
+    hitFilter.disconnect();
+    hitGain.disconnect();
+  }, { once: true });
+  hit.start(now);
+  hit.stop(now + 0.035);
 }
 
 function playBoing(soundEnabled, activeNodes) {
