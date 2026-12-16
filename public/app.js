@@ -21,7 +21,7 @@ const animals = [
   ["Cat", "🐱", "meow"], ["Pig", "🐷", "oink"], ["Sheep", "🐑", "baa"],
 ].map(([label, picture, sound]) => ({ label, picture, sound }));
 
-const letters = Array.from("ABCDEF", (label) => ({ label, picture: label }));
+const letters = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (label) => ({ label, letter: label, color: "#f5bc64" }));
 
 const music = [
   { label: "Up", picture: "↗", notes: [262, 330, 392] },
@@ -32,6 +32,8 @@ const music = [
 const games = [
   { id: "colors", title: "Feed the T. rex", topic: "Colors", tint: "#eaf5d8", edge: "#d2e5ba", options: colors,
     listed: true, image: "rex-ready", rex: true, prompt: (item) => ({ voice: item.label.toLowerCase() }) },
+  { id: "letters", title: "T. rex ABCs", topic: "Letters", tint: "#f1e8fc", edge: "#e5d5f6", options: letters,
+    listed: true, rex: true, prompt: (item) => ({ voice: item.label.toLowerCase() }) },
   { id: "balloons", title: "Balloon Pop", topic: "Colors", tint: "#eaf7ff", edge: "#c8e4f4", options: colors,
     listed: true, art: balloonArt, renderRound: renderBalloonRound,
     prompt: (item) => ({ text: `Pop the ${item.label.toLowerCase()} balloon!` }) },
@@ -41,8 +43,6 @@ const games = [
     prompt: (item) => ({ text: "How many stars?", picture: "★ ".repeat(Number(item.label)).trim(), description: `${item.label} stars` }) },
   { id: "animals", title: "Animal Friends", topic: "Animals", tint: "#e8f3ff", edge: "#d1e4f7", options: animals,
     prompt: (item) => ({ text: `Who says “${item.sound}”?` }) },
-  { id: "letters", title: "Letter Look", topic: "Letters", tint: "#f1e8fc", edge: "#e5d5f6", options: letters,
-    prompt: (item) => ({ text: `Can you find the letter ${item.label}?` }) },
   { id: "music", title: "Music Play", topic: "Sounds", tint: "#fde9ef", edge: "#f1d5e1", options: music,
     prompt: (item) => ({
       text: "Which way do the notes go?",
@@ -60,6 +60,7 @@ const soundToggle = document.querySelector("#sound-toggle");
 const installButton = document.querySelector("#install-button");
 const installDialog = document.querySelector("#install-dialog");
 const dialog = document.querySelector("#grownups-dialog");
+const nativeApp = window.Capacitor?.isNativePlatform?.() === true;
 const gameAudio = new Audio();
 gameAudio.crossOrigin = "anonymous";
 const roundCount = 3;
@@ -71,7 +72,7 @@ let promptClip;
 let audioContext;
 let activeNotes = [];
 let installPrompt;
-let installed = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+let installed = nativeApp || navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
 let lastGameLink;
 let disposeRound;
 
@@ -103,10 +104,11 @@ function playClip(clip) {
   stopSound();
   gameAudio.src = `./assets/${clip}.wav`;
   gameAudio.play().catch(() => {});
+  return gameAudio;
 }
 
 function playRexVoice(clip) {
-  playClip(`rex-${clip}`);
+  return playClip(`rex-${clip}`);
 }
 
 function say(text) {
@@ -369,7 +371,7 @@ window.addEventListener("appinstalled", () => {
   updateInstallButton();
 });
 
-if ("serviceWorker" in navigator) {
+if (!nativeApp && "serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch((error) => {
     console.error("Attizi could not set up offline play.", error);
   });

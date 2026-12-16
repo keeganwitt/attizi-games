@@ -5,8 +5,9 @@ const spitDelay = 1000;
 export function renderRexRound(board, {
   title, round, total, answer, options, readPrompt, playVoice, updatePromptControl, advanceRound,
 }) {
-  const request = `<span class="rex-swatch" style="--nugget-color:${answer.color}" aria-hidden="true"></span>
-    <strong>${answer.label}, please!</strong>`;
+  const swatch = answer.letter ? "" :
+    `<span class="rex-swatch" style="--nugget-color:${answer.color}" aria-hidden="true"></span>`;
+  const request = `${swatch}<strong>${answer.label}, please!</strong>`;
   board.innerHTML = `
     <div class="rex-heading">
       <h1 id="game-title" tabindex="-1">${title}</h1>
@@ -70,20 +71,20 @@ export function renderRexRound(board, {
     rex.dataset.pose = correct ? "chomp" : "spit";
     rex.setAttribute("aria-label", correct ? "Rex chomps the nugget" : "Rex spits the nugget back out");
     message.textContent = correct ? "Mmm, yum!" : "Yuck!";
-    playVoice(correct ? "yum" : "yuck");
+    const voice = playVoice(correct ? "yum" : "yuck");
 
     if (correct) {
       flying.hidden = true;
       stars.textContent = "★".repeat(round + 1) + "☆".repeat(total - round - 1);
       stars.setAttribute("aria-label", `${round + 1} of ${total} stars`);
-      timer = setTimeout(advanceRound, yumDuration);
+      waitForReaction(voice, yumDuration, advanceRound);
       return;
     }
 
     if (!reducedMotion) {
       moveNugget([to, [to[0] - width, to[1] - width / 2, -46, 0.7], from], 580, spitDelay);
     }
-    timer = setTimeout(() => {
+    waitForReaction(voice, yuckDuration, () => {
       flying.hidden = true;
       flight?.cancel();
       delete button.dataset.feeding;
@@ -92,16 +93,30 @@ export function renderRexRound(board, {
       message.innerHTML = request;
       setFeeding(false);
       readPrompt();
-    }, yuckDuration);
+    });
+  }
+
+  function waitForReaction(voice, duration, done) {
+    const deadline = performance.now() + duration + 1000;
+    function afterReaction() {
+      if (voice && !voice.paused && !voice.ended && performance.now() < deadline) {
+        timer = setTimeout(afterReaction, 75);
+        return;
+      }
+      done();
+    }
+    timer = setTimeout(afterReaction, duration);
   }
 
   for (const option of options) {
     const button = document.createElement("button");
     button.className = "rex-choice";
     button.type = "button";
-    button.setAttribute("aria-label", `Feed Rex the ${option.label.toLowerCase()} nugget`);
+    const nuggetLabel = option.letter ? `letter ${option.letter}` : `${option.label.toLowerCase()} nugget`;
+    button.setAttribute("aria-label", `Feed Rex the ${nuggetLabel}`);
     button.style.setProperty("--nugget-color", option.color);
-    button.innerHTML = `<span class="nugget" aria-hidden="true"></span><span>${option.label}</span>`;
+    button.innerHTML = `<span class="nugget${option.letter ? " nugget-letter" : ""}" aria-hidden="true">${option.letter ?? ""}</span>
+      ${option.letter ? "" : `<span>${option.label}</span>`}`;
     function feed() {
       if (feeding) return;
       setFeeding(true);
@@ -119,6 +134,8 @@ export function renderRexRound(board, {
       }
 
       flying.style.setProperty("--nugget-color", option.color);
+      flying.classList.toggle("nugget-letter", Boolean(option.letter));
+      flying.textContent = option.letter ?? "";
       flying.style.width = `${piece.width}px`;
       flying.style.height = `${piece.height}px`;
       const arc = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2 - piece.width / 2, -18, 0.77];

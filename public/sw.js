@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `attizi:${scope.pathname}:`;
-const appCache = `${cachePrefix}v14`;
+const appCache = `${cachePrefix}v15`;
 const files = [
   "./", "./index.html", "./styles.css", "./app.js", "./rex.js", "./balloons.js", "./manifest.webmanifest",
   "./assets/attizi.png", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/maskable-512.png",
@@ -9,6 +9,7 @@ const files = [
   "./assets/rex-purple.wav", "./assets/rex-orange.wav", "./assets/rex-pink.wav", "./assets/rex-black.wav",
   "./assets/rex-white.wav", "./assets/rex-yum.wav", "./assets/rex-yuck.wav",
   "./assets/rex-all-done.wav",
+  ...Array.from("abcdefghijklmnopqrstuvwxyz", (letter) => `./assets/rex-${letter}.wav`),
   "./assets/balloon-pop.wav", "./assets/balloon-poot.wav",
   "./assets/shapes.png", "./assets/counting.png",
   "./assets/animals.png", "./assets/letters.png", "./assets/music.png",

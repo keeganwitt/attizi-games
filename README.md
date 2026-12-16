@@ -2,10 +2,11 @@
 
 Attizi is a static web app for toddler learning games.
 
-- **Feed the T. rex**. Rex asks for a color, then children tap a nugget on his tray. His voice clips are bundled for offline play.
+- **Feed the T. rex**. Rex asks for a color, then children tap or swipe a nugget from his tray.
+- **T. rex ABCs**. Feed Rex the letter he asks for, from A to Z. His voice clips are bundled for offline play.
 - **Balloon Pop**. Match the color shown to pop a balloon in a burst of confetti. A wrong balloon makes a “Poot!” sound and deflates as it falls. Both sound effects are bundled for offline play.
 
-Attizi uses no framework, package dependencies, or build step.
+The web version uses plain HTML, CSS, and JavaScript and runs directly from `public/`.
 
 [Play Attizi](https://keeganwitt.github.io/attizi-games/)
 
@@ -19,11 +20,35 @@ If port 4173 is already in use, pass another port as the second argument, for ex
 
 Push this project to a GitHub repository with a `main` branch. In the repository’s **Settings → Pages**, choose **GitHub Actions** as the source. Run **Deploy Attizi to GitHub Pages** from the **Actions** tab or push to `main` after Pages is configured. The workflow publishes only `public/` and gives each deployment its own offline cache.
 
-The web manifest and service worker use relative paths. The same `public/` directory can serve as the web assets directory for a future Capacitor app.
+The web manifest and service worker use relative paths so the app works under a GitHub Pages project URL.
+
+## Build the native apps
+
+Run `npm ci` with Node.js 24 or later to install the Capacitor dependencies. Both native projects use the application ID `io.github.keeganwitt.attizi`.
+
+**Android** requires Android Studio 2026.1.4 or later and Android SDK Platform 37. The app supports Android 8 and later.
+
+```sh
+npm run sync:android
+npx cap open android
+```
+
+Run the app on an emulator or device from Android Studio. To assemble a debug APK from PowerShell with the Android SDK configured, run `.\android\gradlew.bat -p android :app:assembleDebug`. The APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+**iOS and iPadOS** require macOS with Xcode 27 or later. The project uses Swift Package Manager and targets iOS 16 and later.
+
+```sh
+npm run sync:ios
+npx cap open ios
+```
+
+Run the App scheme in Xcode. For a physical device or App Store archive, select your Apple development team in **Signing & Capabilities**.
+
+Run the platform’s sync command after editing shared web files. It packages the current `public/` files and license notices for offline use.
 
 ## Art and fonts
 
-Attizi’s mascot and game illustrations were generated with the built-in image generation tool. The app uses the final flat cartoon variants. Rex’s nine color requests, two reactions, and finish line are bundled from the provided WAV files.
+Attizi’s mascot and game illustrations were generated with the built-in image generation tool. The app uses the final flat cartoon variants. Rex’s nine color requests, 26 letter requests, two reactions, and finish line are bundled from the provided WAV files.
 
 <details>
 <summary>Image prompts</summary>
