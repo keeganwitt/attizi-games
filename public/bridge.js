@@ -13,6 +13,7 @@ export const bridgeShapeOptions = [
   { label: "Triangle", kind: "triangle", color: "#f4bd3f", shade: "#cc9114", mode: "shapes" },
   { label: "Star", kind: "star", color: "#9c67d7", shade: "#7340b0", mode: "shapes" },
   { label: "Diamond", kind: "diamond", color: "#57b954", shade: "#369034", mode: "shapes" },
+  { label: "Heart", kind: "heart", color: "#ef6c9a", shade: "#c84676", mode: "shapes" },
 ];
 
 export const bridgeArt = `<span class="bridge-card-art" aria-hidden="true">
@@ -415,6 +416,8 @@ function shapePathMarkup(kind, fill, stroke, strokeWidth = 5) {
       return `<path d="M50 11L61.2 33.8L86.4 37.4L68.2 55.2L72.5 80.3L50 68.4L27.5 80.3L31.8 55.2L13.6 37.4L38.8 33.8L50 11Z" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" stroke-linejoin="round"/>`;
     case "diamond":
       return `<path d="M50 12L85 50L50 88L15 50L50 12Z" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" stroke-linejoin="round"/>`;
+    case "heart":
+      return `<path d="M50 85C44 80 14 60 14 37C14 23 24 14 36 14C43 14 47.5 18.5 50 26.5C52.5 18.5 57 14 64 14C76 14 86 23 86 37C86 60 56 80 50 85Z" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" stroke-linejoin="round"/>`;
     default:
       return "";
   }

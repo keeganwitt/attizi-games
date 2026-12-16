@@ -65,6 +65,17 @@ const BARS = [
     height: 0.77,
     monster: "crown",
   },
+  {
+    note: "B",
+    solfege: "Ti",
+    colorName: "Pink",
+    freq: 493.88,
+    color: "#ef5fa7",
+    edge: "#bd2e77",
+    shine: "#ffa8d4",
+    height: 0.73,
+    monster: "bow",
+  },
 ];
 
 const DEMO_SONGS = [
@@ -93,18 +104,19 @@ export const xylophoneFreeOptions = [
 
 export const xylophoneCopyOptions = [
   { id: "copy-1", label: "Copy the Tune", mode: "copy", notes: [0, 2, 4] },
-  { id: "copy-2", label: "Copy the Tune", mode: "copy", notes: [2, 4, 5] },
+  { id: "copy-2", label: "Copy the Tune", mode: "copy", notes: [4, 5, 6] },
   { id: "copy-3", label: "Copy the Tune", mode: "copy", notes: [4, 2, 0] },
 ];
 
 export const xylophoneArt = `<svg class="xylophone-card-art" viewBox="0 0 82 82" width="82" height="82" aria-hidden="true">
-  <rect x="7" y="45" width="68" height="24" rx="8" fill="#e6c496" stroke="#b98e5b" stroke-width="2"/>
-  <rect x="12" y="34" width="8" height="36" rx="4" fill="#ed4b42" stroke="#b82d26" stroke-width="1.5"/>
-  <rect x="22" y="36" width="8" height="34" rx="4" fill="#f78b32" stroke="#c26215" stroke-width="1.5"/>
-  <rect x="32" y="38" width="8" height="32" rx="4" fill="#f4bd3f" stroke="#bf8b18" stroke-width="1.5"/>
-  <rect x="42" y="40" width="8" height="30" rx="4" fill="#57b954" stroke="#348532" stroke-width="1.5"/>
-  <rect x="52" y="42" width="8" height="28" rx="4" fill="#4c91ec" stroke="#2864b8" stroke-width="1.5"/>
-  <rect x="62" y="44" width="8" height="26" rx="4" fill="#9c67d7" stroke="#6d3ca6" stroke-width="1.5"/>
+  <rect x="6" y="45" width="70" height="24" rx="8" fill="#e6c496" stroke="#b98e5b" stroke-width="2"/>
+  <rect x="10.5" y="34" width="7" height="36" rx="3.5" fill="#ed4b42" stroke="#b82d26" stroke-width="1.5"/>
+  <rect x="19.5" y="36" width="7" height="34" rx="3.5" fill="#f78b32" stroke="#c26215" stroke-width="1.5"/>
+  <rect x="28.5" y="38" width="7" height="32" rx="3.5" fill="#f4bd3f" stroke="#bf8b18" stroke-width="1.5"/>
+  <rect x="37.5" y="40" width="7" height="30" rx="3.5" fill="#57b954" stroke="#348532" stroke-width="1.5"/>
+  <rect x="46.5" y="42" width="7" height="28" rx="3.5" fill="#4c91ec" stroke="#2864b8" stroke-width="1.5"/>
+  <rect x="55.5" y="44" width="7" height="26" rx="3.5" fill="#9c67d7" stroke="#6d3ca6" stroke-width="1.5"/>
+  <rect x="64.5" y="46" width="7" height="24" rx="3.5" fill="#ef5fa7" stroke="#bd2e77" stroke-width="1.5"/>
   <circle cx="31" cy="24" r="12" fill="#9c67d7" stroke="#6d3ca6" stroke-width="2"/>
   <path d="M22 15 L19 9 L26 13 Z" fill="#9c67d7" stroke="#6d3ca6" stroke-width="1.5" stroke-linejoin="round"/>
   <path d="M40 15 L43 9 L36 13 Z" fill="#9c67d7" stroke="#6d3ca6" stroke-width="1.5" stroke-linejoin="round"/>
@@ -148,6 +160,8 @@ function monsterSvg(bar) {
     floppy: `<ellipse cx="11" cy="24" rx="5" ry="9" transform="rotate(-18 11 24)" fill="${bar.color}" stroke="${bar.edge}" stroke-width="2.4"/>
       <ellipse cx="53" cy="24" rx="5" ry="9" transform="rotate(18 53 24)" fill="${bar.color}" stroke="${bar.edge}" stroke-width="2.4"/>`,
     crown: `<path d="M21 13 L24 4 L32 10 L40 4 L43 13 Z" fill="${bar.shine}" stroke="${bar.edge}" stroke-width="2.2" stroke-linejoin="round"/>`,
+    bow: `<path d="M32 8 L21 2 Q17 7 22 12 Z M32 8 L43 2 Q47 7 42 12 Z" fill="${bar.shine}" stroke="${bar.edge}" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="7.5" r="3.2" fill="${bar.color}" stroke="${bar.edge}" stroke-width="2.2"/>`,
   };
 
   const mouths = {
@@ -160,6 +174,7 @@ function monsterSvg(bar) {
     floppy: `<path d="M24 36 Q32 42 40 36" fill="none" stroke="#2d2142" stroke-width="3" stroke-linecap="round"/>`,
     crown: `<circle cx="32" cy="37" r="4.2" fill="#2d2142"/>
       <circle cx="32" cy="38.2" r="1.8" fill="#ff8fa3"/>`,
+    bow: `<path d="M24 35 Q28 40 32 36 Q36 40 40 35" fill="none" stroke="#2d2142" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`,
   };
 
   return `<svg class="xylophone-monster-svg" viewBox="0 0 64 54" aria-hidden="true">

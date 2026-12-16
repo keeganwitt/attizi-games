@@ -140,9 +140,9 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   align-items: end;
-  gap: clamp(5px, 1.5vw, 16px);
+  gap: clamp(4px, 1.3vw, 14px);
   height: clamp(180px, 43dvh, 320px);
 }
 
@@ -216,7 +216,7 @@
 }
 
 .xylophone-note-label {
-  font: 700 clamp(1.2rem, 3.2vw, 2rem)/1 var(--display);
+  font: 700 clamp(1.05rem, 3.2vw, 2rem)/1 var(--display);
   color: #fff;
   text-shadow: 0 2px 0 var(--bar-edge);
 }
@@ -342,8 +342,12 @@
     text-align: center;
   }
 
+  .xylophone-stage {
+    padding-inline: 6px;
+  }
+
   .xylophone-bars {
-    gap: 5px;
+    gap: 4px;
     height: clamp(165px, 41dvh, 260px);
   }
 
@@ -352,8 +356,9 @@
   }
 
   .xylophone-bar-body {
+    min-height: 78px;
     border-width: 2.5px;
-    border-radius: 13px;
+    border-radius: 12px;
     padding-block: 8px;
   }
 }
@@ -400,7 +405,7 @@
   }
 
   .xylophone-bar-body {
-    min-height: 64px;
+    min-height: 56px;
     padding-block: 6px;
   }
 

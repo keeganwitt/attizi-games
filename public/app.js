@@ -1,4 +1,4 @@
-import { renderRexRound } from "./rex.js";
+import { rexFruits, rexVeggies, rexFruitsArt, rexVeggiesArt, rexFoodArt, renderRexRound } from "./rex.js";
 import { balloonArt, renderBalloonRound } from "./balloons.js";
 import { barnyardAnimals, barnyardArt, renderBarnyardRound } from "./barnyard.js";
 import { zooAnimals, zooArt, renderZooRound } from "./zoo.js";
@@ -27,14 +27,6 @@ import {
   athomeNeedArt,
   renderAtHomeRound,
 } from "./athome.js";
-import {
-  sharkFruits,
-  sharkVeggies,
-  sharkArt,
-  sharkFruitsArt,
-  sharkVeggiesArt,
-  renderSharkRound,
-} from "./shark.js";
 import { dinoCarOptions, dinoCarsArt, renderDinoCarsRound } from "./dinocars.js";
 
 const colors = [
@@ -52,14 +44,20 @@ const balloonLetters = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (label, index) =
 }));
 
 const games = [
-  { id: "rex", title: "Feed the T. rex", topic: "Colors & Letters", tint: "#eaf5d8", edge: "#d2e5ba",
-    listed: true, image: "rex-ready", submenuPrompt: "What should Rex eat?", submenu: ["colors", "letters"] },
+  { id: "rex", title: "Feed the T. rex", topic: "Colors, Letters, Fruits & Veggies", tint: "#eaf5d8", edge: "#d2e5ba",
+    listed: true, image: "rex-ready", submenuPrompt: "What should Rex eat?", submenu: ["colors", "letters", "rex-fruits", "rex-veggies"] },
   { id: "colors", title: "Feed the T. rex", topic: "Colors", tint: "#eaf5d8", edge: "#d2e5ba", options: colors,
     image: "colors", parent: "rex", rex: true, finishTitle: "Rex is full!", finishCopy: "Rex’s tummy is full!",
     prompt: (item) => ({ voice: item.label.toLowerCase() }) },
   { id: "letters", title: "T. rex ABCs", topic: "Letters", tint: "#f1e8fc", edge: "#e5d5f6", options: letters,
     image: "letters", parent: "rex", rex: true, finishTitle: "Rex is full!", finishCopy: "Rex’s tummy is full!",
     prompt: (item) => ({ voice: item.label.toLowerCase() }) },
+  { id: "rex-fruits", title: "Feed the T. rex", topic: "Fruits", tint: "#fff3dc", edge: "#f0d5a8", options: rexFruits,
+    art: rexFruitsArt, parent: "rex", rex: true, finishTitle: "Rex is full!", finishCopy: "Rex’s tummy is full!",
+    prompt: (item) => ({ voice: item.voice }) },
+  { id: "rex-veggies", title: "Feed the T. rex", topic: "Vegetables", tint: "#e6f7df", edge: "#bfe3b6", options: rexVeggies,
+    art: rexVeggiesArt, parent: "rex", rex: true, finishTitle: "Rex is full!", finishCopy: "Rex’s tummy is full!",
+    prompt: (item) => ({ voice: item.voice }) },
   { id: "balloons", title: "Balloon Pop", topic: "Colors & Letters", tint: "#eaf7ff", edge: "#c8e4f4",
     listed: true, art: balloonArt, submenuPrompt: "What should we pop?", submenu: ["balloons-colors", "balloons-letters"] },
   { id: "balloons-colors", title: "Balloon Pop", topic: "Colors", tint: "#eaf7ff", edge: "#c8e4f4", options: colors,
@@ -76,15 +74,17 @@ const games = [
       text: `Pop the letter ${item.label} balloons!`,
       clip: `balloon-letter-${item.label.toLowerCase()}.mp3`,
     }) },
-  { id: "barnyard", title: "Barnyard", topic: "Animals", tint: "#eef7e0", edge: "#d4e6b8",
-    listed: true, art: barnyardArt, options: barnyardAnimals, renderRound: renderBarnyardRound,
+  { id: "animals", title: "Animal Scenes", topic: "Animals", tint: "#eef7e0", edge: "#d4e6b8",
+    listed: true, image: "animals", submenuPrompt: "Where should we visit?", submenu: ["barnyard", "zoo"] },
+  { id: "barnyard", title: "Barnyard", topic: "Barnyard", tint: "#eef7e0", edge: "#d4e6b8",
+    art: barnyardArt, parent: "animals", options: barnyardAnimals, renderRound: renderBarnyardRound,
     finishClip: "barnyard-all-done.mp3", finishTitle: "Hooray!", finishCopy: "You met all the barnyard friends!",
     prompt: (item) => ({
       text: `Who says “${item.sound}”?`,
       clip: `barnyard-${item.id}.mp3`,
     }) },
-  { id: "zoo", title: "Zoo", topic: "Animals", tint: "#eef7e0", edge: "#d4e6b8",
-    listed: true, art: zooArt, options: zooAnimals, renderRound: renderZooRound,
+  { id: "zoo", title: "Zoo", topic: "Zoo", tint: "#eef7e0", edge: "#d4e6b8",
+    art: zooArt, parent: "animals", options: zooAnimals, renderRound: renderZooRound,
     finishClip: "zoo-all-done.mp3", finishTitle: "Hooray!", finishCopy: "You met all the zoo friends!",
     prompt: (item) => ({
       text: `Who says “${item.sound}”?`,
@@ -234,16 +234,6 @@ const games = [
     listed: true, art: dinoCarsArt, options: dinoCarOptions, renderRound: renderDinoCarsRound,
     finishClip: "dinocars-all-done.mp3", finishTitle: "Zoom, zoom!", finishCopy: "All the dinosaurs drove away!",
     prompt: () => ({ text: "Who fits in this car?", clip: "dinocars-prompt.mp3" }) },
-  { id: "shark", title: "Hungry Shark", topic: "Fruits & Veggies", tint: "#e3f6ff", edge: "#bce2f5",
-    listed: true, art: sharkArt, submenuPrompt: "What should Shark eat?", submenu: ["shark-fruits", "shark-veggies"] },
-  { id: "shark-fruits", title: "Hungry Shark", topic: "Fruits", tint: "#fff3dc", edge: "#f0d5a8",
-    options: sharkFruits, art: sharkFruitsArt, parent: "shark", renderRound: renderSharkRound,
-    finishClip: "shark-all-done.mp3", finishTitle: "Chomp chomp!", finishCopy: "Shark’s tummy is full of yummy snacks!",
-    prompt: (item) => ({ text: item.promptText, clip: item.clip }) },
-  { id: "shark-veggies", title: "Hungry Shark", topic: "Vegetables", tint: "#e6f7df", edge: "#bfe3b6",
-    options: sharkVeggies, art: sharkVeggiesArt, parent: "shark", renderRound: renderSharkRound,
-    finishClip: "shark-all-done.mp3", finishTitle: "Chomp chomp!", finishCopy: "Shark’s tummy is full of yummy snacks!",
-    prompt: (item) => ({ text: item.promptText, clip: item.clip }) },
 ];
 
 const skills = [
@@ -277,9 +267,9 @@ const skills = [
   { id: "athome", title: "At Home", art: athomeArt, tint: "#fff2df", edge: "#eed4b2",
     prompt: "Pick an at-home game!",
     games: ["athome-routines", "athome-need"] },
-  { id: "food", title: "Fruits & Veggies", art: sharkArt, tint: "#e3f6ff", edge: "#bce2f5",
+  { id: "food", title: "Fruits & Veggies", art: rexFoodArt, tint: "#eaf5d8", edge: "#d2e5ba",
     prompt: "Pick a fruits & veggies game!",
-    games: ["shark-fruits", "shark-veggies"] },
+    games: ["rex-fruits", "rex-veggies"] },
 ];
 
 const home = document.querySelector("#home");

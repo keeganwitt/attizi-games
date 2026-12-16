@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `attizi:${scope.pathname}:`;
-const appCache = `${cachePrefix}v38`;
+const appCache = `${cachePrefix}v39`;
 const files = [
   "./", "./index.html", "./styles.css", "./app.js", "./rex.js", "./balloons.js",
   "./barnyard.js", "./barnyard.css",
@@ -15,7 +15,6 @@ const files = [
   "./bridge.js", "./bridge.css",
   "./bodyparts.js", "./bodyparts.css",
   "./athome.js", "./athome.css",
-  "./shark.js", "./shark.css",
   "./dinocars.js", "./dinocars.css",
   "./manifest.webmanifest",
   "./assets/attizi.webp", "./assets/attizi-try-again.mp3", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/maskable-512.png",
@@ -24,6 +23,10 @@ const files = [
   "./assets/rex-purple.mp3", "./assets/rex-orange.mp3", "./assets/rex-pink.mp3", "./assets/rex-black.mp3",
   "./assets/rex-white.mp3", "./assets/rex-yum.mp3", "./assets/rex-yuck.mp3",
   "./assets/rex-all-done.mp3",
+  "./assets/rex-apple.mp3", "./assets/rex-banana.mp3", "./assets/rex-strawberry.mp3",
+  "./assets/rex-grapes.mp3", "./assets/rex-fruit-orange.mp3", "./assets/rex-watermelon.mp3",
+  "./assets/rex-carrot.mp3", "./assets/rex-broccoli.mp3", "./assets/rex-corn.mp3",
+  "./assets/rex-peas.mp3", "./assets/rex-pepper.mp3", "./assets/rex-cucumber.mp3",
   ...Array.from("abcdefghijklmnopqrstuvwxyz", (letter) => `./assets/rex-${letter}.mp3`),
   "./assets/balloon-pop.mp3", "./assets/balloon-poot.mp3",
   "./assets/balloon-red.mp3", "./assets/balloon-blue.mp3", "./assets/balloon-yellow.mp3",
@@ -67,7 +70,8 @@ const files = [
   "./assets/bridge-red.mp3", "./assets/bridge-blue.mp3", "./assets/bridge-yellow.mp3",
   "./assets/bridge-green.mp3", "./assets/bridge-purple.mp3", "./assets/bridge-orange.mp3",
   "./assets/bridge-circle.mp3", "./assets/bridge-square.mp3", "./assets/bridge-triangle.mp3",
-  "./assets/bridge-star.mp3", "./assets/bridge-diamond.mp3", "./assets/bridge-all-done.mp3",
+  "./assets/bridge-star.mp3", "./assets/bridge-diamond.mp3", "./assets/bridge-heart.mp3",
+  "./assets/bridge-all-done.mp3",
   ...["head", "eyes", "ears", "nose", "mouth", "hands", "tummy", "feet"].flatMap((part) => [
     `./assets/bodyparts-ask-${part}.mp3`,
     `./assets/bodyparts-right-${part}.mp3`,
@@ -80,11 +84,6 @@ const files = [
   "./assets/athome-need-cup.mp3", "./assets/athome-need-bed.mp3", "./assets/athome-need-soap.mp3",
   "./assets/athome-need-spoon.mp3", "./assets/athome-need-toothbrush.mp3", "./assets/athome-need-book.mp3",
   "./assets/athome-yay.mp3", "./assets/athome-routines-done.mp3", "./assets/athome-need-done.mp3",
-  "./assets/shark-apple.mp3", "./assets/shark-banana.mp3", "./assets/shark-strawberry.mp3",
-  "./assets/shark-grapes.mp3", "./assets/shark-orange.mp3", "./assets/shark-watermelon.mp3",
-  "./assets/shark-carrot.mp3", "./assets/shark-broccoli.mp3", "./assets/shark-corn.mp3",
-  "./assets/shark-peas.mp3", "./assets/shark-pepper.mp3", "./assets/shark-cucumber.mp3",
-  "./assets/shark-yum.mp3", "./assets/shark-yuck.mp3", "./assets/shark-all-done.mp3",
   "./assets/dinocars-prompt.mp3", "./assets/dinocars-all-done.mp3",
   "./assets/colors.webp", "./assets/shapes.webp", "./assets/counting.webp",
   "./assets/animals.webp", "./assets/letters.webp", "./assets/music.webp",

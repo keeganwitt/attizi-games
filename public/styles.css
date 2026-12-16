@@ -194,7 +194,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.06; font-weight: 600; }
 }
 .game-card:hover { translate: 0 -3px; box-shadow: 0 6px 0 var(--edge); }
 .game-card:active { translate: 0 2px; box-shadow: 0 1px 0 var(--edge); }
-.game-card img, .balloon-card-art, .barnyard-card-art, .fireflies-card-art, .fish-card-art, .baskets-card-art, .xylophone-card-art, .buildings-card-art, .train-card-art, .bridge-card-art { width: 82px; height: 82px; object-fit: contain; }
+.game-card img, .balloon-card-art, .barnyard-card-art, .fireflies-card-art, .fish-card-art, .baskets-card-art, .xylophone-card-art, .buildings-card-art, .train-card-art, .bridge-card-art, .rex-card-art { width: 82px; height: 82px; object-fit: contain; }
 .game-card strong { display: block; font: 600 clamp(1.19rem, 1.8vw, 1.48rem)/1.12 var(--display); }
 .game-card small { display: block; margin-top: 4px; font-size: .82rem; color: var(--muted); }
 .card-arrow {
@@ -279,7 +279,7 @@ body:has(.back-button:not([hidden])) .site-footer { display: none; }
 .finish-copy { margin-bottom: 20px; }
 .submenu { display: grid; justify-items: center; }
 .submenu-mascot { width: clamp(96px, 22dvh, 175px); aspect-ratio: 1; object-fit: contain; margin-bottom: 6px; }
-.submenu-art .balloon-card-art { width: 100%; height: 100%; }
+.submenu-art .balloon-card-art, .submenu-art .rex-card-art { width: 100%; height: 100%; }
 .submenu-copy { margin: 8px 0 clamp(14px, 3dvh, 26px); font-size: clamp(1rem, 2.5vw, 1.35rem); color: var(--muted); }
 .submenu-choices {
   display: grid;
@@ -383,6 +383,36 @@ body:has(.back-button:not([hidden])) .site-footer { display: none; }
   border: 2px solid #0003;
   background: var(--nugget-color);
 }
+.rex-bubble:has(.rex-prompt-produce) {
+  top: clamp(14px, 18%, 68px);
+  width: min(44%, 290px);
+}
+.board .rex-message:has(.rex-prompt-produce) {
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  font-size: clamp(1.1rem, 2.9vw, 1.75rem);
+  line-height: 1.1;
+}
+.rex-prompt-produce {
+  flex: 0 0 auto;
+  width: clamp(34px, 6.2vw, 48px);
+  aspect-ratio: 96 / 90;
+  display: block;
+}
+.rex-produce-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.rex-card-art {
+  display: grid;
+  place-items: center;
+}
+.rex-card-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
 .rex-bubble .pill {
   min-height: 44px;
   padding-inline: 12px;
@@ -466,8 +496,16 @@ body:has(.back-button:not([hidden])) .site-footer { display: none; }
   color: #4a2a17;
   font: 700 clamp(1.45rem, 4vw, 2.15rem)/1 var(--display);
 }
-.rex-choice:nth-child(2) .nugget { rotate: 8deg; }
-.rex-choice:nth-child(3) .nugget { rotate: -8deg; }
+.nugget-produce {
+  width: clamp(50px, 9.2vw, 72px);
+  aspect-ratio: 96 / 90;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: none;
+}
+.rex-choice:nth-child(2) .nugget:not(.nugget-produce) { rotate: 8deg; }
+.rex-choice:nth-child(3) .nugget:not(.nugget-produce) { rotate: -8deg; }
 .rex-choice[data-feeding] .nugget { visibility: hidden; }
 .rex-flying { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 3; }
 
@@ -799,6 +837,8 @@ dialog p { margin: 10px 0; }
 @media (max-width: 620px) {
   .rex-landscape { --rex-scene-height: clamp(180px, 45dvh, 232px); }
   .rex-bubble { top: 23px; left: 8px; width: 43%; padding: 6px 5px 8px; }
+  .rex-bubble:has(.rex-prompt-produce) { top: 14px; width: 47%; padding: 7px 6px 8px; }
+  .rex-prompt-produce { width: 32px; }
   .rex-character { width: min(55%, 190px, calc(var(--rex-scene-height) - 12px)); right: 7px; }
   .rex-tray { border-radius: 20px; }
   .rex-choice { border-radius: 14px; }
@@ -876,11 +916,15 @@ dialog p { margin: 10px 0; }
   .rex-heading h1 { font-size: 1.75rem; }
   .rex-landscape { --rex-scene-height: clamp(118px, 36dvh, 180px); }
   .rex-bubble { top: 10%; padding: 4px 7px 7px; }
+  .rex-bubble:has(.rex-prompt-produce) { top: 8%; padding: 5px 7px 6px; }
   .board .rex-message { min-height: 26px; margin: 2px 0 4px; font-size: 1.3rem; }
+  .board .rex-message:has(.rex-prompt-produce) { font-size: 1.05rem; }
+  .rex-prompt-produce { width: 28px; }
   .rex-tray-label { margin-block: 6px 4px; }
   .rex-tray { padding: 5px; }
   .rex-choice { min-height: 60px; gap: 3px; padding-block: 4px; }
   .nugget { width: 42px; }
+  .nugget-produce { width: 44px; }
   .board:has(.balloon-sky) { padding: 8px; }
   .balloon-heading h1 { font-size: 1.65rem; }
   .balloon-prompt { margin-block: 6px; }
