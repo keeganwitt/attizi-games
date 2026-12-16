@@ -9,6 +9,7 @@ Attizi is a touch-first learning game collection for toddlers. Treat the iPad to
 - Use large, spaced touch targets and simple gestures. Feeding Rex supports both tapping and swiping a nugget upward. Keep accessible names and keyboard focus for alternative input.
 - Lead with bundled voice prompts since players are pre-readers, and always pair them with clear visual cues (swatches, pictures, shapes, or glowing highlights) plus short text so every game still works with sound off.
 - Keep feedback gentle and give voice clips time to finish. For wrong choices, have Attizi peek into the corner with gentle voice encouragement (`showAttiziTryAgain` / `attizi-try-again.mp3`)—except where a game has its own signature gag like Rex spitting out a nugget or a balloon deflating—and repeat the request so the child can try again.
+- Finish screen audio and copy should celebrate the specific game’s theme (e.g., “You popped all the balloons!”, “Rex’s tummy is full!”) rather than referencing stars.
 
 ## Web and native builds
 

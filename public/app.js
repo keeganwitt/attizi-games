@@ -26,33 +26,37 @@ const games = [
   { id: "rex", title: "Feed the T. rex", topic: "Colors & Letters", tint: "#eaf5d8", edge: "#d2e5ba",
     listed: true, image: "rex-ready", submenuPrompt: "What should Rex eat?", submenu: ["colors", "letters"] },
   { id: "colors", title: "Feed the T. rex", topic: "Colors", tint: "#eaf5d8", edge: "#d2e5ba", options: colors,
-    image: "colors", parent: "rex", rex: true, prompt: (item) => ({ voice: item.label.toLowerCase() }) },
+    image: "colors", parent: "rex", rex: true, finishTitle: "Rex is full!", finishCopy: "Rex’s tummy is full!",
+    prompt: (item) => ({ voice: item.label.toLowerCase() }) },
   { id: "letters", title: "T. rex ABCs", topic: "Letters", tint: "#f1e8fc", edge: "#e5d5f6", options: letters,
-    image: "letters", parent: "rex", rex: true, prompt: (item) => ({ voice: item.label.toLowerCase() }) },
+    image: "letters", parent: "rex", rex: true, finishTitle: "Rex is full!", finishCopy: "Rex’s tummy is full!",
+    prompt: (item) => ({ voice: item.label.toLowerCase() }) },
   { id: "balloons", title: "Balloon Pop", topic: "Colors & Letters", tint: "#eaf7ff", edge: "#c8e4f4",
     listed: true, art: balloonArt, submenuPrompt: "What should we pop?", submenu: ["balloons-colors", "balloons-letters"] },
   { id: "balloons-colors", title: "Balloon Pop", topic: "Colors", tint: "#eaf7ff", edge: "#c8e4f4", options: colors,
     image: "colors", parent: "balloons", renderRound: renderBalloonRound, finishClip: "balloon-all-done.mp3",
+    finishTitle: "Hooray!", finishCopy: "You popped all the balloons!",
     prompt: (item) => ({
       text: `Pop the ${item.label.toLowerCase()} balloons!`,
       clip: `balloon-${item.label.toLowerCase()}.mp3`,
     }) },
   { id: "balloons-letters", title: "Balloon ABCs", topic: "Letters", tint: "#f1e8fc", edge: "#e5d5f6", options: balloonLetters,
     image: "letters", parent: "balloons", renderRound: renderBalloonRound, finishClip: "balloon-all-done.mp3",
+    finishTitle: "Hooray!", finishCopy: "You popped all the balloons!",
     prompt: (item) => ({
       text: `Pop the letter ${item.label} balloons!`,
       clip: `balloon-letter-${item.label.toLowerCase()}.mp3`,
     }) },
   { id: "barnyard", title: "Barnyard", topic: "Animals", tint: "#eef7e0", edge: "#d4e6b8",
     listed: true, art: barnyardArt, options: barnyardAnimals, renderRound: renderBarnyardRound,
-    finishClip: "barnyard-all-done.mp3",
+    finishClip: "barnyard-all-done.mp3", finishTitle: "Hooray!", finishCopy: "You met all the barnyard friends!",
     prompt: (item) => ({
       text: `Who says “${item.sound}”?`,
       clip: `barnyard-${item.id}.mp3`,
     }) },
   { id: "fireflies", title: "Catch Fireflies", topic: "Numbers", tint: "#e6ecfc", edge: "#c8d5f5",
     listed: true, art: firefliesArt, options: fireflyCounts, renderRound: renderFirefliesRound,
-    finishClip: "fireflies-all-done.mp3",
+    finishClip: "fireflies-all-done.mp3", finishTitle: "Awesome job!", finishCopy: "Your firefly jar is glowing!",
     prompt: (item) => ({
       text: `Catch ${item.count} ${item.count === 1 ? "firefly" : "fireflies"}!`,
       clip: `fireflies-catch-${item.count}.mp3`,
@@ -61,14 +65,14 @@ const games = [
     listed: true, art: fishArt, submenuPrompt: "Which fish should we find?", submenu: ["fish-colors", "fish-numbers"] },
   { id: "fish-colors", title: "Swimming Fish", topic: "Colors", tint: "#e3f5fd", edge: "#bfe3f5",
     options: fishColors, image: "colors", parent: "fish", renderRound: renderFishRound,
-    finishClip: "fish-all-done.mp3",
+    finishClip: "fish-all-done.mp3", finishTitle: "Splish splash!", finishCopy: "You found all the fish!",
     prompt: (item) => ({
       text: `Tap the ${item.label.toLowerCase()} fish!`,
       clip: `fish-${item.label.toLowerCase()}.mp3`,
     }) },
   { id: "fish-numbers", title: "Fish Numbers", topic: "Numbers", tint: "#fff1cc", edge: "#f1e1ae",
     options: fishNumbers, image: "counting", parent: "fish", renderRound: renderFishRound,
-    finishClip: "fish-all-done.mp3",
+    finishClip: "fish-all-done.mp3", finishTitle: "Splish splash!", finishCopy: "You found all the fish!",
     prompt: (item) => ({
       text: `Tap the number ${item.number} fish!`,
       clip: `fish-${item.number}.mp3`,
@@ -77,14 +81,14 @@ const games = [
     listed: true, art: basketsArt, submenuPrompt: "How should we sort?", submenu: ["baskets-colors", "baskets-sizes"] },
   { id: "baskets-colors", title: "Sorting Baskets", topic: "Colors", tint: "#fff0dc", edge: "#f2d5b1",
     options: basketColorOptions, image: "colors", parent: "baskets", renderRound: renderBasketsRound,
-    finishClip: "baskets-all-done.mp3",
+    finishClip: "baskets-all-done.mp3", finishTitle: "All sorted!", finishCopy: "You sorted everything!",
     prompt: (item) => ({
       text: `Put this in the ${item.label.toLowerCase()} basket!`,
       clip: `baskets-${item.label.toLowerCase()}.mp3`,
     }) },
   { id: "baskets-sizes", title: "Big & Small Baskets", topic: "Big & Small", tint: "#e7f5e8", edge: "#d0e9d6",
     options: basketSizeOptions, image: "shapes", parent: "baskets", renderRound: renderBasketsRound,
-    finishClip: "baskets-all-done.mp3",
+    finishClip: "baskets-all-done.mp3", finishTitle: "All sorted!", finishCopy: "You sorted everything!",
     prompt: (item) => ({
       text: `Put the ${item.size} one in the ${item.size} basket!`,
       clip: `baskets-${item.size}.mp3`,
@@ -93,14 +97,14 @@ const games = [
     listed: true, art: xylophoneArt, submenuPrompt: "How should we play music?", submenu: ["xylophone-free", "xylophone-copy"] },
   { id: "xylophone-free", title: "Monster Band", topic: "Free Play", tint: "#fde9ef", edge: "#f1d5e1",
     options: xylophoneFreeOptions, image: "music", parent: "xylophone", renderRound: renderXylophoneRound,
-    finishClip: "xylophone-all-done.mp3",
+    finishClip: "xylophone-all-done.mp3", finishTitle: "Bravo!", finishCopy: "What a great concert!",
     prompt: () => ({
       text: "Tap the rainbow bars to make music!",
       clip: "xylophone-free.mp3",
     }) },
   { id: "xylophone-copy", title: "Copy the Tune", topic: "Copy the Tune", tint: "#f1e8fc", edge: "#e5d5f6",
     options: xylophoneCopyOptions, image: "music", parent: "xylophone", renderRound: renderXylophoneRound,
-    finishClip: "xylophone-all-done.mp3",
+    finishClip: "xylophone-all-done.mp3", finishTitle: "Bravo!", finishCopy: "What a great concert!",
     prompt: () => ({
       text: "Listen, then tap the glowing monster!",
       clip: "xylophone-copy.mp3",
@@ -109,14 +113,14 @@ const games = [
     listed: true, art: buildingsArt, submenuPrompt: "How should we build?", submenu: ["buildings-colors", "buildings-sizes"] },
   { id: "buildings-colors", title: "Stack Buildings", topic: "Colors", tint: "#e8f3ff", edge: "#cde0f8",
     options: buildingColorOptions, image: "colors", parent: "buildings", renderRound: renderBuildingsRound,
-    finishClip: "buildings-all-done.mp3",
+    finishClip: "buildings-all-done.mp3", finishTitle: "Awesome tower!", finishCopy: "Look at that tall building!",
     prompt: (item) => ({
       text: `Stack the ${item.label.toLowerCase()} floor!`,
       clip: item.clip,
     }) },
   { id: "buildings-sizes", title: "Big to Small Tower", topic: "Big to Small", tint: "#fff1cc", edge: "#f1e1ae",
     options: buildingSizeOptions, image: "shapes", parent: "buildings", renderRound: renderBuildingsRound,
-    finishClip: "buildings-all-done.mp3",
+    finishClip: "buildings-all-done.mp3", finishTitle: "Awesome tower!", finishCopy: "Look at that tall building!",
     prompt: () => ({
       text: "Stack the biggest floor next!",
       clip: "buildings-biggest.mp3",
@@ -125,21 +129,21 @@ const games = [
     listed: true, art: trainArt, submenuPrompt: "What should we load?", submenu: ["train-colors", "train-shapes", "train-numbers"] },
   { id: "train-colors", title: "Color Train", topic: "Colors", tint: "#eaf7e8", edge: "#c8e5c4",
     options: trainColorOptions, image: "colors", parent: "train", renderRound: renderTrainRound,
-    finishClip: "train-all-done.mp3",
+    finishClip: "train-all-done.mp3", finishTitle: "Choo choo!", finishCopy: "You loaded the whole train!",
     prompt: () => ({
       text: "Load the matching colors onto the train!",
       clip: "train-colors.mp3",
     }) },
   { id: "train-shapes", title: "Shape Train", topic: "Shapes", tint: "#e7f5e8", edge: "#d0e9d6",
     options: trainShapeOptions, image: "shapes", parent: "train", renderRound: renderTrainRound,
-    finishClip: "train-all-done.mp3",
+    finishClip: "train-all-done.mp3", finishTitle: "Choo choo!", finishCopy: "You loaded the whole train!",
     prompt: () => ({
       text: "Load the matching shapes onto the train!",
       clip: "train-shapes.mp3",
     }) },
   { id: "train-numbers", title: "Number Train", topic: "Numbers", tint: "#fff1cc", edge: "#f1e1ae",
     options: trainNumberOptions, image: "counting", parent: "train", renderRound: renderTrainRound,
-    finishClip: "train-all-done.mp3",
+    finishClip: "train-all-done.mp3", finishTitle: "Choo choo!", finishCopy: "You loaded the whole train!",
     prompt: () => ({
       text: "Load the matching numbers onto the train!",
       clip: "train-numbers.mp3",
@@ -452,8 +456,8 @@ function showFinish() {
   board.innerHTML = `
     <div class="progress-stars" aria-label="3 of 3 stars">★★★</div>
     <img class="finish-mascot" src="./assets/${game.rex ? "rex-chomp" : "attizi"}.webp" alt="">
-    <h1 id="game-title" tabindex="-1">${game.rex ? "Rex is full!" : "Great job!"}</h1>
-    <p class="finish-copy">${game.rex ? "Thanks for feeding Rex!" : "You found all three stars!"}</p>
+    <h1 id="game-title" tabindex="-1">${game.finishTitle ?? "Great job!"}</h1>
+    <p class="finish-copy">${game.finishCopy ?? "You did it!"}</p>
     <div class="round-actions">
       <button class="primary replay-button" type="button">Play again</button>
       ${parent ? `<a class="pill" href="#play-${parent.id}">${parent.topic}</a>` : ""}
@@ -469,7 +473,7 @@ function showFinish() {
   } else if (game.finishClip) {
     playClip(game.finishClip);
   } else {
-    say("Great job! You found all three stars!");
+    say(game.finishCopy ?? "Great job! You did it!");
   }
 }
 
