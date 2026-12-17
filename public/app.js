@@ -342,10 +342,18 @@ function stopSound() {
   activeNotes = [];
 }
 
+function clipPath(clip) {
+  const file = clip.includes(".") ? clip : `${clip}.mp3`;
+  if (file.includes("/")) return `./assets/audio/${file}`;
+  const prefix = file.split("-", 1)[0];
+  const folder = prefix === "attizi" ? "shared" : prefix;
+  return `./assets/audio/${folder}/${file}`;
+}
+
 function playClip(clip) {
   if (!soundOn) return;
   stopSound();
-  gameAudio.src = `./assets/${clip.includes(".") ? clip : `${clip}.mp3`}`;
+  gameAudio.src = clipPath(clip);
   gameAudio.play().catch(() => {});
   return gameAudio;
 }
@@ -487,7 +495,7 @@ function renderHomeGrid() {
     setPalette(link, entry);
     const subtitle = isSkills ? skillCountLabel(entry) : entry.topic;
     link.innerHTML = `
-      ${entry.art ?? `<img src="./assets/${entry.image ?? entry.id}.webp" width="82" height="82" alt="">`}
+      ${entry.art ?? `<img src="./assets/images/${entry.image ?? entry.id}.webp" width="82" height="82" alt="">`}
       <span><strong>${entry.title}</strong><small>${subtitle}</small></span>
       <span class="card-arrow" aria-hidden="true">›</span>`;
     link.addEventListener("click", (event) => {
@@ -608,7 +616,7 @@ function showFinish() {
     : `<a class="pill" href="#games">${parent ? "All games" : "Pick another game"}</a>`;
   board.innerHTML = `
     <div class="progress-stars" aria-label="3 of 3 stars">★★★</div>
-    <img class="finish-mascot" src="./assets/${game.rex ? "rex-chomp" : "attizi"}.webp" alt="">
+    <img class="finish-mascot" src="./assets/images/${game.rex ? "rex-chomp" : "attizi"}.webp" alt="">
     <h1 id="game-title" tabindex="-1">${game.finishTitle ?? "Great job!"}</h1>
     <p class="finish-copy">${game.finishCopy ?? "You did it!"}</p>
     <div class="round-actions">
@@ -635,7 +643,7 @@ function showSubmenu(entry) {
   setPalette(board, entry);
   const mascot = entry.art
     ? `<div class="submenu-mascot submenu-art" aria-hidden="true">${entry.art}</div>`
-    : `<img class="submenu-mascot" src="./assets/${entry.image}.webp" alt="">`;
+    : `<img class="submenu-mascot" src="./assets/images/${entry.image}.webp" alt="">`;
   board.innerHTML = `
     <div class="submenu">
       ${mascot}
@@ -651,7 +659,7 @@ function showSubmenu(entry) {
     link.href = `#play-${child.id}`;
     setPalette(link, child);
     link.innerHTML = `
-      ${child.art ?? `<img src="./assets/${child.image ?? child.id}.webp" width="82" height="82" alt="">`}
+      ${child.art ?? `<img src="./assets/images/${child.image ?? child.id}.webp" width="82" height="82" alt="">`}
       <span><strong>${child.topic}</strong></span>
       <span class="card-arrow" aria-hidden="true">›</span>`;
     link.addEventListener("click", (event) => {
@@ -670,7 +678,7 @@ function showSkillSubmenu(skill) {
   setPalette(board, skill);
   const mascot = skill.art
     ? `<div class="submenu-mascot submenu-art" aria-hidden="true">${skill.art}</div>`
-    : `<img class="submenu-mascot" src="./assets/${skill.image}.webp" alt="">`;
+    : `<img class="submenu-mascot" src="./assets/images/${skill.image}.webp" alt="">`;
   board.innerHTML = `
     <div class="submenu">
       ${mascot}
@@ -688,7 +696,7 @@ function showSkillSubmenu(skill) {
     link.href = `#skill-${skill.id}/${child.id}`;
     setPalette(link, child);
     const art = child.art ?? parent?.art
-      ?? `<img src="./assets/${parent?.image ?? child.image ?? child.id}.webp" width="82" height="82" alt="">`;
+      ?? `<img src="./assets/images/${parent?.image ?? child.image ?? child.id}.webp" width="82" height="82" alt="">`;
     const title = parent?.title ?? child.title;
     const subtitle = child.topic !== skill.title ? `<small>${child.topic}</small>` : "";
     link.innerHTML = `

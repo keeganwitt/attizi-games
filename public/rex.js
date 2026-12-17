@@ -3,7 +3,7 @@ export const rexFruits = [
   { id: "banana", label: "Banana", voice: "banana", color: "#f6c93b" },
   { id: "strawberry", label: "Strawberry", voice: "strawberry", color: "#f44e63" },
   { id: "grapes", label: "Grapes", voice: "grapes", color: "#9a5ce6" },
-  { id: "orange", label: "Orange", voice: "fruit-orange", color: "#ff9333" },
+  { id: "orange", label: "Orange", voice: "orange", color: "#ff9333" },
   { id: "watermelon", label: "Watermelon", voice: "watermelon", color: "#ff5c77" },
 ];
 
@@ -168,9 +168,9 @@ export function renderRexRound(board, {
         <button class="pill repeat-button" type="button"><span class="speaker" aria-hidden="true"></span>Hear Rex</button>
       </div>
       <div class="rex-character" data-pose="ready" role="img" aria-label="Rex waits with his mouth open">
-        <img class="rex-ready" src="./assets/rex-ready.webp" alt="" width="448" height="448">
-        <img class="rex-chomp" src="./assets/rex-chomp.webp" alt="" width="448" height="448">
-        <img class="rex-spit" src="./assets/rex-spit.webp" alt="" width="448" height="448">
+        <img class="rex-ready" src="./assets/images/rex-ready.webp" alt="" width="448" height="448">
+        <img class="rex-chomp" src="./assets/images/rex-chomp.webp" alt="" width="448" height="448">
+        <img class="rex-spit" src="./assets/images/rex-spit.webp" alt="" width="448" height="448">
         <span class="rex-mouth" aria-hidden="true"></span>
       </div>
     </div>

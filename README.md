@@ -44,9 +44,9 @@ Run the platform’s sync command after editing shared web files. It packages th
 
 ## Art and fonts
 
-See [the editable SVG artwork and export guide](artwork/README.md) for the mascot, game illustrations, and app icons, and [the audio sources and voice guide](audio/README.md) for voice models, prosody transforms, and `.mp3` export settings.
+See [the editable SVG artwork and export guide](artwork/README.md) for the mascot, game illustrations, and app icons, and [the audio and voice guide](AUDIO.md) for voice models, prosody transforms, and `.mp3` export settings.
 
-Attizi’s mascot and game illustrations were generated with the built-in image generation tool. The app uses the final flat cartoon variants exported as `.webp`. Voice prompts and sound effects are stored as `.wav` masters in `audio/` and shipped as mono `.mp3` clips in `public/assets/`.
+Attizi’s mascot and game illustrations were generated with the built-in image generation tool. The app uses the final flat cartoon variants exported as `.webp`. Voice prompts and sound effects are shipped as mono `.mp3` clips in `public/assets/audio/`.
 
 <details>
 <summary>Image prompts</summary>

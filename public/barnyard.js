@@ -235,7 +235,7 @@ export function renderBarnyardRound(board, {
       <div class="barnyard-animals" role="group" aria-labelledby="barnyard-prompt"></div>
       <div class="barnyard-attizi" data-mood="hidden" aria-hidden="true">
         <div class="barnyard-attizi-bubble"></div>
-        <img class="barnyard-attizi-img" src="./assets/attizi.webp" width="160" height="160" alt="">
+        <img class="barnyard-attizi-img" src="./assets/images/attizi.webp" width="160" height="160" alt="">
       </div>
     </div>
     <p class="barnyard-feedback" role="status"></p>`;

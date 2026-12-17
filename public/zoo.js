@@ -260,7 +260,7 @@ export function renderZooRound(board, {
       <div class="zoo-animals" role="group" aria-labelledby="zoo-prompt"></div>
       <div class="zoo-attizi" data-mood="hidden" aria-hidden="true">
         <div class="zoo-attizi-bubble"></div>
-        <img class="zoo-attizi-img" src="./assets/attizi.webp" width="160" height="160" alt="">
+        <img class="zoo-attizi-img" src="./assets/images/attizi.webp" width="160" height="160" alt="">
       </div>
     </div>
     <p class="zoo-feedback" role="status"></p>`;
