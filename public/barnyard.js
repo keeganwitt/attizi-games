@@ -218,7 +218,7 @@ function spawnGlitter(container) {
 }
 
 export function renderBarnyardRound(board, {
-  title, round, total, answer, options, prompt, readPrompt, playClip, updatePromptControl, advanceRound, isSoundOn, showAttiziTryAgain,
+  title, round, total, answer, options, prompt, readPrompt, playClip, updatePromptControl, advanceRound, isSoundOn, showAttiziTryAgain, showAttiziYay,
 }) {
   const promptText = prompt?.text ?? `Who says “${answer.sound}”?`;
   board.innerHTML = `
@@ -233,18 +233,12 @@ export function renderBarnyardRound(board, {
     <div class="barnyard-scene">
       ${backdropSvg}
       <div class="barnyard-animals" role="group" aria-labelledby="barnyard-prompt"></div>
-      <div class="barnyard-attizi" data-mood="hidden" aria-hidden="true">
-        <div class="barnyard-attizi-bubble"></div>
-        <img class="barnyard-attizi-img" src="./assets/images/attizi.webp" width="160" height="160" alt="">
-      </div>
     </div>
     <p class="barnyard-feedback" role="status"></p>`;
 
   const stars = board.querySelector(".progress-stars");
   const repeat = board.querySelector(".repeat-button");
   const animalsContainer = board.querySelector(".barnyard-animals");
-  const attizi = board.querySelector(".barnyard-attizi");
-  const attiziBubble = board.querySelector(".barnyard-attizi-bubble");
   const feedback = board.querySelector(".barnyard-feedback");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const timers = new Set();
@@ -300,8 +294,7 @@ export function renderBarnyardRound(board, {
     if (option === answer) {
       button.dataset.result = "correct";
       if (!reducedMotion) spawnGlitter(sparkles);
-      attiziBubble.textContent = "Yay! That’s right!";
-      attizi.dataset.mood = "yay";
+      showAttiziYay?.("Yay! That’s right!");
       feedback.textContent = `Yay! That’s right! The ${answer.label.toLowerCase()} says ${answer.sound}!`;
       const yayAudio = playClip("barnyard-yay.mp3");
 
@@ -317,7 +310,6 @@ export function renderBarnyardRound(board, {
     }
 
     button.dataset.result = "wrong";
-    attizi.dataset.mood = "hidden";
     feedback.textContent = "Oops, not that one! Try again!";
     const tryAgainAudio = showAttiziTryAgain ? showAttiziTryAgain("Oops! Try again!", null) : playClip("attizi-try-again.mp3");
 

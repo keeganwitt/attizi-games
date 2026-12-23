@@ -890,11 +890,25 @@ dialog p { margin: 10px 0; }
   transform: translate(0, 22%) rotate(-6deg);
 }
 
+.attizi-peek[data-state="yay"] {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
 .attizi-peek img {
   width: clamp(92px, 18vw, 134px);
   height: auto;
   display: block;
   filter: drop-shadow(0 6px 12px rgba(45, 33, 66, .2));
+}
+
+.attizi-peek[data-state="yay"] img {
+  animation: attizi-peek-hop .55s ease-in-out 2;
+}
+
+@keyframes attizi-peek-hop {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-10px) scale(1.04); }
 }
 
 .attizi-peek-bubble {
@@ -911,6 +925,8 @@ dialog p { margin: 10px 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .attizi-peek { transition: opacity .15s ease; transform: translate(0, 22%); }
+  .attizi-peek[data-state="yay"] { transform: translate(0, 0); }
+  .attizi-peek[data-state="yay"] img { animation: none; }
   .replay-button { animation: none; }
 }
 

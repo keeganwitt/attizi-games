@@ -446,6 +446,14 @@ function hideAttiziPeek() {
   delete attiziPeek.dataset.state;
 }
 
+function showAttiziYay(message = "Yay! That’s right!") {
+  clearTimeout(attiziPeekTimer);
+  attiziPeekTimer = undefined;
+  cancelAttiziRepeat();
+  attiziPeekBubble.textContent = message;
+  attiziPeek.dataset.state = "yay";
+}
+
 function showAttiziTryAgain(message = "Oops, not that one!", onDone = readPrompt) {
   if (attiziPeek.dataset.state === "peek") return gameAudio;
   clearTimeout(attiziPeekTimer);
@@ -634,7 +642,7 @@ function showRound() {
     disposeRound = game.renderRound(board, {
       title: game.title, round, total: answers.length, answer, options, prompt,
       readPrompt, playClip, updatePromptControl, advanceRound, isSoundOn: () => soundOn,
-      showAttiziTryAgain,
+      showAttiziTryAgain, showAttiziYay,
     });
     return;
   }

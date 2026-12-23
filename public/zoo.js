@@ -243,7 +243,7 @@ function spawnGlitter(container) {
 }
 
 export function renderZooRound(board, {
-  title, round, total, answer, options, prompt, readPrompt, playClip, updatePromptControl, advanceRound, isSoundOn, showAttiziTryAgain,
+  title, round, total, answer, options, prompt, readPrompt, playClip, updatePromptControl, advanceRound, isSoundOn, showAttiziTryAgain, showAttiziYay,
 }) {
   const promptText = prompt?.text ?? `Who says “${answer.sound}”?`;
   board.innerHTML = `
@@ -258,18 +258,12 @@ export function renderZooRound(board, {
     <div class="zoo-scene">
       ${backdropSvg}
       <div class="zoo-animals" role="group" aria-labelledby="zoo-prompt"></div>
-      <div class="zoo-attizi" data-mood="hidden" aria-hidden="true">
-        <div class="zoo-attizi-bubble"></div>
-        <img class="zoo-attizi-img" src="./assets/images/attizi.webp" width="160" height="160" alt="">
-      </div>
     </div>
     <p class="zoo-feedback" role="status"></p>`;
 
   const stars = board.querySelector(".progress-stars");
   const repeat = board.querySelector(".repeat-button");
   const animalsContainer = board.querySelector(".zoo-animals");
-  const attizi = board.querySelector(".zoo-attizi");
-  const attiziBubble = board.querySelector(".zoo-attizi-bubble");
   const feedback = board.querySelector(".zoo-feedback");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const timers = new Set();
@@ -325,8 +319,7 @@ export function renderZooRound(board, {
     if (option === answer) {
       button.dataset.result = "correct";
       if (!reducedMotion) spawnGlitter(sparkles);
-      attiziBubble.textContent = "Yay! That’s right!";
-      attizi.dataset.mood = "yay";
+      showAttiziYay?.("Yay! That’s right!");
       feedback.textContent = `Yay! That’s right! The ${answer.label.toLowerCase()} says ${answer.sound}!`;
       const yayAudio = playClip("zoo-yay.mp3");
 
@@ -342,7 +335,6 @@ export function renderZooRound(board, {
     }
 
     button.dataset.result = "wrong";
-    attizi.dataset.mood = "hidden";
     feedback.textContent = "Oops, not that one! Try again!";
     const tryAgainAudio = showAttiziTryAgain ? showAttiziTryAgain("Oops! Try again!", null) : playClip("attizi-try-again.mp3");
 

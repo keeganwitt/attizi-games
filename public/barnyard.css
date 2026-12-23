@@ -189,57 +189,6 @@
   clip-path: polygon(50% 0%, 63% 35%, 100% 50%, 63% 65%, 50% 100%, 37% 65%, 0% 50%, 37% 35%);
 }
 
-.barnyard-attizi {
-  position: absolute;
-  right: clamp(6px, 2vw, 18px);
-  bottom: -4px;
-  z-index: 4;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  pointer-events: none;
-  transform: translateY(120%);
-  opacity: 0;
-  transition: transform .36s cubic-bezier(.22, 1.28, .36, 1), opacity .22s ease;
-}
-
-.barnyard-attizi[data-mood="yay"] {
-  transform: translateY(0%);
-  opacity: 1;
-}
-
-.barnyard-attizi[data-mood="peek"] {
-  transform: translateY(40%) rotate(-7deg);
-  opacity: 1;
-}
-
-.barnyard-attizi-img {
-  width: clamp(82px, 16vw, 132px);
-  max-height: clamp(82px, 24dvh, 132px);
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 10px #2d214233);
-}
-
-.barnyard-attizi[data-mood="yay"] .barnyard-attizi-img {
-  animation: barnyard-attizi-hop .55s ease-in-out 2;
-}
-
-.barnyard-attizi-bubble {
-  margin-bottom: -8px;
-  margin-right: 10px;
-  padding: 6px 12px;
-  border: 2px solid #2d2142;
-  border-radius: 16px;
-  background: #fffdf6;
-  box-shadow: 0 3px 0 #2d214222;
-  font-family: var(--display);
-  font-size: clamp(.82rem, 2.2vw, 1.05rem);
-  font-weight: 600;
-  color: #2d2142;
-  white-space: nowrap;
-}
-
 .barnyard-feedback {
   min-height: 1.45em;
   margin-top: 6px;
@@ -283,11 +232,6 @@
   80% { transform: translateX(-4px) rotate(-1deg); }
 }
 
-@keyframes barnyard-attizi-hop {
-  0%, 100% { transform: translateY(0); }
-  45% { transform: translateY(-10px) scale(1.04); }
-}
-
 @media (max-width: 950px) {
   .barnyard-card-art {
     width: 62px;
@@ -318,10 +262,6 @@
 
   .barnyard-animal-svg {
     width: clamp(62px, 22vw, 90px);
-  }
-
-  .barnyard-attizi-img {
-    width: 78px;
   }
 }
 
@@ -365,10 +305,6 @@
     max-height: clamp(56px, 17dvh, 84px);
   }
 
-  .barnyard-attizi-img {
-    width: 72px;
-  }
-
   .barnyard-feedback {
     margin-top: 3px;
     font-size: 1.05rem;
@@ -377,8 +313,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .barnyard-animal,
-  .barnyard-attizi,
-  .barnyard-attizi-img,
   .barnyard-sparkle {
     animation: none !important;
     transition: none !important;
