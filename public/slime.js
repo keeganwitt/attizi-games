@@ -168,6 +168,7 @@ export function renderSlimeRound(board, {
   let squishOnEnd;
   let frameId;
   let lastTime;
+  let lastBoingAt = 0;
 
   updateStars(stars, round, total);
   updatePromptControl(repeat);
@@ -228,6 +229,9 @@ export function renderSlimeRound(board, {
   }
 
   function playBoingSfx() {
+    const nowMs = performance.now();
+    if (nowMs - lastBoingAt < 300) return;
+    lastBoingAt = nowMs;
     const ctx = ensureAudioContext();
     if (!ctx) return;
     try {

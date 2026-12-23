@@ -315,6 +315,7 @@ let disposeRound;
 let attiziPeekTimer;
 let attiziRepeatTimer;
 let attiziOnEnd;
+let lastPromptAt = 0;
 let pendingUpdate = false;
 let backHash = "games";
 let browseMode = "games";
@@ -377,6 +378,7 @@ function hideAttiziPeek() {
 }
 
 function showAttiziTryAgain(message = "Oops, not that one!", onDone = readPrompt) {
+  if (attiziPeek.dataset.state === "peek") return gameAudio;
   clearTimeout(attiziPeekTimer);
   attiziPeekBubble.textContent = message;
   attiziPeek.dataset.state = "peek";
@@ -451,7 +453,10 @@ function playNotes(notes) {
   });
 }
 
-function readPrompt() {
+function readPrompt(event) {
+  const now = performance.now();
+  if (event instanceof Event && now - lastPromptAt < 450) return;
+  lastPromptAt = now;
   if (promptClip.voice) {
     playRexVoice(promptClip.voice);
   } else if (promptClip.clip) {
@@ -798,15 +803,80 @@ backButton.addEventListener("click", () => { location.hash = backHash; });
 window.addEventListener("hashchange", () => route());
 route();
 
-const blockPinch = (event) => {
-  if (dialog.open || installDialog.open) return;
-  if (event.type === "touchmove" && event.touches.length < 2) return;
+const interactiveSelector = "button:not(:disabled):not([aria-disabled='true']), a[href], summary, input, select, textarea";
+const isZoomed = () => (window.visualViewport?.scale ?? 1) > 1.01;
+const syncZoomState = () => {
+  document.documentElement.classList.toggle("is-zoomed", isZoomed());
+};
+window.visualViewport?.addEventListener("resize", syncZoomState);
+syncZoomState();
+
+let lastTouchEnd = 0;
+let lastTouchX = 0;
+let lastTouchY = 0;
+let multiTouchActive = false;
+
+// Leave pinch gestures unblocked if Safari is already zoomed so the user can pinch back out.
+const blockZoomGesture = (event) => {
+  if (dialog.open || installDialog.open || isZoomed()) return;
   event.preventDefault();
 };
-document.addEventListener("gesturestart", blockPinch, { passive: false });
-document.addEventListener("gesturechange", blockPinch, { passive: false });
-document.addEventListener("gestureend", blockPinch, { passive: false });
-document.addEventListener("touchmove", blockPinch, { passive: false });
+
+const handleTouchStart = (event) => {
+  if (dialog.open || installDialog.open || isZoomed()) return;
+  if (event.touches.length > 1) {
+    multiTouchActive = true;
+    event.preventDefault();
+  }
+};
+
+const handleTouchMove = (event) => {
+  if (dialog.open || installDialog.open || isZoomed()) return;
+  if (event.touches.length > 1 || (typeof event.scale === "number" && event.scale !== 1)) {
+    multiTouchActive = true;
+    event.preventDefault();
+  }
+};
+
+const handleTouchEnd = (event) => {
+  if (dialog.open || installDialog.open) {
+    if (event.touches.length === 0) multiTouchActive = false;
+    return;
+  }
+  if (multiTouchActive || event.touches.length > 0) {
+    if (!isZoomed()) event.preventDefault();
+    if (event.touches.length === 0) multiTouchActive = false;
+    lastTouchEnd = 0;
+    return;
+  }
+  if (isZoomed()) return;
+  const touch = event.changedTouches[0];
+  if (!touch) return;
+  const now = performance.now();
+  const isRapidTap = now - lastTouchEnd <= 400;
+  const isNearLastTap = Math.hypot(touch.clientX - lastTouchX, touch.clientY - lastTouchY) < 80;
+  const targetEl = event.target instanceof Element ? event.target : event.target?.parentElement;
+  const isInteractive = Boolean(targetEl?.closest(interactiveSelector));
+  lastTouchEnd = now;
+  lastTouchX = touch.clientX;
+  lastTouchY = touch.clientY;
+  if (isRapidTap && (isNearLastTap || !isInteractive)) {
+    event.preventDefault();
+  }
+};
+
+const handleTouchCancel = (event) => {
+  if (event.touches.length === 0) multiTouchActive = false;
+};
+
+document.addEventListener("gesturestart", blockZoomGesture, { capture: true, passive: false });
+document.addEventListener("gesturechange", blockZoomGesture, { capture: true, passive: false });
+document.addEventListener("gestureend", blockZoomGesture, { capture: true, passive: false });
+document.addEventListener("touchstart", handleTouchStart, { capture: true, passive: false });
+document.addEventListener("touchmove", handleTouchMove, { capture: true, passive: false });
+document.addEventListener("touchend", handleTouchEnd, { capture: true, passive: false });
+document.addEventListener("touchcancel", handleTouchCancel, { capture: true, passive: true });
+document.addEventListener("dblclick", blockZoomGesture, { capture: true, passive: false });
 
 const updateCheck = document.querySelector("#update-check");
 const checkUpdatesButton = document.querySelector("#check-updates");

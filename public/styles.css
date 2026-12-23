@@ -25,11 +25,38 @@
   background: var(--paper);
   color: var(--ink);
   overscroll-behavior: none;
-  touch-action: manipulation;
+  touch-action: pan-y;
 }
 
-:root:has(.back-button:not([hidden])) { touch-action: none; }
-dialog { touch-action: auto; }
+body { touch-action: pan-y; }
+
+:root:has(.back-button:not([hidden])):not(:has(.submenu)),
+:root:has(.back-button:not([hidden])):not(:has(.submenu)) body,
+:root:has(.back-button:not([hidden])):not(:has(.submenu)) .site-header,
+:root:has(.back-button:not([hidden])):not(:has(.submenu)) .site-header *,
+#play-area:not(:has(.submenu)),
+#play-area:not(:has(.submenu)) * {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+:root.is-zoomed,
+:root.is-zoomed body,
+:root.is-zoomed .site-header,
+:root.is-zoomed .site-header *,
+:root.is-zoomed #play-area,
+:root.is-zoomed #play-area * {
+  touch-action: pinch-zoom;
+}
+
+dialog, dialog * {
+  touch-action: auto;
+  user-select: auto;
+  -webkit-user-select: auto;
+  -webkit-touch-callout: default;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
