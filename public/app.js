@@ -28,6 +28,7 @@ import {
   renderAtHomeRound,
 } from "./athome.js";
 import { dinoCarOptions, dinoCarsArt, renderDinoCarsRound } from "./dinocars.js";
+import { slimeColorOptions, slimeSizeOptions, slimeArt, renderSlimeRound } from "./slime.js";
 
 const colors = [
   ["Red", "#ed4b42"], ["Blue", "#4c91ec"], ["Yellow", "#f4bd3f"],
@@ -234,12 +235,22 @@ const games = [
     listed: true, art: dinoCarsArt, options: dinoCarOptions, renderRound: renderDinoCarsRound,
     finishClip: "dinocars-all-done.mp3", finishTitle: "Zoom, zoom!", finishCopy: "All the dinosaurs drove away!",
     prompt: () => ({ text: "Who fits in this car?", clip: "dinocars-prompt.mp3" }) },
+  { id: "slime", title: "Squish the Slime", topic: "Colors & Sizes", tint: "#e9fae6", edge: "#bee8b8",
+    listed: true, art: slimeArt, submenuPrompt: "How should we squish?", submenu: ["slime-colors", "slime-sizes"] },
+  { id: "slime-colors", title: "Squish the Slime", topic: "Colors", tint: "#e9fae6", edge: "#bee8b8",
+    options: slimeColorOptions, image: "colors", parent: "slime", renderRound: renderSlimeRound,
+    finishClip: "slime-all-done.mp3", finishTitle: "So squishy!", finishCopy: "You squished all the slimes!",
+    prompt: (item) => ({ text: item.promptText, clip: item.clip }) },
+  { id: "slime-sizes", title: "Big & Little Slimes", topic: "Big & Little", tint: "#e7f5e8", edge: "#d0e9d6",
+    options: slimeSizeOptions, image: "shapes", parent: "slime", renderRound: renderSlimeRound,
+    finishClip: "slime-all-done.mp3", finishTitle: "So squishy!", finishCopy: "You squished all the slimes!",
+    prompt: (item) => ({ text: item.promptText, clip: item.clip }) },
 ];
 
 const skills = [
   { id: "colors", title: "Colors", image: "colors", tint: "#eaf5d8", edge: "#d2e5ba",
     prompt: "Pick a colors game!",
-    games: ["colors", "balloons-colors", "fish-colors", "baskets-colors", "buildings-colors", "train-colors", "bridge-colors"] },
+    games: ["colors", "balloons-colors", "fish-colors", "baskets-colors", "buildings-colors", "train-colors", "bridge-colors", "slime-colors"] },
   { id: "numbers", title: "Numbers", image: "counting", tint: "#fff1cc", edge: "#f1e1ae",
     prompt: "Pick a numbers game!",
     games: ["fireflies", "fish-numbers", "train-numbers"] },
@@ -248,7 +259,7 @@ const skills = [
     games: ["letters", "balloons-letters"] },
   { id: "sizes", title: "Sizes", image: "shapes", tint: "#e7f5e8", edge: "#d0e9d6",
     prompt: "Pick a sizes game!",
-    games: ["baskets-sizes", "buildings-sizes"] },
+    games: ["baskets-sizes", "buildings-sizes", "slime-sizes"] },
   { id: "shapes", title: "Shapes", image: "shapes", tint: "#eaf7e8", edge: "#c8e5c4",
     prompt: "Pick a shapes game!",
     games: ["train-shapes", "bridge-shapes", "dinocars"] },

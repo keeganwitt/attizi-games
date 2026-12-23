@@ -8,7 +8,7 @@ All `msedge-tts` clips below were generated with [`msedge-tts`](https://www.npmj
 
 | Game / Character | Clip prefix | Engine / Source | Voice model | Prosody / Transform |
 | --- | --- | --- | --- | --- |
-| **Attizi** (shared try-again, Barnyard, Zoo, Tickle Attizi, At Home) | `attizi-try-again.mp3`, `barnyard-*.mp3`, `zoo-*.mp3`, `bodyparts-*.mp3`, `athome-*.mp3` | `msedge-tts` | `en-US-AnaNeural` | `pitch: "+4%"`, `rate: "+2%"` |
+| **Attizi** (shared try-again, Barnyard, Zoo, Tickle Attizi, At Home, Squish the Slime) | `attizi-try-again.mp3`, `barnyard-*.mp3`, `zoo-*.mp3`, `bodyparts-*.mp3`, `athome-*.mp3`, `slime-*.mp3` (excluding `slime-ew-*`) | `msedge-tts` | `en-US-AnaNeural` | `pitch: "+4%"`, `rate: "+2%"` |
 | **Feed the T. rex** (colors, letters, fruits, veggies, reactions) | `rex-*.mp3` | Gemini TTS | `Fenrir` | Mono 96 kbps `.mp3` |
 | **Balloon Pop** (prompts & finish) | `balloon-*.mp3` (excluding `pop`/`poot`) | `msedge-tts` | `en-GB-SoniaNeural` | Default (`pitch: "0%"`, `rate: "0%"`) |
 | **Catch Fireflies** | `fireflies-*.mp3` | `msedge-tts` | `en-US-ChristopherNeural` | Default |
@@ -55,6 +55,8 @@ Generated with `msedge-tts` (`en-US-AnaNeural`, `AUDIO_24KHZ_96KBITRATE_MONO_MP3
 | --- | --- | --- | --- |
 | **Balloon Pop** | Pop correct balloon | `balloon-pop.mp3` | Synthesized latex pop (240 ms): supersonic noise snap + bandpass crack (`1800 Hz`) + downward air-cavity thump (`380 → 75 Hz`) + low-passed air puff |
 | **Balloon Pop** | Tap wrong balloon | `balloon-poot.mp3` | Cartoon balloon deflation "poot", encoded to mono 96 kbps `.mp3` |
+| **Squish the Slime** | Squish slime | `slime-squish.mp3` | User-provided wet slime squelch foley, trimmed and encoded to mono 24 kHz 96 kbps `.mp3` (`0.84 s`) |
+| **Squish the Slime** | Children's chorus "Eewwww!" on squish | `slime-ew.mp3` | User-provided children's chorus recording, trimmed and encoded to mono 24 kHz 96 kbps `.mp3` (`2.28 s`) |
 
 ### Runtime Web Audio API SFX
 
@@ -85,6 +87,7 @@ Generated with `msedge-tts` (`en-US-AnaNeural`, `AUDIO_24KHZ_96KBITRATE_MONO_MP3
 | **At Home** | Tap right object (bubbles / splash / crunch / chime) | `playBubblesSfx`, `playSplashSfx`, `playCrunchSfx`, `playCozyChime` in `public/athome.js` | Rising 3-pop sine bubbles (`360–980 Hz`); bandpass water splash + droplet chirp; playful 2-note triangle nibble pop; warm 3-note triangle sparkle chime (C5–G5) |
 | **At Home** | Finish routine / need round | `playRoutineFanfare` in `public/athome.js` | 4-note ascending triangle celebration fanfare (C5–C6) |
 | **At Home** | Tap wrong object | `playBoing` in `public/athome.js` | Soft cartoon pitch-bent sine boing (`240 → 140 → 250 → 155 Hz`) |
+| **Squish the Slime** | Tap wrong slime | `playBoingSfx` in `public/slime.js` | Soft cartoon pitch-bent sine boing (`240 → 145 → 260 → 160 Hz`) |
 
 ## Generating new clips
 

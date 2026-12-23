@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `attizi:${scope.pathname}:`;
-const appCache = `${cachePrefix}v41`;
+const appCache = `${cachePrefix}v52`;
 const files = [
   "./", "./index.html", "./styles.css", "./app.js", "./rex.js", "./balloons.js",
   "./barnyard.js", "./barnyard.css",
@@ -16,6 +16,7 @@ const files = [
   "./bodyparts.js", "./bodyparts.css",
   "./athome.js", "./athome.css",
   "./dinocars.js", "./dinocars.css",
+  "./slime.js", "./slime.css",
   "./manifest.webmanifest",
   "./assets/images/attizi.webp", "./assets/images/icon-192.png", "./assets/images/icon-512.png", "./assets/images/maskable-512.png",
   "./assets/images/rex-ready.webp", "./assets/images/rex-chomp.webp", "./assets/images/rex-spit.webp",
@@ -89,6 +90,10 @@ const files = [
   "./assets/audio/athome/athome-need-spoon.mp3", "./assets/audio/athome/athome-need-toothbrush.mp3", "./assets/audio/athome/athome-need-book.mp3",
   "./assets/audio/athome/athome-yay.mp3", "./assets/audio/athome/athome-routines-done.mp3", "./assets/audio/athome/athome-need-done.mp3",
   "./assets/audio/dinocars/dinocars-prompt.mp3", "./assets/audio/dinocars/dinocars-all-done.mp3",
+  "./assets/audio/slime/slime-red.mp3", "./assets/audio/slime/slime-blue.mp3", "./assets/audio/slime/slime-yellow.mp3",
+  "./assets/audio/slime/slime-green.mp3", "./assets/audio/slime/slime-purple.mp3", "./assets/audio/slime/slime-orange.mp3",
+  "./assets/audio/slime/slime-pink.mp3", "./assets/audio/slime/slime-big.mp3", "./assets/audio/slime/slime-small.mp3",
+  "./assets/audio/slime/slime-ew.mp3", "./assets/audio/slime/slime-squish.mp3", "./assets/audio/slime/slime-all-done.mp3",
 ];
 
 self.addEventListener("install", (event) => {
