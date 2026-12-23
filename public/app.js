@@ -283,6 +283,75 @@ const skills = [
     games: ["rex-fruits", "rex-veggies"] },
 ];
 
+const skillByGameId = new Map();
+for (const skill of skills) {
+  for (const gameId of skill.games) skillByGameId.set(gameId, skill);
+}
+
+const hiddenSkillsStorageKey = "attizi-hidden-skills";
+
+function loadHiddenSkills() {
+  try {
+    const raw = localStorage.getItem(hiddenSkillsStorageKey);
+    if (!raw) return new Set();
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return new Set();
+    const validIds = new Set(skills.map(({ id }) => id));
+    const filtered = new Set(parsed.filter((id) => typeof id === "string" && validIds.has(id)));
+    if (filtered.size >= skills.length) return new Set();
+    return filtered;
+  } catch {
+    return new Set();
+  }
+}
+
+const hiddenSkills = loadHiddenSkills();
+
+function saveHiddenSkills() {
+  try {
+    if (hiddenSkills.size === 0) {
+      localStorage.removeItem(hiddenSkillsStorageKey);
+    } else {
+      localStorage.setItem(hiddenSkillsStorageKey, JSON.stringify([...hiddenSkills]));
+    }
+  } catch {}
+}
+
+function isSkillVisible(skillId) {
+  return !hiddenSkills.has(skillId);
+}
+
+function visibleSubmenuIds(entry) {
+  return entry.submenu.filter((childId) => {
+    const skill = skillByGameId.get(childId);
+    return !skill || isSkillVisible(skill.id);
+  });
+}
+
+function isGameVisible(entry) {
+  if (entry.submenu) return visibleSubmenuIds(entry).length > 0;
+  const skill = skillByGameId.get(entry.id);
+  return !skill || isSkillVisible(skill.id);
+}
+
+function visibleSkills() {
+  return skills.filter(({ id }) => isSkillVisible(id));
+}
+
+function formatTopicList(topics) {
+  if (topics.length <= 1) return topics[0] ?? "";
+  if (topics.length === 2) return `${topics[0]} & ${topics[1]}`;
+  return `${topics.slice(0, -1).join(", ")} & ${topics.at(-1)}`;
+}
+
+function visibleTopicLabel(entry) {
+  if (!entry.submenu) return entry.topic;
+  const visibleIds = visibleSubmenuIds(entry);
+  if (visibleIds.length === entry.submenu.length) return entry.topic;
+  const topics = visibleIds.map((id) => games.find((item) => item.id === id)?.topic).filter(Boolean);
+  return formatTopicList(topics);
+}
+
 const home = document.querySelector("#home");
 const gamesHeading = document.querySelector("#games-heading");
 const browseToggle = document.querySelector("#browse-toggle");
@@ -503,13 +572,13 @@ function renderHomeGrid() {
   gamesHeading.textContent = isSkills ? "Pick a skill" : "Pick a game";
   browseToggle.textContent = isSkills ? "By game" : "By skill";
   gameGrid.innerHTML = "";
-  const items = isSkills ? skills : games.filter((item) => item.listed);
+  const items = isSkills ? visibleSkills() : games.filter((item) => item.listed && isGameVisible(item));
   for (const entry of items) {
     const link = document.createElement("a");
     link.className = "game-card";
     link.href = isSkills ? `#skill-${entry.id}` : `#play-${entry.id}`;
     setPalette(link, entry);
-    const subtitle = isSkills ? skillCountLabel(entry) : entry.topic;
+    const subtitle = isSkills ? skillCountLabel(entry) : visibleTopicLabel(entry);
     link.innerHTML = `
       ${entry.art ?? `<img src="./assets/images/${entry.image ?? entry.id}.webp" width="82" height="82" alt="">`}
       <span><strong>${entry.title}</strong><small>${subtitle}</small></span>
@@ -624,12 +693,13 @@ function showRound() {
 
 function showFinish() {
   const parent = game.parent ? games.find(({ id }) => id === game.parent) : undefined;
+  const parentHasSubmenu = parent ? visibleSubmenuIds(parent).length > 1 : false;
   const secondaryPill = activeSkill
     ? (activeSkill.games.length > 1 ? `<a class="pill" href="#skill-${activeSkill.id}">${activeSkill.title}</a>` : "")
-    : (parent ? `<a class="pill" href="#play-${parent.id}">${parent.topic}</a>` : "");
+    : (parentHasSubmenu ? `<a class="pill" href="#play-${parent.id}">${visibleTopicLabel(parent)}</a>` : "");
   const homePill = activeSkill
     ? `<a class="pill" href="#skills">All skills</a>`
-    : `<a class="pill" href="#games">${parent ? "All games" : "Pick another game"}</a>`;
+    : `<a class="pill" href="#games">${parentHasSubmenu ? "All games" : "Pick another game"}</a>`;
   board.innerHTML = `
     <div class="progress-stars" aria-label="3 of 3 stars">★★★</div>
     <img class="finish-mascot" src="./assets/images/${game.rex ? "rex-chomp" : "attizi"}.webp" alt="">
@@ -668,7 +738,7 @@ function showSubmenu(entry) {
       <div class="submenu-choices"></div>
     </div>`;
   const list = board.querySelector(".submenu-choices");
-  for (const childId of entry.submenu) {
+  for (const childId of visibleSubmenuIds(entry)) {
     const child = games.find(({ id }) => id === childId);
     const link = document.createElement("a");
     link.className = "game-card submenu-card";
@@ -744,11 +814,22 @@ function updateInstallButton() {
 
 function route(playOnEntry = false) {
   const skillMatch = location.hash.match(/^#skill-([^/]+)(?:\/(.+))?$/);
-  const skill = skillMatch ? skills.find(({ id }) => id === skillMatch[1]) : undefined;
-  const entry = skill
+  const rawSkill = skillMatch ? skills.find(({ id }) => id === skillMatch[1]) : undefined;
+  const skill = rawSkill && isSkillVisible(rawSkill.id) ? rawSkill : undefined;
+  let entry = skill
     ? (skillMatch[2] && skill.games.includes(skillMatch[2]) ? games.find(({ id }) => id === skillMatch[2]) : undefined)
-    : games.find(({ id }) => location.hash === `#play-${id}`);
+    : (!skillMatch ? games.find(({ id }) => location.hash === `#play-${id}`) : undefined);
+  if (entry && !isGameVisible(entry)) {
+    entry = undefined;
+  }
+  if (entry?.submenu) {
+    const visibleIds = visibleSubmenuIds(entry);
+    if (visibleIds.length === 1) {
+      entry = games.find(({ id }) => id === visibleIds[0]);
+    }
+  }
   const parent = entry?.parent ? games.find(({ id }) => id === entry.parent) : undefined;
+  const parentHasSubmenu = parent ? visibleSubmenuIds(parent).length > 1 : false;
   const inPlayArea = Boolean(entry || skill);
   const returning = !playArea.hidden && !inPlayArea;
   activeSkill = skill;
@@ -762,8 +843,8 @@ function route(playOnEntry = false) {
     backHash = "skills";
     backButton.innerHTML = `<span aria-hidden="true">←</span> All skills`;
   } else {
-    backHash = parent ? `play-${parent.id}` : "games";
-    backButton.innerHTML = `<span aria-hidden="true">←</span> ${parent ? parent.title : "All games"}`;
+    backHash = parentHasSubmenu ? `play-${parent.id}` : "games";
+    backButton.innerHTML = `<span aria-hidden="true">←</span> ${parentHasSubmenu ? parent.title : "All games"}`;
   }
   brand.hidden = inPlayArea;
   home.hidden = inPlayArea;
@@ -881,9 +962,59 @@ document.addEventListener("dblclick", blockZoomGesture, { capture: true, passive
 const updateCheck = document.querySelector("#update-check");
 const checkUpdatesButton = document.querySelector("#check-updates");
 const updateStatus = document.querySelector("#update-status");
+const learningGoalsList = document.querySelector("#learning-goals-list");
+const showAllGoalsButton = document.querySelector("#show-all-goals");
+const learningGoalsStatus = document.querySelector("#learning-goals-status");
+const goalControls = new Map();
+
+function updateLearningGoals() {
+  const visibleCount = skills.length - hiddenSkills.size;
+  showAllGoalsButton.hidden = hiddenSkills.size === 0;
+  learningGoalsStatus.textContent = visibleCount === 1
+    ? "At least one learning goal stays on."
+    : (hiddenSkills.size > 0 ? `Showing ${visibleCount} of ${skills.length} learning goals.` : "");
+  for (const skill of skills) {
+    const control = goalControls.get(skill.id);
+    if (!control) continue;
+    const checked = isSkillVisible(skill.id);
+    control.input.checked = checked;
+    control.input.disabled = checked && visibleCount === 1;
+    control.label.dataset.hidden = checked ? "false" : "true";
+  }
+}
+
+for (const skill of skills) {
+  const label = document.createElement("label");
+  label.className = "goal-toggle";
+  const input = document.createElement("input");
+  input.type = "checkbox";
+  input.addEventListener("change", () => {
+    if (input.checked) {
+      hiddenSkills.delete(skill.id);
+    } else if (skills.length - hiddenSkills.size > 1) {
+      hiddenSkills.add(skill.id);
+    }
+    saveHiddenSkills();
+    updateLearningGoals();
+    renderHomeGrid();
+  });
+  const text = document.createElement("span");
+  text.textContent = skill.title;
+  label.append(input, text);
+  learningGoalsList.append(label);
+  goalControls.set(skill.id, { label, input });
+}
+
+showAllGoalsButton.addEventListener("click", () => {
+  hiddenSkills.clear();
+  saveHiddenSkills();
+  updateLearningGoals();
+  renderHomeGrid();
+});
 
 document.querySelector("#grownups").addEventListener("click", () => {
   updateStatus.textContent = "";
+  updateLearningGoals();
   dialog.showModal();
 });
 window.addEventListener("beforeinstallprompt", (event) => {
