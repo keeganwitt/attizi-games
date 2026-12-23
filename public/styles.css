@@ -907,33 +907,36 @@ dialog p { margin: 10px 0; }
 
 .attizi-peek {
   position: fixed;
-  right: max(12px, env(safe-area-inset-right));
-  bottom: max(0px, env(safe-area-inset-bottom));
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   z-index: 40;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  gap: 8px;
+  max-width: calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
   pointer-events: none;
   opacity: 0;
-  transform: translate(18px, 115%) rotate(8deg);
+  transform: translateY(115%);
   transition: transform .34s cubic-bezier(.22, 1.32, .36, 1), opacity .22s ease;
 }
 
-.attizi-peek[data-state="peek"] {
-  opacity: 1;
-  transform: translate(0, 22%) rotate(-6deg);
-}
-
+.attizi-peek[data-state="peek"],
 .attizi-peek[data-state="yay"] {
   opacity: 1;
-  transform: translate(0, 0);
+  transform: translateY(0);
 }
 
 .attizi-peek img {
-  width: clamp(92px, 18vw, 134px);
+  width: clamp(84px, min(16vw, 22dvh), 128px);
   height: auto;
   display: block;
+  transform-origin: center bottom;
   filter: drop-shadow(0 6px 12px rgba(45, 33, 66, .2));
+}
+
+.attizi-peek[data-state="peek"] img {
+  transform: rotate(-5deg);
 }
 
 .attizi-peek[data-state="yay"] img {
@@ -946,7 +949,9 @@ dialog p { margin: 10px 0; }
 }
 
 .attizi-peek-bubble {
-  margin: 0 10px -8px 0;
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
   padding: 7px 14px;
   border-radius: 999px;
   border: 2px solid var(--edge, #e3d5f5);
@@ -954,12 +959,12 @@ dialog p { margin: 10px 0; }
   color: var(--ink);
   font: 600 .92rem/1.15 var(--display);
   box-shadow: 0 4px 12px rgba(45, 33, 66, .14);
-  white-space: nowrap;
+  text-align: center;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .attizi-peek { transition: opacity .15s ease; transform: translate(0, 22%); }
-  .attizi-peek[data-state="yay"] { transform: translate(0, 0); }
+  .attizi-peek { transition: opacity .15s ease; transform: translateY(0); }
+  .attizi-peek[data-state="peek"] img { transform: none; }
   .attizi-peek[data-state="yay"] img { animation: none; }
   .replay-button { animation: none; }
 }
