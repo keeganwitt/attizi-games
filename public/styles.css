@@ -106,6 +106,27 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.06; font-weight: 600; }
   font-weight: 850;
 }
 .pill:hover { background: #efe3fb; }
+.sound-hold {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.sound-hold::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #dfd0f7;
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+.sound-hold[data-holding="true"]::before {
+  transform: scaleX(1);
+  transition: transform .9s linear;
+}
+.sound-hold > * { position: relative; z-index: 1; }
 .speaker {
   width: 17px;
   height: 16px;
@@ -788,6 +809,19 @@ dialog p { margin: 10px 0; }
 #install-dialog ul { padding-inline-start: 24px; }
 #install-dialog li + li { margin-top: 8px; }
 .close-dialog { float: right; min-width: 44px; padding: 0; font-size: 1.3rem; }
+
+.grownups-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px solid #f0e6fa;
+}
+.grownups-setting h3 { font-size: 1.35rem; }
+.grownups-setting-copy { margin: 4px 0 0; font-size: .92rem; color: var(--muted); }
+.grownups-setting .sound-toggle { flex: 0 0 auto; white-space: nowrap; }
 
 .learning-goals {
   margin-top: 18px;

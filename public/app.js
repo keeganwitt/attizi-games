@@ -283,59 +283,99 @@ const skills = [
     games: ["rex-fruits", "rex-veggies"] },
 ];
 
-const skillByGameId = new Map();
-for (const skill of skills) {
-  for (const gameId of skill.games) skillByGameId.set(gameId, skill);
+const learningGoals = [
+  { id: "colors", title: "Colors", games: ["colors", "balloons-colors", "fish-colors", "baskets-colors", "buildings-colors", "train-colors", "bridge-colors", "slime-colors"] },
+  { id: "big-small", title: "Big & Small", games: ["baskets-sizes", "slime-sizes"] },
+  { id: "big-to-small", title: "Big to Small", games: ["buildings-sizes"] },
+  { id: "shapes", title: "Shapes", games: ["train-shapes", "bridge-shapes", "dinocars"] },
+  { id: "counting", title: "Counting", games: ["fireflies"] },
+  { id: "numbers", title: "Numbers", games: ["fish-numbers", "train-numbers"] },
+  { id: "letters", title: "Letters", games: ["letters", "balloons-letters"] },
+  { id: "music-free", title: "Music: Free Play", games: ["xylophone-free"] },
+  { id: "music-copy", title: "Copy the Tune", games: ["xylophone-copy"] },
+  { id: "animals", title: "Animals", games: ["barnyard", "zoo"] },
+  { id: "bodyparts", title: "Body Parts", games: ["bodyparts"] },
+  { id: "clothes", title: "Clothes", games: ["dressup-boy", "dressup-girl"] },
+  { id: "fruits", title: "Fruits", games: ["rex-fruits"] },
+  { id: "veggies", title: "Vegetables", games: ["rex-veggies"] },
+  { id: "athome-need", title: "What Do I Need?", games: ["athome-need"] },
+  { id: "athome-routines", title: "Daily Routines", games: ["athome-routines"] },
+];
+
+const legacySkillToGoals = {
+  numbers: ["counting", "numbers"],
+  sizes: ["big-small", "big-to-small"],
+  music: ["music-free", "music-copy"],
+  athome: ["athome-need", "athome-routines"],
+  food: ["fruits", "veggies"],
+};
+
+const goalByGameId = new Map();
+for (const goal of learningGoals) {
+  for (const gameId of goal.games) goalByGameId.set(gameId, goal);
 }
 
-const hiddenSkillsStorageKey = "attizi-hidden-skills";
+const hiddenGoalsStorageKey = "attizi-hidden-goals";
+const legacyHiddenSkillsStorageKey = "attizi-hidden-skills";
 
-function loadHiddenSkills() {
+function loadHiddenGoals() {
   try {
-    const raw = localStorage.getItem(hiddenSkillsStorageKey);
-    if (!raw) return new Set();
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return new Set();
-    const validIds = new Set(skills.map(({ id }) => id));
-    const filtered = new Set(parsed.filter((id) => typeof id === "string" && validIds.has(id)));
-    if (filtered.size >= skills.length) return new Set();
-    return filtered;
+    const validIds = new Set(learningGoals.map(({ id }) => id));
+    const raw = localStorage.getItem(hiddenGoalsStorageKey);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return new Set();
+      const filtered = new Set(parsed.filter((id) => typeof id === "string" && validIds.has(id)));
+      return filtered.size >= learningGoals.length ? new Set() : filtered;
+    }
+    const legacyRaw = localStorage.getItem(legacyHiddenSkillsStorageKey);
+    if (!legacyRaw) return new Set();
+    const legacyParsed = JSON.parse(legacyRaw);
+    if (!Array.isArray(legacyParsed)) return new Set();
+    const expanded = legacyParsed.flatMap((id) => (typeof id === "string" ? (legacySkillToGoals[id] ?? [id]) : []));
+    const filtered = new Set(expanded.filter((id) => validIds.has(id)));
+    return filtered.size >= learningGoals.length ? new Set() : filtered;
   } catch {
     return new Set();
   }
 }
 
-const hiddenSkills = loadHiddenSkills();
+const hiddenGoals = loadHiddenGoals();
 
-function saveHiddenSkills() {
+function saveHiddenGoals() {
   try {
-    if (hiddenSkills.size === 0) {
-      localStorage.removeItem(hiddenSkillsStorageKey);
+    localStorage.removeItem(legacyHiddenSkillsStorageKey);
+    if (hiddenGoals.size === 0) {
+      localStorage.removeItem(hiddenGoalsStorageKey);
     } else {
-      localStorage.setItem(hiddenSkillsStorageKey, JSON.stringify([...hiddenSkills]));
+      localStorage.setItem(hiddenGoalsStorageKey, JSON.stringify([...hiddenGoals]));
     }
   } catch {}
 }
 
-function isSkillVisible(skillId) {
-  return !hiddenSkills.has(skillId);
+function isGoalVisible(goalId) {
+  return !hiddenGoals.has(goalId);
+}
+
+function isGameIdVisible(gameId) {
+  const goal = goalByGameId.get(gameId);
+  return !goal || isGoalVisible(goal.id);
 }
 
 function visibleSubmenuIds(entry) {
-  return entry.submenu.filter((childId) => {
-    const skill = skillByGameId.get(childId);
-    return !skill || isSkillVisible(skill.id);
-  });
+  return entry.submenu.filter(isGameIdVisible);
 }
 
 function isGameVisible(entry) {
-  if (entry.submenu) return visibleSubmenuIds(entry).length > 0;
-  const skill = skillByGameId.get(entry.id);
-  return !skill || isSkillVisible(skill.id);
+  return entry.submenu ? visibleSubmenuIds(entry).length > 0 : isGameIdVisible(entry.id);
+}
+
+function visibleSkillGameIds(skill) {
+  return skill.games.filter(isGameIdVisible);
 }
 
 function visibleSkills() {
-  return skills.filter(({ id }) => isSkillVisible(id));
+  return skills.filter((skill) => visibleSkillGameIds(skill).length > 0);
 }
 
 function formatTopicList(topics) {
@@ -363,6 +403,9 @@ const board = document.querySelector("#board");
 const attiziPeek = document.querySelector("#attizi-peek");
 const attiziPeekBubble = attiziPeek.querySelector(".attizi-peek-bubble");
 const soundToggle = document.querySelector("#sound-toggle");
+const headerSoundToggle = document.querySelector("#header-sound-toggle");
+const headerSoundLabel = headerSoundToggle.querySelector(".sound-label");
+const dialogSoundLabel = soundToggle.querySelector(".sound-label");
 const installButton = document.querySelector("#install-button");
 const installDialog = document.querySelector("#install-dialog");
 const dialog = document.querySelector("#grownups-dialog");
@@ -394,11 +437,34 @@ try {
   soundOn = localStorage.getItem("attizi-sound") !== "off";
 } catch {}
 
+let soundHoldTimer;
+let soundHintTimer;
+let soundHoldCompleted = false;
+
+function clearSoundHint() {
+  clearTimeout(soundHintTimer);
+  soundHintTimer = undefined;
+}
+
 function paintSoundToggle() {
+  clearSoundHint();
+  const label = soundOn ? "Sound on" : "Sound off";
   soundToggle.setAttribute("aria-pressed", String(soundOn));
-  document.querySelector("#sound-label").textContent = soundOn ? "Sound on" : "Sound off";
+  dialogSoundLabel.textContent = label;
+  headerSoundToggle.setAttribute("aria-pressed", String(soundOn));
+  headerSoundToggle.setAttribute("aria-label", soundOn ? "Sound on — hold to mute" : "Sound off — hold to unmute");
+  headerSoundLabel.textContent = label;
   const repeat = board.querySelector(".repeat-button");
   if (repeat) updatePromptControl(repeat);
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  if (!soundOn) stopSound();
+  try {
+    localStorage.setItem("attizi-sound", soundOn ? "on" : "off");
+  } catch {}
+  paintSoundToggle();
 }
 
 function updatePromptControl(button) {
@@ -545,13 +611,48 @@ function readPrompt(event) {
   }
 }
 
-soundToggle.addEventListener("click", () => {
-  soundOn = !soundOn;
-  if (!soundOn) stopSound();
-  try {
-    localStorage.setItem("attizi-sound", soundOn ? "on" : "off");
-  } catch {}
-  paintSoundToggle();
+soundToggle.addEventListener("click", toggleSound);
+
+function cancelHeaderSoundHold() {
+  clearTimeout(soundHoldTimer);
+  soundHoldTimer = undefined;
+  delete headerSoundToggle.dataset.holding;
+}
+
+headerSoundToggle.addEventListener("pointerdown", (event) => {
+  if (event.pointerType === "mouse" && event.button !== 0) return;
+  cancelHeaderSoundHold();
+  clearSoundHint();
+  soundHoldCompleted = false;
+  headerSoundLabel.textContent = soundOn ? "Sound on" : "Sound off";
+  headerSoundToggle.setPointerCapture?.(event.pointerId);
+  headerSoundToggle.dataset.holding = "true";
+  soundHoldTimer = setTimeout(() => {
+    soundHoldTimer = undefined;
+    soundHoldCompleted = true;
+    delete headerSoundToggle.dataset.holding;
+    toggleSound();
+  }, 900);
+});
+
+headerSoundToggle.addEventListener("pointerup", () => {
+  const wasHolding = Boolean(soundHoldTimer);
+  cancelHeaderSoundHold();
+  if (wasHolding && !soundHoldCompleted) {
+    headerSoundLabel.textContent = soundOn ? "Hold to mute" : "Hold for sound";
+    clearSoundHint();
+    soundHintTimer = setTimeout(() => {
+      soundHintTimer = undefined;
+      headerSoundLabel.textContent = soundOn ? "Sound on" : "Sound off";
+    }, 1400);
+  }
+});
+
+headerSoundToggle.addEventListener("pointercancel", cancelHeaderSoundHold);
+headerSoundToggle.addEventListener("lostpointercapture", cancelHeaderSoundHold);
+headerSoundToggle.addEventListener("contextmenu", (event) => event.preventDefault());
+headerSoundToggle.addEventListener("click", (event) => {
+  if (event.detail === 0) toggleSound();
 });
 paintSoundToggle();
 
@@ -570,9 +671,10 @@ function setPalette(element, { tint, edge }) {
 }
 
 function skillCountLabel(skill) {
-  const uniqueParents = new Set(skill.games.map((id) => games.find((item) => item.id === id)?.parent ?? id)).size;
-  if (uniqueParents === 1 && skill.games.length > 1) return `${skill.games.length} modes`;
-  return `${skill.games.length} ${skill.games.length === 1 ? "game" : "games"}`;
+  const visibleIds = visibleSkillGameIds(skill);
+  const uniqueParents = new Set(visibleIds.map((id) => games.find((item) => item.id === id)?.parent ?? id)).size;
+  if (uniqueParents === 1 && visibleIds.length > 1) return `${visibleIds.length} modes`;
+  return `${visibleIds.length} ${visibleIds.length === 1 ? "game" : "games"}`;
 }
 
 function renderHomeGrid() {
@@ -702,8 +804,9 @@ function showRound() {
 function showFinish() {
   const parent = game.parent ? games.find(({ id }) => id === game.parent) : undefined;
   const parentHasSubmenu = parent ? visibleSubmenuIds(parent).length > 1 : false;
+  const activeSkillHasSubmenu = activeSkill ? visibleSkillGameIds(activeSkill).length > 1 : false;
   const secondaryPill = activeSkill
-    ? (activeSkill.games.length > 1 ? `<a class="pill" href="#skill-${activeSkill.id}">${activeSkill.title}</a>` : "")
+    ? (activeSkillHasSubmenu ? `<a class="pill" href="#skill-${activeSkill.id}">${activeSkill.title}</a>` : "")
     : (parentHasSubmenu ? `<a class="pill" href="#play-${parent.id}">${visibleTopicLabel(parent)}</a>` : "");
   const homePill = activeSkill
     ? `<a class="pill" href="#skills">All skills</a>`
@@ -781,8 +884,9 @@ function showSkillSubmenu(skill) {
       <div class="submenu-choices"></div>
     </div>`;
   const list = board.querySelector(".submenu-choices");
-  if (skill.games.length >= 4) list.dataset.many = "";
-  for (const gameId of skill.games) {
+  const visibleIds = visibleSkillGameIds(skill);
+  if (visibleIds.length >= 4) list.dataset.many = "";
+  for (const gameId of visibleIds) {
     const child = games.find(({ id }) => id === gameId);
     const parent = child.parent ? games.find(({ id }) => id === child.parent) : undefined;
     const link = document.createElement("a");
@@ -823,9 +927,12 @@ function updateInstallButton() {
 function route(playOnEntry = false) {
   const skillMatch = location.hash.match(/^#skill-([^/]+)(?:\/(.+))?$/);
   const rawSkill = skillMatch ? skills.find(({ id }) => id === skillMatch[1]) : undefined;
-  const skill = rawSkill && isSkillVisible(rawSkill.id) ? rawSkill : undefined;
+  const skillGames = rawSkill ? visibleSkillGameIds(rawSkill) : [];
+  const skill = rawSkill && skillGames.length > 0 ? rawSkill : undefined;
   let entry = skill
-    ? (skillMatch[2] && skill.games.includes(skillMatch[2]) ? games.find(({ id }) => id === skillMatch[2]) : undefined)
+    ? (skillMatch[2] && skillGames.includes(skillMatch[2])
+      ? games.find(({ id }) => id === skillMatch[2])
+      : (!skillMatch[2] && skillGames.length === 1 ? games.find(({ id }) => id === skillGames[0]) : undefined))
     : (!skillMatch ? games.find(({ id }) => location.hash === `#play-${id}`) : undefined);
   if (entry && !isGameVisible(entry)) {
     entry = undefined;
@@ -844,7 +951,7 @@ function route(playOnEntry = false) {
   stopSound();
   playArea.hidden = !inPlayArea;
   backButton.hidden = !inPlayArea;
-  if (skill && entry) {
+  if (skill && entry && skillGames.length > 1) {
     backHash = `skill-${skill.id}`;
     backButton.innerHTML = `<span aria-hidden="true">←</span> ${skill.title}`;
   } else if (skill) {
@@ -976,46 +1083,46 @@ const learningGoalsStatus = document.querySelector("#learning-goals-status");
 const goalControls = new Map();
 
 function updateLearningGoals() {
-  const visibleCount = skills.length - hiddenSkills.size;
-  showAllGoalsButton.hidden = hiddenSkills.size === 0;
+  const visibleCount = learningGoals.length - hiddenGoals.size;
+  showAllGoalsButton.hidden = hiddenGoals.size === 0;
   learningGoalsStatus.textContent = visibleCount === 1
     ? "At least one learning goal stays on."
-    : (hiddenSkills.size > 0 ? `Showing ${visibleCount} of ${skills.length} learning goals.` : "");
-  for (const skill of skills) {
-    const control = goalControls.get(skill.id);
+    : (hiddenGoals.size > 0 ? `Showing ${visibleCount} of ${learningGoals.length} learning goals.` : "");
+  for (const goal of learningGoals) {
+    const control = goalControls.get(goal.id);
     if (!control) continue;
-    const checked = isSkillVisible(skill.id);
+    const checked = isGoalVisible(goal.id);
     control.input.checked = checked;
     control.input.disabled = checked && visibleCount === 1;
     control.label.dataset.hidden = checked ? "false" : "true";
   }
 }
 
-for (const skill of skills) {
+for (const goal of learningGoals) {
   const label = document.createElement("label");
   label.className = "goal-toggle";
   const input = document.createElement("input");
   input.type = "checkbox";
   input.addEventListener("change", () => {
     if (input.checked) {
-      hiddenSkills.delete(skill.id);
-    } else if (skills.length - hiddenSkills.size > 1) {
-      hiddenSkills.add(skill.id);
+      hiddenGoals.delete(goal.id);
+    } else if (learningGoals.length - hiddenGoals.size > 1) {
+      hiddenGoals.add(goal.id);
     }
-    saveHiddenSkills();
+    saveHiddenGoals();
     updateLearningGoals();
     renderHomeGrid();
   });
   const text = document.createElement("span");
-  text.textContent = skill.title;
+  text.textContent = goal.title;
   label.append(input, text);
   learningGoalsList.append(label);
-  goalControls.set(skill.id, { label, input });
+  goalControls.set(goal.id, { label, input });
 }
 
 showAllGoalsButton.addEventListener("click", () => {
-  hiddenSkills.clear();
-  saveHiddenSkills();
+  hiddenGoals.clear();
+  saveHiddenGoals();
   updateLearningGoals();
   renderHomeGrid();
 });

@@ -35,8 +35,8 @@
       <button class="pill back-button" id="back-button" type="button" hidden><span aria-hidden="true">←</span> All games</button>
       <div class="header-actions">
         <button class="pill" id="install-button" type="button" aria-label="Install Attizi" hidden>Install</button>
-        <button class="pill sound-toggle" id="sound-toggle" type="button" aria-label="Sound" aria-pressed="true">
-          <span class="speaker" aria-hidden="true"></span><span id="sound-label">Sound on</span>
+        <button class="pill sound-toggle sound-hold" id="header-sound-toggle" type="button" aria-label="Sound on — hold to mute" aria-pressed="true">
+          <span class="speaker" aria-hidden="true"></span><span class="sound-label">Sound on</span>
         </button>
       </div>
     </div>
@@ -90,8 +90,16 @@
     </form>
     <h2>For grown-ups</h2>
     <p>Attizi is a collection of short learning games. Play together or let your little one explore at their own pace.</p>
-    <p>Use the sound button to turn game audio on or off.</p>
     <p>Attizi has no accounts, ads, or tracking. Open it once while online to save the games for offline play.</p>
+    <section class="grownups-setting" aria-labelledby="sound-setting-heading">
+      <div>
+        <h3 id="sound-setting-heading">Sound</h3>
+        <p class="grownups-setting-copy">Turn game voices and sound effects on or off.</p>
+      </div>
+      <button class="pill sound-toggle" id="sound-toggle" type="button" aria-label="Sound" aria-pressed="true">
+        <span class="speaker" aria-hidden="true"></span><span class="sound-label">Sound on</span>
+      </button>
+    </section>
     <section class="learning-goals" aria-labelledby="learning-goals-heading">
       <div class="learning-goals-header">
         <h3 id="learning-goals-heading">Learning goals</h3>
