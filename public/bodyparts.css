@@ -119,6 +119,22 @@
   justify-content: center;
 }
 
+@media (max-width: 560px) {
+  .bodyparts-scene .asl-inset {
+    top: 6px;
+    left: 6px;
+    width: 70px;
+    padding: 3px;
+    border-radius: 12px;
+  }
+  .bodyparts-scene .asl-inset-label {
+    font-size: .64rem;
+  }
+  html:not([data-asl-insets="off"]) .bodyparts-character-box {
+    height: 86%;
+  }
+}
+
 .bodyparts-attizi-svg {
   width: 100%;
   height: 100%;

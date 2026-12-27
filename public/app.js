@@ -29,6 +29,14 @@ import {
 } from "./athome.js";
 import { dinoCarOptions, dinoCarsArt, renderDinoCarsRound } from "./dinocars.js";
 import { slimeColorOptions, slimeSizeOptions, slimeArt, renderSlimeRound } from "./slime.js";
+import {
+  aslSnackRoutines,
+  aslPracticeOptions,
+  aslArt,
+  aslSnackArt,
+  aslPracticeArt,
+  renderAslRound,
+} from "./asl.js";
 
 const colors = [
   ["Red", "#ed4b42"], ["Blue", "#4c91ec"], ["Yellow", "#f4bd3f"],
@@ -91,7 +99,7 @@ const games = [
       text: `Who says “${item.sound}”?`,
       clip: `zoo-${item.id}.mp3`,
     }) },
-  { id: "fireflies", title: "Catch Fireflies", topic: "Numbers", tint: "#e6ecfc", edge: "#c8d5f5",
+  { id: "fireflies", title: "Catch Fireflies", topic: "Counting", tint: "#e6ecfc", edge: "#c8d5f5",
     listed: true, art: firefliesArt, options: fireflyCounts, renderRound: renderFirefliesRound,
     finishClip: "fireflies-all-done.mp3", finishTitle: "Awesome job!", finishCopy: "Your firefly jar is glowing!",
     prompt: (item) => ({
@@ -245,15 +253,28 @@ const games = [
     options: slimeSizeOptions, image: "shapes", parent: "slime", renderRound: renderSlimeRound,
     finishClip: "slime-all-done.mp3", finishTitle: "So squishy!", finishCopy: "You squished all the slimes!",
     prompt: (item) => ({ text: item.promptText, clip: item.clip }) },
+  { id: "asl", title: "Snack Signs", topic: "ASL Routine & Practice", tint: "#e9f3ff", edge: "#c3dcfa",
+    listed: true, art: aslArt, submenuPrompt: "How should we sign?", submenu: ["asl-snack", "asl-practice"] },
+  { id: "asl-snack", title: "Snack Time", topic: "Snack Routine", tint: "#fff2df", edge: "#eed4b2",
+    options: aslSnackRoutines, art: aslSnackArt, parent: "asl", renderRound: renderAslRound,
+    finishClip: "asl-snack-done.mp3", finishTitle: "Yum!", finishCopy: "What a great snack time! You signed so well!",
+    prompt: (item) => ({ text: item.steps[0].promptText, clip: item.steps[0].clip }) },
+  { id: "asl-practice", title: "Practice Signs", topic: "Practice Signs", tint: "#f1e8fc", edge: "#e5d5f6",
+    options: aslPracticeOptions, art: aslPracticeArt, parent: "asl", renderRound: renderAslRound,
+    finishClip: "asl-practice-done.mp3", finishTitle: "Hooray!", finishCopy: "You practiced your signs so well!",
+    prompt: (item) => ({ text: item.promptText, clip: item.clip }) },
 ];
 
 const skills = [
   { id: "colors", title: "Colors", image: "colors", tint: "#eaf5d8", edge: "#d2e5ba",
     prompt: "Pick a colors game!",
     games: ["colors", "balloons-colors", "fish-colors", "baskets-colors", "buildings-colors", "train-colors", "bridge-colors", "slime-colors"] },
+  { id: "counting", title: "Counting", art: firefliesArt, tint: "#e6ecfc", edge: "#c8d5f5",
+    prompt: "Pick a counting game!",
+    games: ["fireflies"] },
   { id: "numbers", title: "Numbers", image: "counting", tint: "#fff1cc", edge: "#f1e1ae",
     prompt: "Pick a numbers game!",
-    games: ["fireflies", "fish-numbers", "train-numbers"] },
+    games: ["fish-numbers", "train-numbers"] },
   { id: "letters", title: "Letters", image: "letters", tint: "#f1e8fc", edge: "#e5d5f6",
     prompt: "Pick a letters game!",
     games: ["letters", "balloons-letters"] },
@@ -281,6 +302,9 @@ const skills = [
   { id: "food", title: "Fruits & Veggies", art: rexFoodArt, tint: "#eaf5d8", edge: "#d2e5ba",
     prompt: "Pick a fruits & veggies game!",
     games: ["rex-fruits", "rex-veggies"] },
+  { id: "asl", title: "Sign Language", art: aslArt, tint: "#e9f3ff", edge: "#c3dcfa",
+    prompt: "Pick a sign language game!",
+    games: ["asl-snack", "asl-practice"] },
 ];
 
 const learningGoals = [
@@ -300,6 +324,8 @@ const learningGoals = [
   { id: "veggies", title: "Vegetables", games: ["rex-veggies"] },
   { id: "athome-need", title: "What Do I Need?", games: ["athome-need"] },
   { id: "athome-routines", title: "Daily Routines", games: ["athome-routines"] },
+  { id: "asl-snack", title: "ASL: Snack Routine", games: ["asl-snack"] },
+  { id: "asl-practice", title: "ASL: Practice Signs", games: ["asl-practice"] },
 ];
 
 const legacySkillToGoals = {
@@ -403,6 +429,8 @@ const board = document.querySelector("#board");
 const attiziPeek = document.querySelector("#attizi-peek");
 const attiziPeekBubble = attiziPeek.querySelector(".attizi-peek-bubble");
 const soundToggle = document.querySelector("#sound-toggle");
+const aslInsetsToggle = document.querySelector("#asl-insets-toggle");
+const aslInsetsLabel = aslInsetsToggle.querySelector(".setting-label");
 const headerSoundToggle = document.querySelector("#header-sound-toggle");
 const headerSoundLabel = headerSoundToggle.querySelector(".sound-label");
 const dialogSoundLabel = soundToggle.querySelector(".sound-label");
@@ -414,6 +442,7 @@ const gameAudio = new Audio();
 gameAudio.crossOrigin = "anonymous";
 const roundCount = 3;
 let soundOn = true;
+let aslInsetsOn = true;
 let game;
 let answers;
 let round;
@@ -435,7 +464,23 @@ let activeSkill;
 
 try {
   soundOn = localStorage.getItem("attizi-sound") !== "off";
+  aslInsetsOn = localStorage.getItem("attizi-asl-insets") !== "off";
 } catch {}
+
+function paintAslInsetsToggle() {
+  document.documentElement.dataset.aslInsets = aslInsetsOn ? "on" : "off";
+  aslInsetsToggle.setAttribute("aria-pressed", String(aslInsetsOn));
+  aslInsetsLabel.textContent = aslInsetsOn ? "Signs on" : "Signs off";
+}
+
+aslInsetsToggle.addEventListener("click", () => {
+  aslInsetsOn = !aslInsetsOn;
+  try {
+    localStorage.setItem("attizi-asl-insets", aslInsetsOn ? "on" : "off");
+  } catch {}
+  paintAslInsetsToggle();
+});
+paintAslInsetsToggle();
 
 let soundHoldTimer;
 let soundHintTimer;

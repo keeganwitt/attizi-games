@@ -1,3 +1,5 @@
+import { renderAslInset } from "./asl.js";
+
 export const bodyParts = [
   { id: "head", label: "Head" },
   { id: "eyes", label: "Eyes" },
@@ -299,6 +301,7 @@ export function renderBodyPartsRound(board, {
       <button class="pill repeat-button" type="button"><span class="speaker" aria-hidden="true"></span>Hear it</button>
     </div>
     <div class="bodyparts-scene" data-mood="ready">
+      <div class="bodyparts-asl-slot">${renderAslInset(answer.id, { label: answer.label })}</div>
       <div class="bodyparts-rug" aria-hidden="true"></div>
       <div class="bodyparts-bubble" data-state="hidden" aria-hidden="true"></div>
       <div class="bodyparts-stage">
@@ -327,6 +330,16 @@ export function renderBodyPartsRound(board, {
   updateStars(stars, round, total);
   updatePromptControl(repeat);
   repeat.addEventListener("click", readPrompt);
+
+  const aslInset = board.querySelector(".bodyparts-asl-slot .asl-inset");
+  const handleAslInsetClick = () => {
+    if (busy || disposed) return;
+    readPrompt();
+    aslInset.classList.remove("is-pulsing");
+    void aslInset.offsetWidth;
+    aslInset.classList.add("is-pulsing");
+  };
+  aslInset?.addEventListener("click", handleAslInsetClick);
 
   function soundEnabled() {
     if (typeof isSoundOn === "function") return Boolean(isSoundOn());
@@ -434,6 +447,7 @@ export function renderBodyPartsRound(board, {
   return () => {
     disposed = true;
     repeat.removeEventListener("click", readPrompt);
+    aslInset?.removeEventListener("click", handleAslInsetClick);
     for (const id of timers) clearTimeout(id);
     timers.clear();
   };

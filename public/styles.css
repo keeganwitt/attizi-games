@@ -821,7 +821,9 @@ dialog p { margin: 10px 0; }
 }
 .grownups-setting h3 { font-size: 1.35rem; }
 .grownups-setting-copy { margin: 4px 0 0; font-size: .92rem; color: var(--muted); }
-.grownups-setting .sound-toggle { flex: 0 0 auto; white-space: nowrap; }
+.grownups-setting .sound-toggle,
+.grownups-setting .setting-toggle { flex: 0 0 auto; white-space: nowrap; }
+.grownups-setting .setting-toggle[aria-pressed="false"] { opacity: .72; }
 
 .learning-goals {
   margin-top: 18px;

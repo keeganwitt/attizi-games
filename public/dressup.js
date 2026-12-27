@@ -1,3 +1,5 @@
+import { renderAslInset } from "./asl.js";
+
 const clothingItems = [
   {
     id: "shirt",
@@ -520,6 +522,7 @@ export function renderDressupRound(board, {
       <button class="pill repeat-button" type="button"><span class="speaker" aria-hidden="true"></span>Hear it</button>
     </div>
     <div class="dressup-scene" data-sky="${outfit.sky}">
+      <div class="dressup-asl-slot"></div>
       <div class="dressup-window" aria-hidden="true">
         <span class="dressup-window-sun"></span>
         <span class="dressup-window-cloud"></span>
@@ -539,6 +542,7 @@ export function renderDressupRound(board, {
   const dots = board.querySelector(".dressup-dots");
   const repeat = board.querySelector(".repeat-button");
   const scene = board.querySelector(".dressup-scene");
+  const aslSlot = board.querySelector(".dressup-asl-slot");
   const characterWrap = board.querySelector(".dressup-character");
   const confetti = board.querySelector(".dressup-confetti");
   const tray = board.querySelector(".dressup-tray");
@@ -561,6 +565,23 @@ export function renderDressupRound(board, {
   repeat.addEventListener("click", () => {
     if (!finishing) speakCurrentPrompt();
   });
+
+  function renderAslCue() {
+    const target = finishing ? null : currentTarget();
+    if (!target) {
+      aslSlot.innerHTML = "";
+      return;
+    }
+    aslSlot.innerHTML = renderAslInset(target.id, { label: target.label });
+    const insetButton = aslSlot.querySelector(".asl-inset");
+    insetButton?.addEventListener("click", () => {
+      if (finishing) return;
+      speakCurrentPrompt();
+      insetButton.classList.remove("is-pulsing");
+      void insetButton.offsetWidth;
+      insetButton.classList.add("is-pulsing");
+    });
+  }
 
   function renderCharacter(justAddedId = null) {
     const target = finishing ? null : currentTarget();
@@ -714,6 +735,7 @@ export function renderDressupRound(board, {
       promptText.textContent = next.promptText;
       feedback.textContent = "";
       renderCharacter();
+      renderAslCue();
       renderTray();
       busy = false;
       speakCurrentPrompt();
@@ -721,6 +743,7 @@ export function renderDressupRound(board, {
   }
 
   renderCharacter();
+  renderAslCue();
   renderTray();
   board.querySelector("#game-title").focus({ preventScroll: true });
 

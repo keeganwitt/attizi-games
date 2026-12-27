@@ -1,0 +1,1006 @@
+.game-card .asl-card-art {
+  width: 82px;
+  height: 82px;
+  display: block;
+}
+
+.submenu-art .asl-card-art {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.board:has(.asl-scene) {
+  position: relative;
+  max-width: 900px;
+  min-height: 0;
+  margin-inline: auto;
+  padding: clamp(10px, min(2.2vw, 2.4dvh), 22px);
+}
+
+.asl-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px clamp(6px, 1.2dvh, 10px);
+  text-align: left;
+}
+
+.asl-heading h1 {
+  font-size: clamp(1.45rem, 4vw, 2.5rem);
+  letter-spacing: -.025em;
+}
+
+.asl-heading .progress-stars {
+  font-size: clamp(1rem, 2.5vw, 1.55rem);
+  white-space: nowrap;
+  color: #4d6b35;
+}
+
+.asl-finish-button {
+  background: #ffffff;
+  border-color: #c3dcfa;
+  font-size: clamp(.9rem, 2.2vw, 1.05rem);
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.asl-finish-button[data-ready="true"] {
+  background: #57b954;
+  border-color: #3a9439;
+  color: #ffffff;
+}
+
+.asl-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 0 4px clamp(8px, 1.4dvh, 12px);
+}
+
+.asl-prompt h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0;
+  text-align: left;
+  font-size: clamp(1.05rem, 2.8vw, 1.6rem);
+}
+
+.asl-word-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #7f49c9;
+  color: #ffffff;
+  font-size: clamp(.9rem, 2.2vw, 1.15rem);
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+
+.asl-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.asl-dot {
+  width: clamp(11px, 2vw, 15px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #38274766;
+  background: #ffffff99;
+  transition: background-color .18s ease, scale .18s ease, border-color .18s ease;
+}
+
+.asl-dot[data-filled="true"] {
+  border-color: #382747;
+  background: #57b954;
+  scale: 1.12;
+}
+
+.asl-scene {
+  position: relative;
+  isolation: isolate;
+  height: clamp(190px, 38dvh, 306px);
+  overflow: hidden;
+  border: 2.5px solid #e6cfb2;
+  border-radius: 24px;
+  background: #fff7e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.asl-scene[data-drop-ready="true"] {
+  border-color: #57b954;
+  box-shadow: 0 0 0 5px #57b95440;
+}
+
+.asl-practice-scene {
+  height: clamp(170px, 33dvh, 260px);
+  border-color: #c8d8f5;
+  background: #fff7e8;
+}
+
+.asl-stage-button {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.asl-stage-button:focus-visible {
+  outline: 4px solid #7f49c9;
+  outline-offset: -4px;
+  border-radius: 22px;
+}
+
+.asl-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.asl-stage.is-pulsing {
+  animation: asl-pulse .38s ease-out;
+}
+
+.asl-stage.is-cheering .asl-person {
+  animation: asl-cheer .52s ease-in-out 2;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.asl-scene-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 480px;
+  display: block;
+}
+
+.asl-sign-tip {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #ffffffeb;
+  border: 2px solid #d7c7ec;
+  color: #382747;
+  font-size: clamp(.78rem, 1.9vw, .92rem);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.asl-practice-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: clamp(56px, 10vw, 82px);
+  height: clamp(56px, 10vw, 82px);
+  padding: 6px;
+  border-radius: 18px;
+  background: #ffffffeb;
+  border: 2.5px solid #d7c7ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  box-shadow: 0 4px 10px #2d21421a;
+}
+
+.asl-confetti {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.asl-confetti span {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--confetti-color);
+  animation: asl-confetti-burst 1s cubic-bezier(.15, .85, .35, 1) forwards;
+}
+
+.asl-tray-label {
+  margin: clamp(6px, 1.1dvh, 11px) 0 clamp(6px, 1dvh, 9px);
+  font-size: clamp(.88rem, 2.1vw, 1.02rem);
+  color: var(--muted);
+}
+
+.asl-tray {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 1.8vw, 16px);
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.asl-tray[data-mode="clear"] {
+  grid-template-columns: minmax(0, 320px);
+  justify-content: center;
+}
+
+.asl-clear-button {
+  border-color: #6bc468;
+  background: #f2fbf0;
+  box-shadow: 0 5px 0 #6bc468;
+}
+
+.asl-clear-art {
+  width: clamp(74px, 15vw, 106px);
+  height: clamp(58px, 12vw, 84px);
+}
+
+.asl-table-clear-zone {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  width: min(76%, 340px);
+  height: 28%;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;
+  z-index: 3;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.asl-table-clear-zone:focus-visible {
+  outline: 4px solid #57b954;
+  outline-offset: 2px;
+}
+
+.asl-table-items.is-clearable {
+  animation: asl-clearable-bob 1.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.asl-table-items.is-clearing {
+  animation: asl-table-slide-away .38s cubic-bezier(.4, 0, .85, .6) forwards;
+}
+
+.asl-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, .9dvh, 8px);
+  min-height: clamp(104px, 18.5dvh, 152px);
+  padding: clamp(8px, 1.5vw, 14px);
+  border: 3px solid #d8c8ee;
+  border-radius: 22px;
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 5px 0 #d8c8ee;
+  transition: transform .15s ease, border-color .18s ease, background-color .18s ease, box-shadow .15s ease;
+}
+
+.asl-choice[data-dragging="true"] {
+  z-index: 6;
+  transition: none;
+  border-color: #7f49c9;
+  box-shadow: 0 12px 22px #2d21422e;
+}
+
+.asl-choice:active:not(:disabled):not([data-dragging="true"]) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #d8c8ee;
+}
+
+.asl-choice[data-result="correct"] {
+  border-color: #49b048;
+  background: #e9fae6;
+  box-shadow: 0 5px 0 #49b048;
+}
+
+.asl-choice[data-result="wrong"] {
+  border-color: #eb6a66;
+  background: #fff0ef;
+  animation: asl-wiggle .42s ease;
+}
+
+.asl-choice-art {
+  width: clamp(58px, 12vw, 84px);
+  height: clamp(58px, 12vw, 84px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.asl-item-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.asl-choice-label {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(.95rem, 2.4vw, 1.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.asl-feedback {
+  min-height: 1.5em;
+  margin: clamp(6px, 1.1dvh, 10px) 0 0;
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(1rem, 2.4vw, 1.25rem);
+  font-weight: 600;
+  color: #5b3b8c;
+}
+
+.asl-practice-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(6px, 1.3vw, 12px);
+  margin-top: clamp(10px, 1.8dvh, 16px);
+}
+
+.asl-practice-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: clamp(74px, 12.5dvh, 106px);
+  padding: clamp(6px, 1vw, 10px) 4px;
+  border: 2.5px solid #d8c8ee;
+  border-radius: 18px;
+  background: #ffffff;
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 4px 0 #d8c8ee;
+  transition: transform .14s ease, border-color .16s ease, background-color .16s ease;
+}
+
+.asl-practice-card:active {
+  transform: translateY(2px);
+}
+
+.asl-practice-card[data-explored="true"] {
+  background: #f5fbf2;
+  border-color: #a4dba0;
+  box-shadow: 0 4px 0 #a4dba0;
+}
+
+.asl-practice-card[data-active="true"] {
+  background: #f3ebff;
+  border-color: #7f49c9;
+  box-shadow: 0 4px 0 #7f49c9;
+  transform: translateY(-2px);
+}
+
+.asl-practice-icon {
+  width: clamp(38px, 7.2vw, 54px);
+  height: clamp(38px, 7.2vw, 54px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.asl-practice-label {
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(.76rem, 1.9vw, .96rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+html[data-asl-insets="off"] .asl-inset {
+  display: none;
+}
+
+.asl-inset {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: clamp(86px, 18vw, 126px);
+  padding: 4px;
+  border: 2.5px solid #8a5cd6;
+  border-radius: 18px;
+  background: #fffffffa;
+  box-shadow: 0 6px 14px #2d214222;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .16s ease;
+}
+
+.asl-inset:active {
+  transform: scale(.96);
+}
+
+.asl-inset.is-pulsing {
+  animation: asl-pulse .36s ease-out;
+}
+
+.asl-inset-art {
+  width: 100%;
+  aspect-ratio: 204 / 178;
+  border-radius: 12px;
+  overflow: hidden;
+  display: block;
+}
+
+.asl-scene-compact {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.asl-inset-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  font-family: "Fredoka", sans-serif;
+  font-size: clamp(.68rem, 1.5vw, .82rem);
+  font-weight: 700;
+  color: #382747;
+  line-height: 1.1;
+}
+
+.asl-inset-tag {
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: #7f49c9;
+  color: #ffffff;
+  font-size: .72em;
+  letter-spacing: .03em;
+}
+
+.asl-table-pop {
+  animation: asl-pop .36s cubic-bezier(.22, 1.4, .45, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.asl-more-left {
+  animation: asl-more-left 1.5s ease-in-out infinite;
+}
+
+.asl-more-right {
+  animation: asl-more-right 1.5s ease-in-out infinite;
+}
+
+.asl-tap-burst {
+  animation: asl-tap-burst 1.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.asl-milk-open {
+  animation: asl-milk-open 1.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.asl-milk-fist {
+  animation: asl-milk-fist 1.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.asl-water-hand {
+  animation: asl-water-tap 1.5s ease-in-out infinite;
+}
+
+.asl-juice-hand {
+  animation: asl-juice-j 1.8s ease-in-out infinite;
+}
+
+.asl-cracker-fist {
+  animation: asl-cracker-tap 1.5s ease-in-out infinite;
+}
+
+.asl-cookie-claw {
+  animation: asl-cookie-twist 1.5s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.asl-eat-hand {
+  animation: asl-eat-tap 1.5s ease-in-out infinite;
+}
+
+.asl-drink-hand {
+  animation: asl-drink-tip 1.6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.asl-done-left {
+  animation: asl-done-left 1.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.asl-done-right {
+  animation: asl-done-right 1.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.asl-please-hand {
+  animation: asl-please-circle 1.8s linear infinite;
+}
+
+.asl-soap-hand {
+  animation: asl-soap-rub 1.4s ease-in-out infinite;
+}
+
+.asl-towel-hands {
+  animation: asl-towel-slide 1.5s ease-in-out infinite;
+}
+
+.asl-bowl-left {
+  animation: asl-bowl-left 1.6s ease-in-out infinite;
+}
+
+.asl-bowl-right {
+  animation: asl-bowl-right 1.6s ease-in-out infinite;
+}
+
+.asl-spoon-hand {
+  animation: asl-spoon-scoop 1.6s ease-in-out infinite;
+}
+
+.asl-brush-hand {
+  animation: asl-brush-teeth 1.1s ease-in-out infinite;
+}
+
+.asl-book-left {
+  animation: asl-book-left 1.7s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: right bottom;
+}
+
+.asl-book-right {
+  animation: asl-book-right 1.7s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: left bottom;
+}
+
+.asl-blanket-hands {
+  animation: asl-blanket-pull 1.6s ease-in-out infinite;
+}
+
+.asl-sleep-hand {
+  animation: asl-sleep-glide 1.8s ease-in-out infinite;
+}
+
+.asl-hat-hand {
+  animation: asl-hat-pat 1.4s ease-in-out infinite;
+}
+
+.asl-shirt-hand {
+  animation: asl-shirt-tug 1.4s ease-in-out infinite;
+}
+
+.asl-coat-left {
+  animation: asl-coat-left 1.7s ease-in-out infinite;
+}
+
+.asl-coat-right {
+  animation: asl-coat-right 1.7s ease-in-out infinite;
+}
+
+.asl-dress-left {
+  animation: asl-dress-left 1.6s ease-in-out infinite;
+}
+
+.asl-dress-right {
+  animation: asl-dress-right 1.6s ease-in-out infinite;
+}
+
+.asl-shoes-left {
+  animation: asl-more-left 1.4s ease-in-out infinite;
+}
+
+.asl-shoes-right {
+  animation: asl-more-right 1.4s ease-in-out infinite;
+}
+
+.asl-socks-left {
+  animation: asl-socks-left 1.2s ease-in-out infinite;
+}
+
+.asl-socks-right {
+  animation: asl-socks-right 1.2s ease-in-out infinite;
+}
+
+.asl-pants-hands {
+  animation: asl-pants-pull 1.6s ease-in-out infinite;
+}
+
+.asl-head-hand {
+  animation: asl-head-tap 1.5s ease-in-out infinite;
+}
+
+.asl-point-tap {
+  animation: asl-point-tap 1.4s ease-in-out infinite;
+}
+
+.asl-ear-tug {
+  animation: asl-ear-tug 1.4s ease-in-out infinite;
+}
+
+.asl-hands-brush {
+  animation: asl-soap-rub 1.4s ease-in-out infinite;
+}
+
+.asl-tummy-pat {
+  animation: asl-tummy-pat 1.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.asl-feet-point {
+  animation: asl-feet-point 1.4s ease-in-out infinite;
+}
+
+@keyframes asl-more-left {
+  0%, 100% { transform: translateX(0); }
+  25%, 60% { transform: translateX(13px); }
+  42% { transform: translateX(2px); }
+}
+
+@keyframes asl-more-right {
+  0%, 100% { transform: translateX(0); }
+  25%, 60% { transform: translateX(-13px); }
+  42% { transform: translateX(-2px); }
+}
+
+@keyframes asl-tap-burst {
+  0%, 18%, 35%, 52%, 72%, 100% { opacity: 0; transform: scale(.7); }
+  25%, 60% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes asl-milk-open {
+  0%, 35%, 100% { opacity: 1; transform: scale(1); }
+  50%, 85% { opacity: 0; transform: scale(.86); }
+}
+
+@keyframes asl-milk-fist {
+  0%, 35%, 100% { opacity: 0; transform: scale(1.08); }
+  50%, 85% { opacity: 1; transform: scale(.96); }
+}
+
+@keyframes asl-water-tap {
+  0%, 100% { transform: translateX(0); }
+  25%, 60% { transform: translateX(-14px); }
+  42% { transform: translateX(-3px); }
+}
+
+@keyframes asl-juice-j {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  38% { transform: translate(-2px, 24px) rotate(-10deg); }
+  66% { transform: translate(-18px, 28px) rotate(-26deg); }
+  84% { transform: translate(-24px, 14px) rotate(-36deg); }
+}
+
+@keyframes asl-cracker-tap {
+  0%, 100% { transform: translateY(0); }
+  25%, 60% { transform: translateY(-13px); }
+  42% { transform: translateY(-3px); }
+}
+
+@keyframes asl-cookie-twist {
+  0%, 100% { transform: rotate(-16deg) scaleX(.95); }
+  50% { transform: rotate(16deg) scaleX(1.04); }
+}
+
+@keyframes asl-eat-tap {
+  0%, 100% { transform: translate(0, 0); }
+  25%, 60% { transform: translate(-14px, -6px); }
+  42% { transform: translate(-3px, -1px); }
+}
+
+@keyframes asl-drink-tip {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  45%, 62% { transform: translate(-10px, -16px) rotate(-32deg); }
+}
+
+@keyframes asl-done-left {
+  0%, 100% { transform: rotate(8deg) scaleX(1); }
+  40%, 60% { transform: rotate(-24deg) scaleX(.72); }
+}
+
+@keyframes asl-done-right {
+  0%, 100% { transform: rotate(-8deg) scaleX(1); }
+  40%, 60% { transform: rotate(24deg) scaleX(.72); }
+}
+
+@keyframes asl-please-circle {
+  0% { transform: translate(0, -10px); }
+  25% { transform: translate(11px, 0); }
+  50% { transform: translate(0, 10px); }
+  75% { transform: translate(-11px, 0); }
+  100% { transform: translate(0, -10px); }
+}
+
+@keyframes asl-soap-rub {
+  0%, 100% { transform: translateX(-11px); }
+  50% { transform: translateX(11px); }
+}
+
+@keyframes asl-towel-slide {
+  0%, 100% { transform: translateX(-10px); }
+  50% { transform: translateX(10px); }
+}
+
+@keyframes asl-bowl-left {
+  0%, 100% { transform: translate(8px, 6px); }
+  55% { transform: translate(-10px, -8px); }
+}
+
+@keyframes asl-bowl-right {
+  0%, 100% { transform: translate(-8px, 6px); }
+  55% { transform: translate(10px, -8px); }
+}
+
+@keyframes asl-spoon-scoop {
+  0%, 100% { transform: translate(-8px, 10px) rotate(12deg); }
+  55% { transform: translate(4px, -26px) rotate(-18deg); }
+}
+
+@keyframes asl-brush-teeth {
+  0%, 100% { transform: translateX(-10px); }
+  50% { transform: translateX(6px); }
+}
+
+@keyframes asl-book-left {
+  0%, 18%, 100% { transform: rotate(0deg); }
+  52%, 75% { transform: rotate(-36deg); }
+}
+
+@keyframes asl-book-right {
+  0%, 18%, 100% { transform: rotate(0deg); }
+  52%, 75% { transform: rotate(36deg); }
+}
+
+@keyframes asl-blanket-pull {
+  0%, 100% { transform: translateY(8px); }
+  55% { transform: translateY(-22px); }
+}
+
+@keyframes asl-sleep-glide {
+  0%, 100% { transform: translateY(-10px) scale(1); }
+  65% { transform: translateY(28px) scale(.86); }
+}
+
+@keyframes asl-hat-pat {
+  0%, 100% { transform: translateY(-10px); }
+  25%, 60% { transform: translateY(2px); }
+  42% { transform: translateY(-7px); }
+}
+
+@keyframes asl-shirt-tug {
+  0%, 100% { transform: translateX(0); }
+  25%, 60% { transform: translateX(12px); }
+  42% { transform: translateX(2px); }
+}
+
+@keyframes asl-coat-left {
+  0%, 100% { transform: translate(-10px, -16px); }
+  60% { transform: translate(18px, 16px); }
+}
+
+@keyframes asl-coat-right {
+  0%, 100% { transform: translate(10px, -16px); }
+  60% { transform: translate(-18px, 16px); }
+}
+
+@keyframes asl-dress-left {
+  0%, 100% { transform: translate(6px, -12px); }
+  60% { transform: translate(-14px, 16px); }
+}
+
+@keyframes asl-dress-right {
+  0%, 100% { transform: translate(-6px, -12px); }
+  60% { transform: translate(14px, 16px); }
+}
+
+@keyframes asl-socks-left {
+  0%, 100% { transform: translateY(-9px); }
+  50% { transform: translateY(9px); }
+}
+
+@keyframes asl-socks-right {
+  0%, 100% { transform: translateY(9px); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes asl-pants-pull {
+  0%, 100% { transform: translateY(14px); }
+  60% { transform: translateY(-20px); }
+}
+
+@keyframes asl-head-tap {
+  0%, 100% { transform: translate(0, -4px); }
+  28% { transform: translate(-10px, -4px); }
+  55% { transform: translate(0, 14px); }
+  78% { transform: translate(-10px, 20px); }
+}
+
+@keyframes asl-point-tap {
+  0%, 100% { transform: translateX(0); }
+  25%, 60% { transform: translateX(-11px); }
+  42% { transform: translateX(-2px); }
+}
+
+@keyframes asl-ear-tug {
+  0%, 100% { transform: translate(0, 0); }
+  30%, 65% { transform: translate(-6px, 4px); }
+  48% { transform: translate(0, 0); }
+}
+
+@keyframes asl-tummy-pat {
+  0%, 100% { transform: scale(1) translateY(0); }
+  25%, 60% { transform: scale(.92) translateY(3px); }
+  42% { transform: scale(1) translateY(-2px); }
+}
+
+@keyframes asl-feet-point {
+  0%, 100% { transform: translateY(-4px); }
+  25%, 60% { transform: translateY(12px); }
+  42% { transform: translateY(2px); }
+}
+
+@keyframes asl-cheer {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-8px) scale(1.03); }
+}
+
+@keyframes asl-pulse {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes asl-pop {
+  0% { transform: scale(.55); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes asl-clearable-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes asl-table-slide-away {
+  0% { transform: translateX(0) scale(1); opacity: 1; }
+  100% { transform: translateX(130px) scale(.85); opacity: 0; }
+}
+
+@keyframes asl-wiggle {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  50% { transform: translateX(7px); }
+  75% { transform: translateX(-4px); }
+}
+
+@keyframes asl-confetti-burst {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(var(--burst-x), var(--burst-y)) rotate(var(--spin)) scale(.6); opacity: 0; }
+}
+
+@media (max-height: 700px) {
+  .asl-scene {
+    height: clamp(160px, 34dvh, 240px);
+  }
+  .asl-practice-scene {
+    height: clamp(144px, 30dvh, 210px);
+  }
+  .asl-choice {
+    min-height: clamp(92px, 17dvh, 128px);
+  }
+  .asl-practice-card {
+    min-height: clamp(64px, 11.5dvh, 88px);
+  }
+}
+
+@media (max-width: 520px) {
+  .asl-practice-grid {
+    gap: 6px;
+  }
+  .asl-sign-tip {
+    left: 8px;
+    bottom: 8px;
+    padding: 3px 9px;
+  }
+  html[data-asl-insets="off"] .asl-inset {
+  display: none;
+}
+
+.asl-inset {
+    top: 7px;
+    left: 7px;
+    width: 82px;
+    border-radius: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asl-more-left,
+  .asl-more-right,
+  .asl-tap-burst,
+  .asl-milk-open,
+  .asl-milk-fist,
+  .asl-water-hand,
+  .asl-juice-hand,
+  .asl-cracker-fist,
+  .asl-cookie-claw,
+  .asl-eat-hand,
+  .asl-drink-hand,
+  .asl-done-left,
+  .asl-done-right,
+  .asl-please-hand,
+  .asl-soap-hand,
+  .asl-towel-hands,
+  .asl-bowl-left,
+  .asl-bowl-right,
+  .asl-spoon-hand,
+  .asl-brush-hand,
+  .asl-book-left,
+  .asl-book-right,
+  .asl-blanket-hands,
+  .asl-sleep-hand,
+  .asl-hat-hand,
+  .asl-shirt-hand,
+  .asl-coat-left,
+  .asl-coat-right,
+  .asl-dress-left,
+  .asl-dress-right,
+  .asl-shoes-left,
+  .asl-shoes-right,
+  .asl-socks-left,
+  .asl-socks-right,
+  .asl-pants-hands,
+  .asl-head-hand,
+  .asl-point-tap,
+  .asl-ear-tug,
+  .asl-hands-brush,
+  .asl-tummy-pat,
+  .asl-feet-point,
+  .asl-stage.is-cheering .asl-person,
+  .asl-stage.is-pulsing,
+  .asl-inset.is-pulsing,
+  .asl-table-items.is-clearable,
+  .asl-table-items.is-clearing {
+    animation: none;
+  }
+  .asl-milk-fist {
+    opacity: 0;
+  }
+}

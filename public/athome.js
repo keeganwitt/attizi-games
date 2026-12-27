@@ -1,3 +1,5 @@
+import { renderAslInset } from "./asl.js";
+
 const householdObjects = [
   { id: "soap", label: "Soap", sfx: "bubbles" },
   { id: "water", label: "Water", sfx: "splash" },
@@ -27,6 +29,8 @@ export const athomeRoutines = [
     steps: [
       {
         id: "soap",
+        aslSign: "soap",
+        aslLabel: "Soap",
         promptText: "My hands are muddy! Tap the soap!",
         clip: "athome-step-soap.mp3",
         mood: "happy",
@@ -35,6 +39,8 @@ export const athomeRoutines = [
       },
       {
         id: "water",
+        aslSign: "water",
+        aslLabel: "Water",
         promptText: "Rinse with water! Tap the water!",
         clip: "athome-step-water.mp3",
         mood: "happy",
@@ -43,6 +49,8 @@ export const athomeRoutines = [
       },
       {
         id: "towel",
+        aslSign: "towel",
+        aslLabel: "Towel",
         promptText: "Dry my hands! Tap the towel!",
         clip: "athome-step-towel.mp3",
         mood: "happy",
@@ -62,6 +70,8 @@ export const athomeRoutines = [
     steps: [
       {
         id: "bowl",
+        aslSign: "bowl",
+        aslLabel: "Bowl",
         promptText: "I’m hungry! Tap the bowl!",
         clip: "athome-step-bowl.mp3",
         mood: "happy",
@@ -70,6 +80,8 @@ export const athomeRoutines = [
       },
       {
         id: "spoon",
+        aslSign: "spoon",
+        aslLabel: "Spoon",
         promptText: "Time to eat! Tap the spoon!",
         clip: "athome-step-spoon.mp3",
         mood: "happy",
@@ -78,6 +90,8 @@ export const athomeRoutines = [
       },
       {
         id: "cup",
+        aslSign: "drink",
+        aslLabel: "Drink",
         promptText: "I’m thirsty! Tap the cup!",
         clip: "athome-step-cup.mp3",
         mood: "happy",
@@ -97,6 +111,8 @@ export const athomeRoutines = [
     steps: [
       {
         id: "toothbrush",
+        aslSign: "toothbrush",
+        aslLabel: "Brush teeth",
         promptText: "Brush my teeth! Tap the toothbrush!",
         clip: "athome-step-toothbrush.mp3",
         mood: "happy",
@@ -105,6 +121,8 @@ export const athomeRoutines = [
       },
       {
         id: "book",
+        aslSign: "book",
+        aslLabel: "Book",
         promptText: "Story time! Tap the book!",
         clip: "athome-step-book.mp3",
         mood: "cozy",
@@ -113,6 +131,8 @@ export const athomeRoutines = [
       },
       {
         id: "blanket",
+        aslSign: "blanket",
+        aslLabel: "Blanket",
         promptText: "Time to sleep! Tap the blanket!",
         clip: "athome-step-blanket.mp3",
         mood: "sleeping",
@@ -128,6 +148,8 @@ export const athomeNeedOptions = [
     id: "thirsty",
     mode: "need",
     objectId: "cup",
+    aslSign: "drink",
+    aslLabel: "Drink",
     label: "Cup",
     room: "kitchen",
     promptText: "I’m thirsty! What do I need?",
@@ -143,6 +165,8 @@ export const athomeNeedOptions = [
     id: "sleepy",
     mode: "need",
     objectId: "bed",
+    aslSign: "sleep",
+    aslLabel: "Sleep",
     label: "Bed",
     room: "bedroom",
     promptText: "I’m sleepy! What do I need?",
@@ -158,6 +182,8 @@ export const athomeNeedOptions = [
     id: "muddy",
     mode: "need",
     objectId: "soap",
+    aslSign: "soap",
+    aslLabel: "Soap",
     label: "Soap",
     room: "bathroom",
     promptText: "My hands are muddy! What do I need?",
@@ -173,6 +199,8 @@ export const athomeNeedOptions = [
     id: "hungry",
     mode: "need",
     objectId: "spoon",
+    aslSign: "eat",
+    aslLabel: "Eat",
     label: "Spoon",
     room: "kitchen",
     promptText: "I want to eat! What do I need?",
@@ -188,6 +216,8 @@ export const athomeNeedOptions = [
     id: "teeth",
     mode: "need",
     objectId: "toothbrush",
+    aslSign: "toothbrush",
+    aslLabel: "Brush teeth",
     label: "Toothbrush",
     room: "bathroom",
     promptText: "Time to brush my teeth! What do I need?",
@@ -203,6 +233,8 @@ export const athomeNeedOptions = [
     id: "story",
     mode: "need",
     objectId: "book",
+    aslSign: "book",
+    aslLabel: "Book",
     label: "Book",
     room: "livingroom",
     promptText: "I want to read a story! What do I need?",
@@ -250,15 +282,17 @@ export const athomeNeedArt = `<svg class="athome-card-art" viewBox="0 0 82 82" w
   <text x="46" y="32" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#7c42c4">?</text>
   <circle cx="34" cy="43" r="2.8" fill="#ffffff" stroke="#2d2142" stroke-width="1.8"/>
   <circle cx="29" cy="48" r="2" fill="#ffffff" stroke="#2d2142" stroke-width="1.6"/>
-  <path d="M18 52 L14 43 L23 46 Z" fill="#ffd95e" stroke="#2d2142" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M38 52 L42 43 L33 46 Z" fill="#ffd95e" stroke="#2d2142" stroke-width="2" stroke-linejoin="round"/>
-  <circle cx="28" cy="60" r="14" fill="#be82f2" stroke="#2d2142" stroke-width="2.5"/>
-  <circle cx="23.5" cy="58" r="3" fill="#ffffff" stroke="#2d2142" stroke-width="1.6"/>
-  <circle cx="32.5" cy="58" r="3" fill="#ffffff" stroke="#2d2142" stroke-width="1.6"/>
-  <circle cx="24" cy="57.5" r="1.4" fill="#2d2142"/>
-  <circle cx="33" cy="57.5" r="1.4" fill="#2d2142"/>
-  <ellipse cx="28" cy="63" rx="2.8" ry="1.8" fill="#f8a5c2" stroke="#2d2142" stroke-width="1.4"/>
-  <path d="M24 67 Q28 70 32 67" fill="none" stroke="#2d2142" stroke-width="2" stroke-linecap="round"/>
+  <path d="M18 52 C14 46 15 41 19 41 C22 41 23 45 24 48 Z" fill="#ffd95e" stroke="#4c184c" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M38 52 C42 46 41 41 37 41 C34 41 33 45 32 48 Z" fill="#ffd95e" stroke="#4c184c" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M28 73 C19 73 14 68 14 60 C14 53 18 47 24 46 Q27 40 32 39 Q34 43 32 46 C38 47 42 53 42 60 C42 68 37 73 28 73 Z" fill="#be82f2" stroke="#4c184c" stroke-width="2.4" stroke-linejoin="round"/>
+  <circle cx="23.5" cy="58" r="3.4" fill="#ffffff" stroke="#4c184c" stroke-width="1.6"/>
+  <circle cx="32.5" cy="58" r="3.4" fill="#ffffff" stroke="#4c184c" stroke-width="1.6"/>
+  <circle cx="24" cy="58" r="1.8" fill="#4c184c"/>
+  <circle cx="33" cy="58" r="1.8" fill="#4c184c"/>
+  <ellipse cx="19" cy="63" rx="2.4" ry="1.4" fill="#f79ec0"/>
+  <ellipse cx="37" cy="63" rx="2.4" ry="1.4" fill="#f79ec0"/>
+  <ellipse cx="28" cy="62.5" rx="2.6" ry="1.6" fill="#f8a5c2" stroke="#4c184c" stroke-width="1.3"/>
+  <path d="M24 66.5 Q28 71 32 66.5 Q28 68 24 66.5 Z" fill="#4c184c" stroke="#4c184c" stroke-width="1.2" stroke-linejoin="round"/>
   <path d="M52 51 H68 L66 68 H54 Z" fill="#6cc8f5" stroke="#2d2142" stroke-width="2.4" stroke-linejoin="round"/>
   <path d="M68 55 C74 55 74 64 67 64" fill="none" stroke="#2d2142" stroke-width="2.4" stroke-linecap="round"/>
 </svg>`;
@@ -585,35 +619,31 @@ function roomBackdropSvg(room) {
 function attiziEyesSvg(mood) {
   if (mood === "happy") {
     return `
-      <path d="M148 112 Q160 98 172 112" fill="none" stroke="#2d2142" stroke-width="4.5" stroke-linecap="round"/>
-      <path d="M188 112 Q200 98 212 112" fill="none" stroke="#2d2142" stroke-width="4.5" stroke-linecap="round"/>`;
+      <path d="M148 112 Q160 98 172 112" fill="none" stroke="#4c184c" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M188 112 Q200 98 212 112" fill="none" stroke="#4c184c" stroke-width="4.5" stroke-linecap="round"/>`;
   }
   if (mood === "sleeping") {
     return `
-      <path d="M148 112 Q160 122 172 112" fill="none" stroke="#2d2142" stroke-width="4.2" stroke-linecap="round"/>
-      <path d="M188 112 Q200 122 212 112" fill="none" stroke="#2d2142" stroke-width="4.2" stroke-linecap="round"/>`;
+      <path d="M148 112 Q160 122 172 112" fill="none" stroke="#4c184c" stroke-width="4.2" stroke-linecap="round"/>
+      <path d="M188 112 Q200 122 212 112" fill="none" stroke="#4c184c" stroke-width="4.2" stroke-linecap="round"/>`;
   }
   if (mood === "sleepy") {
     return `
-      <circle cx="160" cy="110" r="13" fill="#ffffff" stroke="#2d2142" stroke-width="3.6"/>
-      <circle cx="200" cy="110" r="13" fill="#ffffff" stroke="#2d2142" stroke-width="3.6"/>
-      <circle cx="161" cy="113" r="6.5" fill="#2d2142"/>
-      <circle cx="201" cy="113" r="6.5" fill="#2d2142"/>
-      <path d="M146 108 H174 C174 96 146 96 146 108 Z" fill="#be82f2" stroke="#2d2142" stroke-width="3"/>
-      <path d="M186 108 H214 C214 96 186 96 186 108 Z" fill="#be82f2" stroke="#2d2142" stroke-width="3"/>`;
+      <circle cx="159" cy="111" r="15" fill="#ffffff" stroke="#4c184c" stroke-width="3.6"/>
+      <circle cx="201" cy="111" r="15" fill="#ffffff" stroke="#4c184c" stroke-width="3.6"/>
+      <circle cx="160" cy="114" r="7.5" fill="#4c184c"/>
+      <circle cx="200" cy="114" r="7.5" fill="#4c184c"/>
+      <path d="M143 108 H175 C175 94 143 94 143 108 Z" fill="#be82f2" stroke="#4c184c" stroke-width="3.2"/>
+      <path d="M185 108 H217 C217 94 185 94 185 108 Z" fill="#be82f2" stroke="#4c184c" stroke-width="3.2"/>`;
   }
-  const brows = mood === "uhoh" || mood === "thirsty"
-    ? `<path d="M146 92 Q158 86 170 90" fill="none" stroke="#2d2142" stroke-width="3.4" stroke-linecap="round"/>
-       <path d="M190 90 Q202 86 214 92" fill="none" stroke="#2d2142" stroke-width="3.4" stroke-linecap="round"/>`
-    : "";
+  const pupilRadius = mood === "uhoh" ? 6.4 : 8.5;
   return `
-    ${brows}
-    <circle cx="160" cy="110" r="13.5" fill="#ffffff" stroke="#2d2142" stroke-width="3.6"/>
-    <circle cx="200" cy="110" r="13.5" fill="#ffffff" stroke="#2d2142" stroke-width="3.6"/>
-    <circle cx="161" cy="111" r="7.5" fill="#2d2142"/>
-    <circle cx="201" cy="111" r="7.5" fill="#2d2142"/>
-    <circle cx="158" cy="107.5" r="2.8" fill="#ffffff"/>
-    <circle cx="198" cy="107.5" r="2.8" fill="#ffffff"/>`;
+    <circle cx="159" cy="111" r="15.5" fill="#ffffff" stroke="#4c184c" stroke-width="3.6"/>
+    <circle cx="201" cy="111" r="15.5" fill="#ffffff" stroke="#4c184c" stroke-width="3.6"/>
+    <circle cx="160" cy="112" r="${pupilRadius}" fill="#4c184c"/>
+    <circle cx="200" cy="112" r="${pupilRadius}" fill="#4c184c"/>
+    <circle cx="156.5" cy="108" r="3" fill="#ffffff"/>
+    <circle cx="196.5" cy="108" r="3" fill="#ffffff"/>`;
 }
 
 function attiziMouthSvg(mood) {
@@ -826,22 +856,28 @@ function sceneSvg({ room, mood, effect }) {
     ${bedHeadboard}
     <g class="athome-attizi">
       <ellipse cx="180" cy="224" rx="58" ry="10" fill="#2d21421c"/>
-      <ellipse cx="152" cy="214" rx="20" ry="12" fill="#be82f2" stroke="#2d2142" stroke-width="3.6"/>
-      <ellipse cx="208" cy="214" rx="20" ry="12" fill="#be82f2" stroke="#2d2142" stroke-width="3.6"/>
-      <path d="M134 156 C114 150 100 144 92 152 C86 158 92 169 104 169 C116 171 128 171 138 168 Z" fill="#be82f2" stroke="#2d2142" stroke-width="3.6" stroke-linejoin="round"/>
-      <path d="M226 156 C246 150 260 144 268 152 C274 158 268 169 256 169 C244 171 232 171 222 168 Z" fill="#be82f2" stroke="#2d2142" stroke-width="3.6" stroke-linejoin="round"/>
-      <circle cx="122" cy="112" r="14" fill="#be82f2" stroke="#2d2142" stroke-width="3.6"/>
-      <circle cx="123" cy="113" r="7.5" fill="#f7a8c4"/>
-      <circle cx="238" cy="112" r="14" fill="#be82f2" stroke="#2d2142" stroke-width="3.6"/>
-      <circle cx="237" cy="113" r="7.5" fill="#f7a8c4"/>
-      <path d="M148 80 C138 70 139 54 148 52 C155 51 158 63 163 72 Z" fill="#ffd95e" stroke="#2d2142" stroke-width="3.4" stroke-linejoin="round"/>
-      <path d="M212 80 C222 70 221 54 212 52 C205 51 202 63 197 72 Z" fill="#ffd95e" stroke="#2d2142" stroke-width="3.4" stroke-linejoin="round"/>
-      <path d="M180 212 C144 212 126 196 126 160 C126 118 140 78 166 72 Q176 54 190 52 Q196 62 192 71 C220 76 234 116 234 160 C234 196 216 212 180 212 Z" fill="#be82f2" stroke="#2d2142" stroke-width="3.8" stroke-linejoin="round"/>
-      <ellipse cx="180" cy="184" rx="34" ry="24" fill="#e2c8ff"/>
-      <ellipse cx="144" cy="132" rx="8.5" ry="5" fill="#f79ec0" opacity="0.82"/>
-      <ellipse cx="216" cy="132" rx="8.5" ry="5" fill="#f79ec0" opacity="0.82"/>
+      <ellipse cx="152" cy="214" rx="19" ry="12" fill="#be82f2" stroke="#4c184c" stroke-width="3.8"/>
+      <path d="M139 213 Q142 208 147 209" fill="none" stroke="#e9d2ff" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="208" cy="214" rx="19" ry="12" fill="#be82f2" stroke="#4c184c" stroke-width="3.8"/>
+      <path d="M195 213 Q198 208 203 209" fill="none" stroke="#e9d2ff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M134 152 C121 151 112 146 105 141 C98 136 92 143 97 150 C90 151 90 159 98 161 C93 166 98 173 106 170 C108 175 116 175 121 170 C127 171 134 170 138 167 Z" fill="#be82f2" stroke="#4c184c" stroke-width="3.6" stroke-linejoin="round"/>
+      <path d="M107 156 Q113 154 119 157" fill="none" stroke="#e9d2ff" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M226 152 C239 151 248 146 255 141 C262 136 268 143 263 150 C270 151 270 159 262 161 C267 166 262 173 254 170 C252 175 244 175 239 170 C233 171 226 170 222 167 Z" fill="#be82f2" stroke="#4c184c" stroke-width="3.6" stroke-linejoin="round"/>
+      <path d="M253 156 Q247 154 241 157" fill="none" stroke="#e9d2ff" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M142 84 C130 74 132 54 143 52 C150 51 153 63 159 73 Z" fill="#ffd95e" stroke="#4c184c" stroke-width="3.6" stroke-linejoin="round"/>
+      <path d="M140 69 Q140 60 145 57" fill="none" stroke="#fff4c4" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M218 84 C230 74 228 54 217 52 C210 51 207 63 201 73 Z" fill="#ffd95e" stroke="#4c184c" stroke-width="3.6" stroke-linejoin="round"/>
+      <path d="M220 69 Q220 60 215 57" fill="none" stroke="#fff4c4" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M180 212 C146 212 128 200 123 182 Q114 178 122 168 C119 156 122 146 126 135 Q111 131 124 118 C126 94 141 78 160 72 Q165 56 181 53 Q177 62 181 66 Q195 55 193 43 Q210 50 207 70 Q206 74 203 76 C220 82 232 95 236 106 Q248 106 239 119 C244 129 245 140 240 150 Q246 164 237 174 C234 196 214 212 180 212 Z" fill="#be82f2" stroke="#4c184c" stroke-width="3.8" stroke-linejoin="round"/>
+      <path d="M136 104 Q142 91 153 84" fill="none" stroke="#e9d2ff" stroke-width="4.2" stroke-linecap="round" opacity="0.9"/>
+      <path d="M186 67 Q196 61 199 54" fill="none" stroke="#e9d2ff" stroke-width="3.6" stroke-linecap="round" opacity="0.9"/>
+      <ellipse cx="180" cy="184" rx="34" ry="23" fill="#e2c8ff"/>
+      <path d="M156 181 Q161 169 175 166" fill="none" stroke="#f5ebff" stroke-width="4.2" stroke-linecap="round" opacity="0.9"/>
+      <ellipse cx="141" cy="133" rx="9" ry="5" fill="#f79ec0" opacity="0.88"/>
+      <ellipse cx="219" cy="133" rx="9" ry="5" fill="#f79ec0" opacity="0.88"/>
       ${attiziEyesSvg(mood)}
-      <ellipse cx="180" cy="129" rx="9" ry="6" fill="#f8a5c2" stroke="#2d2142" stroke-width="3"/>
+      <ellipse cx="180" cy="129" rx="8.5" ry="5.5" fill="#f8a5c2" stroke="#4c184c" stroke-width="2.8"/>
+      <ellipse cx="177.5" cy="127" rx="3" ry="1.4" fill="#ffd9e6"/>
       ${attiziMouthSvg(mood)}
     </g>
     ${sceneOverlaySvg(effect)}
@@ -965,6 +1001,7 @@ export function renderAtHomeRoutineRound(board, {
       <button class="pill repeat-button" type="button"><span class="speaker" aria-hidden="true"></span>Hear it</button>
     </div>
     <div class="athome-scene" data-room="${routine.room}">
+      <div class="athome-asl-slot"></div>
       <div class="athome-confetti" aria-hidden="true"></div>
       <div class="athome-stage" aria-live="polite"></div>
     </div>
@@ -977,6 +1014,7 @@ export function renderAtHomeRoutineRound(board, {
   const dots = board.querySelector(".athome-dots");
   const repeat = board.querySelector(".repeat-button");
   const stage = board.querySelector(".athome-stage");
+  const aslSlot = board.querySelector(".athome-asl-slot");
   const confetti = board.querySelector(".athome-confetti");
   const tray = board.querySelector(".athome-tray");
   const feedback = board.querySelector(".athome-feedback");
@@ -1000,6 +1038,23 @@ export function renderAtHomeRoutineRound(board, {
   }
 
   repeat.addEventListener("click", handleRepeatClick);
+
+  function renderAslCue() {
+    const step = currentStep();
+    if (!step?.aslSign) {
+      aslSlot.innerHTML = "";
+      return;
+    }
+    aslSlot.innerHTML = renderAslInset(step.aslSign, { label: step.aslLabel });
+    const insetButton = aslSlot.querySelector(".asl-inset");
+    insetButton?.addEventListener("click", () => {
+      if (finishing) return;
+      speakCurrentPrompt();
+      insetButton.classList.remove("is-pulsing");
+      void insetButton.offsetWidth;
+      insetButton.classList.add("is-pulsing");
+    });
+  }
 
   function renderStage(mood, effect, cheering = false) {
     stage.innerHTML = sceneSvg({ room: routine.room, mood, effect });
@@ -1070,6 +1125,7 @@ export function renderAtHomeRoutineRound(board, {
       const next = currentStep();
       promptText.textContent = next.promptText;
       feedback.textContent = "";
+      renderAslCue();
       renderTray();
       busy = false;
       speakCurrentPrompt();
@@ -1077,6 +1133,7 @@ export function renderAtHomeRoutineRound(board, {
   }
 
   renderStage(routine.startMood, routine.startCue, false);
+  renderAslCue();
   renderTray();
   board.querySelector("#game-title").focus({ preventScroll: true });
 
@@ -1127,6 +1184,7 @@ export function renderAtHomeNeedRound(board, {
       <button class="pill repeat-button" type="button"><span class="speaker" aria-hidden="true"></span>Hear it</button>
     </div>
     <div class="athome-scene" data-room="${need.room}">
+      <div class="athome-asl-slot">${need.aslSign ? renderAslInset(need.aslSign, { label: need.aslLabel }) : ""}</div>
       <div class="athome-confetti" aria-hidden="true"></div>
       <div class="athome-stage" aria-live="polite"></div>
     </div>
@@ -1149,6 +1207,16 @@ export function renderAtHomeNeedRound(board, {
   }
 
   repeat.addEventListener("click", handleRepeatClick);
+
+  const needAslInset = board.querySelector(".athome-asl-slot .asl-inset");
+  const handleNeedAslClick = () => {
+    if (busy) return;
+    if (readPrompt) readPrompt();
+    needAslInset.classList.remove("is-pulsing");
+    void needAslInset.offsetWidth;
+    needAslInset.classList.add("is-pulsing");
+  };
+  needAslInset?.addEventListener("click", handleNeedAslClick);
 
   function renderStage(mood, effect, cheering = false) {
     stage.innerHTML = sceneSvg({ room: need.room, mood, effect });
@@ -1206,6 +1274,7 @@ export function renderAtHomeNeedRound(board, {
   return () => {
     disposed = true;
     repeat.removeEventListener("click", handleRepeatClick);
+    needAslInset?.removeEventListener("click", handleNeedAslClick);
     for (const id of timers) clearTimeout(id);
     timers.clear();
   };

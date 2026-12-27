@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope);
 const cachePrefix = `attizi:${scope.pathname}:`;
-const appCache = `${cachePrefix}v57`;
+const appCache = `${cachePrefix}v68`;
 const files = [
   "./", "./index.html", "./styles.css", "./app.js", "./rex.js", "./balloons.js",
   "./barnyard.js", "./barnyard.css",
@@ -15,6 +15,7 @@ const files = [
   "./bridge.js", "./bridge.css",
   "./bodyparts.js", "./bodyparts.css",
   "./athome.js", "./athome.css",
+  "./asl.js", "./asl.css",
   "./dinocars.js", "./dinocars.css",
   "./slime.js", "./slime.css",
   "./manifest.webmanifest",
@@ -94,6 +95,19 @@ const files = [
   "./assets/audio/slime/slime-green.mp3", "./assets/audio/slime/slime-purple.mp3", "./assets/audio/slime/slime-orange.mp3",
   "./assets/audio/slime/slime-pink.mp3", "./assets/audio/slime/slime-big.mp3", "./assets/audio/slime/slime-small.mp3",
   "./assets/audio/slime/slime-ew.mp3", "./assets/audio/slime/slime-squish.mp3", "./assets/audio/slime/slime-all-done.mp3",
+  "./assets/audio/asl/asl-ask-cookie.mp3", "./assets/audio/asl/asl-ask-cracker.mp3", "./assets/audio/asl/asl-ask-milk.mp3",
+  "./assets/audio/asl/asl-ask-water.mp3", "./assets/audio/asl/asl-ask-juice.mp3", "./assets/audio/asl/asl-ask-eat.mp3",
+  "./assets/audio/asl/asl-ask-drink.mp3", "./assets/audio/asl/asl-ask-more-cookie.mp3", "./assets/audio/asl/asl-ask-more-cracker.mp3",
+  "./assets/audio/asl/asl-ask-more-milk.mp3", "./assets/audio/asl/asl-ask-more.mp3", "./assets/audio/asl/asl-ask-alldone.mp3",
+  "./assets/audio/asl/asl-yay-cookie.mp3", "./assets/audio/asl/asl-yay-cracker.mp3", "./assets/audio/asl/asl-yay-milk.mp3",
+  "./assets/audio/asl/asl-yay-water.mp3", "./assets/audio/asl/asl-yay-juice.mp3", "./assets/audio/asl/asl-yay-eat.mp3",
+  "./assets/audio/asl/asl-yay-drink.mp3", "./assets/audio/asl/asl-yay-more.mp3", "./assets/audio/asl/asl-yay-alldone.mp3",
+  "./assets/audio/asl/asl-practice-intro.mp3",
+  "./assets/audio/asl/asl-sign-more.mp3", "./assets/audio/asl/asl-sign-milk.mp3", "./assets/audio/asl/asl-sign-water.mp3",
+  "./assets/audio/asl/asl-sign-juice.mp3", "./assets/audio/asl/asl-sign-cracker.mp3", "./assets/audio/asl/asl-sign-cookie.mp3",
+  "./assets/audio/asl/asl-sign-eat.mp3", "./assets/audio/asl/asl-sign-drink.mp3", "./assets/audio/asl/asl-sign-alldone.mp3",
+  "./assets/audio/asl/asl-sign-please.mp3",
+  "./assets/audio/asl/asl-snack-done.mp3", "./assets/audio/asl/asl-practice-done.mp3",
 ];
 
 self.addEventListener("install", (event) => {
