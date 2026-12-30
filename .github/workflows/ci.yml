@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check JavaScript syntax
+        run: |
+          for file in serve.mjs scripts/*.mjs public/*.js; do
+            node --check "$file"
+          done
+      - name: Verify service worker precache manifest
+        run: |
+          node --input-type=module -e '
+            import { existsSync, readFileSync } from "node:fs";
+            import { resolve } from "node:path";
+            import vm from "node:vm";
+
+            const code = readFileSync("public/sw.js", "utf8");
+            const sandbox = {
+              URL,
+              self: {
+                registration: { scope: "https://example.com/" },
+                addEventListener() {},
+              },
+            };
+            vm.runInNewContext(`${code}\nglobalThis.__files = files;`, sandbox);
+            const missing = sandbox.__files
+              .filter((entry) => entry !== "./")
+              .filter((entry) => !existsSync(resolve("public", entry)));
+            if (missing.length > 0) {
+              console.error("Missing precache files:", missing);
+              process.exit(1);
+            }
+            console.log(`Verified ${sandbox.__files.length} service worker precache entries.`);
+          '
+      - name: Prepare native web bundle
+        run: npm run native:prepare
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync:android
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Accept Android SDK licenses
+        run: yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Assemble debug APK
+        working-directory: android
+        run: ./gradlew :app:assembleDebug
+
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run sync:ios
+      - name: Build iOS Simulator app
+        run: |
+          xcodebuild \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -destination "generic/platform=iOS Simulator" \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build
