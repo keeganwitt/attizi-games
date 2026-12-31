@@ -21,7 +21,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Verify commit is latest on main
         run: |
           latest_sha=$(git ls-remote origin refs/heads/main | cut -f1)
@@ -29,13 +29,13 @@ jobs:
             echo "::error::Refusing to deploy stale commit $GITHUB_SHA (main is at $latest_sha)"
             exit 1
           fi
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - name: Prepare site files
         run: |
           sed -i -E "s/cachePrefix}v[0-9]+/cachePrefix}${GITHUB_SHA}/" public/sw.js
           cp LICENSE public/LICENSE
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: public
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment
