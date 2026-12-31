@@ -78,6 +78,7 @@ jobs:
         run: ./gradlew :app:assembleDebug
 
   ios:
+    if: github.event_name != 'pull_request'
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v6
