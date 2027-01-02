@@ -1002,8 +1002,8 @@ function signHandsLayerSvg(signId) {
       <g class="asl-sign-layer asl-sign-more">
         <path class="asl-arrow" d="M150 118 H168 M163 113 L169 118 L163 123" fill="none" stroke="#7f49c9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         <path class="asl-arrow" d="M210 118 H192 M197 113 L191 118 L197 123" fill="none" stroke="#7f49c9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="translate(146 144)"><g class="asl-more-left">${flatOHandSvg(false)}</g></g>
-        <g transform="translate(214 144)"><g class="asl-more-right">${flatOHandSvg(true)}</g></g>
+        <g transform="translate(136 144)"><g class="asl-more-left">${flatOHandSvg(false)}</g></g>
+        <g transform="translate(224 144)"><g class="asl-more-right">${flatOHandSvg(true)}</g></g>
         <g transform="translate(180 144)">
           <g class="asl-tap-burst">
             <line x1="0" y1="-18" x2="0" y2="-26" stroke="#ff9436" stroke-width="3" stroke-linecap="round"/>
@@ -1020,7 +1020,7 @@ function signHandsLayerSvg(signId) {
         <path class="asl-arrow" d="M152 126 Q142 140 152 154" fill="none" stroke="#7f49c9" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
         <path class="asl-arrow" d="M208 126 Q218 140 208 154" fill="none" stroke="#7f49c9" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
         <g transform="translate(180 142)"><g class="asl-milk-open">${openFiveHandSvg(false)}</g></g>
-        <g transform="translate(180 146)"><g class="asl-milk-fist">${fistHandSvg(false)}</g></g>
+        <g transform="translate(180 148)"><g class="asl-milk-fist">${fistHandSvg(false)}</g></g>
       </g>`;
   }
 
@@ -1028,7 +1028,7 @@ function signHandsLayerSvg(signId) {
     return `
       <g class="asl-sign-layer asl-sign-water">
         <path class="asl-arrow" d="M234 98 H216 M221 93 L215 98 L221 103" fill="none" stroke="#3c9be0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="translate(204 106)"><g class="asl-water-hand">${wHandSvg()}</g></g>
+        <g transform="translate(216 106)"><g class="asl-water-hand">${wHandSvg()}</g></g>
         <g transform="translate(182 94)">
           <g class="asl-tap-burst">
             <line x1="-8" y1="0" x2="-15" y2="-4" stroke="#3c9be0" stroke-width="3" stroke-linecap="round"/>
@@ -1043,7 +1043,7 @@ function signHandsLayerSvg(signId) {
       <g class="asl-sign-layer asl-sign-juice">
         <path class="asl-arrow asl-j-path" d="M214 84 V120 C214 134 196 136 192 122" fill="none" stroke="#ef7b2c" stroke-width="3.4" stroke-dasharray="5 4" stroke-linecap="round"/>
         <path class="asl-arrow" d="M188 126 L192 119 L198 124" fill="none" stroke="#ef7b2c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="translate(216 96)"><g class="asl-juice-hand">${jPinkyHandSvg()}</g></g>
+        <g transform="translate(218 92)"><g class="asl-juice-hand">${jPinkyHandSvg()}</g></g>
       </g>`;
   }
 
@@ -1053,7 +1053,7 @@ function signHandsLayerSvg(signId) {
         <path d="M114 136 H178 C184 136 188 132 188 126 V112 H204 V128 C204 144 192 156 176 156 H114 Z" fill="#f5c8a4" stroke="#2d2142" stroke-width="3.2" stroke-linejoin="round"/>
         <circle cx="196" cy="112" r="10" fill="#f5c8a4" stroke="#2d2142" stroke-width="3"/>
         <path class="asl-arrow" d="M218 176 V158 M213 163 L218 157 L223 163" fill="none" stroke="#e07a22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="translate(184 176)"><g class="asl-cracker-fist">${fistHandSvg(false)}</g></g>
+        <g transform="translate(184 182)"><g class="asl-cracker-fist">${fistHandSvg(false)}</g></g>
         <g transform="translate(184 157)">
           <g class="asl-tap-burst">
             <line x1="-14" y1="2" x2="-21" y2="5" stroke="#e07a22" stroke-width="3" stroke-linecap="round"/>
@@ -1069,7 +1069,7 @@ function signHandsLayerSvg(signId) {
         <g transform="translate(178 158)">${flatPalmUpSvg()}</g>
         <path class="asl-arrow" d="M150 116 Q180 102 210 116" fill="none" stroke="#7f49c9" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
         <path class="asl-arrow" d="M155 111 L148 117 L157 119 M205 111 L212 117 L203 119" fill="none" stroke="#7f49c9" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="translate(180 138)"><g class="asl-cookie-claw">${clawCookieHandSvg()}</g></g>
+        <g transform="translate(180 136)"><g class="asl-cookie-claw">${clawCookieHandSvg()}</g></g>
       </g>`;
   }
 
@@ -1077,7 +1077,7 @@ function signHandsLayerSvg(signId) {
     return `
       <g class="asl-sign-layer asl-sign-eat">
         <path class="asl-arrow" d="M226 106 L208 94 M209 101 L207 93 L215 93" fill="none" stroke="#7f49c9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="translate(208 106) rotate(-28)"><g class="asl-eat-hand">${flatOHandSvg(true)}</g></g>
+        <g transform="translate(216 110)"><g class="asl-eat-hand"><g transform="rotate(-28)">${flatOHandSvg(true)}</g></g></g>
         <g transform="translate(186 84)">
           <g class="asl-tap-burst">
             <line x1="6" y1="-8" x2="12" y2="-13" stroke="#ff9436" stroke-width="3" stroke-linecap="round"/>
@@ -1092,7 +1092,7 @@ function signHandsLayerSvg(signId) {
       <g class="asl-sign-layer asl-sign-drink">
         <path class="asl-arrow" d="M228 116 Q232 92 212 82" fill="none" stroke="#3c9be0" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
         <path class="asl-arrow" d="M216 88 L210 81 L219 80" fill="none" stroke="#3c9be0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="translate(206 108)"><g class="asl-drink-hand">${cCupHandSvg(true)}</g></g>
+        <g transform="translate(214 114)"><g class="asl-drink-hand">${cCupHandSvg(true)}</g></g>
       </g>`;
   }
 
@@ -1161,7 +1161,7 @@ function signHandsLayerSvg(signId) {
     return `
       <g class="asl-sign-layer asl-sign-toothbrush">
         <path class="asl-arrow" d="M158 98 H202 M164 94 L157 98 L164 102 M196 94 L203 98 L196 102" fill="none" stroke="#4cc3b5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="translate(202 82)"><g class="asl-brush-hand">${indexBrushHandSvg()}</g></g>
+        <g transform="translate(204 82)"><g class="asl-brush-hand">${indexBrushHandSvg()}</g></g>
       </g>`;
   }
 
@@ -1242,8 +1242,8 @@ function signHandsLayerSvg(signId) {
       <g class="asl-sign-layer asl-sign-shoes">
         <path class="asl-arrow" d="M148 118 H168 M163 113 L169 118 L163 123" fill="none" stroke="#7f49c9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         <path class="asl-arrow" d="M212 118 H192 M197 113 L191 118 L197 123" fill="none" stroke="#7f49c9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="translate(150 148)"><g class="asl-shoes-left">${fistHandSvg(true)}</g></g>
-        <g transform="translate(210 148)"><g class="asl-shoes-right">${fistHandSvg(false)}</g></g>
+        <g transform="translate(144 148)"><g class="asl-shoes-left">${fistHandSvg(true)}</g></g>
+        <g transform="translate(216 148)"><g class="asl-shoes-right">${fistHandSvg(false)}</g></g>
         <g transform="translate(180 146)">
           <g class="asl-tap-burst">
             <line x1="0" y1="-16" x2="0" y2="-24" stroke="#ff9436" stroke-width="3" stroke-linecap="round"/>
@@ -1280,7 +1280,7 @@ function signHandsLayerSvg(signId) {
     return `
       <g class="asl-sign-layer asl-sign-head">
         <path class="asl-arrow" d="M244 46 Q254 64 242 82 M242 74 L241 83 L249 79" fill="none" stroke="#7f49c9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="translate(224 54) rotate(-18)"><g class="asl-head-hand">${flatOHandSvg(true)}</g></g>
+        <g transform="translate(228 54)"><g class="asl-head-hand"><g transform="rotate(-18)">${flatOHandSvg(true)}</g></g></g>
       </g>`;
   }
 
@@ -1288,7 +1288,7 @@ function signHandsLayerSvg(signId) {
     return `
       <g class="asl-sign-layer asl-sign-eyes">
         <path class="asl-arrow" d="M254 58 H236 M242 53 L235 58 L242 63" fill="none" stroke="#3c9be0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="translate(244 63)"><g class="asl-point-tap">${indexBrushHandSvg()}</g></g>
+        <g transform="translate(248 63)"><g class="asl-point-tap">${indexBrushHandSvg()}</g></g>
         <g transform="translate(202 57)">
           <g class="asl-tap-burst">
             <line x1="0" y1="-9" x2="2" y2="-15" stroke="#3c9be0" stroke-width="2.8" stroke-linecap="round"/>
@@ -1302,7 +1302,7 @@ function signHandsLayerSvg(signId) {
     return `
       <g class="asl-sign-layer asl-sign-ears">
         <path class="asl-arrow" d="M254 66 H238 M244 61 L237 66 L244 71" fill="none" stroke="#ef6b9e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="translate(236 70) rotate(160)"><g class="asl-ear-tug">${pinchHandSvg()}</g></g>
+        <g transform="translate(240 68)"><g class="asl-ear-tug"><g transform="rotate(160)">${pinchHandSvg()}</g></g></g>
       </g>`;
   }
 
@@ -1310,7 +1310,7 @@ function signHandsLayerSvg(signId) {
     return `
       <g class="asl-sign-layer asl-sign-nose">
         <path class="asl-arrow" d="M252 66 H234 M240 61 L233 66 L240 71" fill="none" stroke="#ff9436" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="translate(227 70)"><g class="asl-point-tap">${indexBrushHandSvg()}</g></g>
+        <g transform="translate(231 70)"><g class="asl-point-tap">${indexBrushHandSvg()}</g></g>
         <g transform="translate(184 65)">
           <g class="asl-tap-burst">
             <line x1="0" y1="-9" x2="2" y2="-15" stroke="#ff9436" stroke-width="2.8" stroke-linecap="round"/>
@@ -1324,7 +1324,7 @@ function signHandsLayerSvg(signId) {
     return `
       <g class="asl-sign-layer asl-sign-mouth">
         <path class="asl-arrow" d="M252 78 H234 M240 73 L233 78 L240 83" fill="none" stroke="#ef6b78" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="translate(236 81)"><g class="asl-point-tap">${indexBrushHandSvg()}</g></g>
+        <g transform="translate(240 81)"><g class="asl-point-tap">${indexBrushHandSvg()}</g></g>
         <g transform="translate(193 76)">
           <g class="asl-tap-burst">
             <line x1="2" y1="-8" x2="6" y2="-13" stroke="#ef6b78" stroke-width="2.8" stroke-linecap="round"/>
@@ -1469,8 +1469,8 @@ function reactionFxSvg(reaction) {
   if (reaction === "wave") {
     return `
       <g class="asl-table-pop">
-        <g class="asl-done-left" transform="translate(114 96)">${openFiveHandSvg(true)}</g>
-        <g class="asl-done-right" transform="translate(246 96)">${openFiveHandSvg(false)}</g>
+        <g transform="translate(114 96)"><g class="asl-done-left">${openFiveHandSvg(true)}</g></g>
+        <g transform="translate(246 96)"><g class="asl-done-right">${openFiveHandSvg(false)}</g></g>
       </g>`;
   }
   return "";

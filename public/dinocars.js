@@ -114,72 +114,77 @@ function playCarZoom(soundEnabled, activeNodes) {
   if (!ctx) return;
   const now = ctx.currentTime;
 
-  for (const { base, peak, level } of [
-    { base: 92, peak: 260, level: 0.12 },
-    { base: 138, peak: 390, level: 0.08 },
-  ]) {
-    const osc = ctx.createOscillator();
-    const filter = ctx.createBiquadFilter();
-    const gain = ctx.createGain();
-    osc.type = "sawtooth";
-    osc.frequency.setValueAtTime(base, now);
-    osc.frequency.exponentialRampToValueAtTime(base * 1.45, now + 0.16);
-    osc.frequency.exponentialRampToValueAtTime(base * 1.12, now + 0.28);
-    osc.frequency.exponentialRampToValueAtTime(peak, now + 0.88);
-    filter.type = "lowpass";
-    filter.frequency.setValueAtTime(420, now);
-    filter.frequency.exponentialRampToValueAtTime(1500, now + 0.85);
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(level, now + 0.05);
-    gain.gain.setValueAtTime(level * 0.95, now + 0.62);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.96);
-    osc.connect(filter).connect(gain).connect(ctx.destination);
-    trackNode(osc, activeNodes, [filter, gain]);
-    osc.start(now);
-    osc.stop(now + 0.98);
-  }
+  const engineFilter = ctx.createBiquadFilter();
+  engineFilter.type = "lowpass";
+  engineFilter.Q.value = 2.6;
+  engineFilter.frequency.setValueAtTime(280, now);
+  engineFilter.frequency.exponentialRampToValueAtTime(1050, now + 0.18);
+  engineFilter.frequency.exponentialRampToValueAtTime(520, now + 0.27);
+  engineFilter.frequency.exponentialRampToValueAtTime(1850, now + 0.88);
+  engineFilter.frequency.exponentialRampToValueAtTime(420, now + 1.08);
 
-  const whooshLen = Math.floor(ctx.sampleRate * 0.65);
-  const buffer = ctx.createBuffer(1, whooshLen, ctx.sampleRate);
+  const engineGain = ctx.createGain();
+  engineGain.gain.setValueAtTime(0.001, now);
+  engineGain.gain.linearRampToValueAtTime(0.28, now + 0.05);
+  engineGain.gain.setValueAtTime(0.26, now + 0.72);
+  engineGain.gain.exponentialRampToValueAtTime(0.001, now + 1.08);
+
+  const chugLfo = ctx.createOscillator();
+  const chugDepth = ctx.createGain();
+  chugLfo.type = "sine";
+  chugLfo.frequency.setValueAtTime(22, now);
+  chugLfo.frequency.exponentialRampToValueAtTime(48, now + 0.92);
+  chugDepth.gain.setValueAtTime(110, now);
+  chugLfo.connect(chugDepth).connect(engineFilter.frequency);
+  trackNode(chugLfo, activeNodes, [chugDepth]);
+  chugLfo.start(now);
+  chugLfo.stop(now + 1.1);
+
+  engineFilter.connect(engineGain).connect(ctx.destination);
+
+  const voices = [
+    { type: "sawtooth", base: 58, rev: 112, shift: 82, peak: 225, level: 0.45 },
+    { type: "sawtooth", base: 87, rev: 168, shift: 123, peak: 338, level: 0.32 },
+    { type: "triangle", base: 44, rev: 84, shift: 62, peak: 168, level: 0.4 },
+  ];
+  voices.forEach(({ type, base, rev, shift, peak, level }, idx) => {
+    const osc = ctx.createOscillator();
+    const voiceGain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(base, now);
+    osc.frequency.exponentialRampToValueAtTime(rev, now + 0.18);
+    osc.frequency.exponentialRampToValueAtTime(shift, now + 0.27);
+    osc.frequency.exponentialRampToValueAtTime(peak, now + 0.92);
+    osc.frequency.exponentialRampToValueAtTime(peak * 0.78, now + 1.08);
+    voiceGain.gain.setValueAtTime(level, now);
+    osc.connect(voiceGain).connect(engineFilter);
+    trackNode(osc, activeNodes, idx === 0 ? [voiceGain, engineFilter, engineGain] : [voiceGain]);
+    osc.start(now);
+    osc.stop(now + 1.1);
+  });
+
+  const roarLen = Math.floor(ctx.sampleRate * 1.02);
+  const buffer = ctx.createBuffer(1, roarLen, ctx.sampleRate);
   const data = buffer.getChannelData(0);
-  for (let i = 0; i < whooshLen; i++) {
-    const p = i / whooshLen;
+  for (let i = 0; i < roarLen; i++) {
+    const p = i / roarLen;
     data[i] = (Math.random() * 2 - 1) * Math.sin(p * Math.PI);
   }
   const noise = ctx.createBufferSource();
   noise.buffer = buffer;
-  const highpass = ctx.createBiquadFilter();
-  highpass.type = "bandpass";
-  highpass.frequency.setValueAtTime(600, now + 0.25);
-  highpass.frequency.exponentialRampToValueAtTime(2200, now + 0.85);
-  highpass.Q.value = 1.2;
+  const exhaustFilter = ctx.createBiquadFilter();
+  exhaustFilter.type = "bandpass";
+  exhaustFilter.frequency.setValueAtTime(190, now);
+  exhaustFilter.frequency.exponentialRampToValueAtTime(760, now + 0.88);
+  exhaustFilter.Q.value = 1.1;
   const noiseGain = ctx.createGain();
-  noiseGain.gain.setValueAtTime(0.001, now + 0.25);
-  noiseGain.gain.linearRampToValueAtTime(0.11, now + 0.45);
-  noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.9);
-  noise.connect(highpass).connect(noiseGain).connect(ctx.destination);
-  trackNode(noise, activeNodes, [highpass, noiseGain]);
-  noise.start(now + 0.25);
-
-  const notes = [
-    { freq: 523.25, delay: 0.14, dur: 0.11 },
-    { freq: 659.25, delay: 0.24, dur: 0.11 },
-    { freq: 783.99, delay: 0.34, dur: 0.18 },
-  ];
-  for (const { freq, delay, dur } of notes) {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    const t0 = now + delay;
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(freq, t0);
-    gain.gain.setValueAtTime(0.001, t0);
-    gain.gain.linearRampToValueAtTime(0.14, t0 + 0.015);
-    gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-    osc.connect(gain).connect(ctx.destination);
-    trackNode(osc, activeNodes, [gain]);
-    osc.start(t0);
-    osc.stop(t0 + dur + 0.01);
-  }
+  noiseGain.gain.setValueAtTime(0.001, now);
+  noiseGain.gain.linearRampToValueAtTime(0.22, now + 0.08);
+  noiseGain.gain.setValueAtTime(0.18, now + 0.65);
+  noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 1.02);
+  noise.connect(exhaustFilter).connect(noiseGain).connect(ctx.destination);
+  trackNode(noise, activeNodes, [exhaustFilter, noiseGain]);
+  noise.start(now);
 }
 
 function renderDinoSvg(dino) {

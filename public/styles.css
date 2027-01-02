@@ -157,6 +157,24 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.06; font-weight: 600; }
   box-shadow: 0 2px #faf5ff;
   transform: rotate(-55deg);
 }
+.repeat-button,
+.xylophone-replay-btn {
+  border-color: #c5aee8;
+  background: #fbf7ff;
+  box-shadow: 0 3px 0 #d8c6f2;
+}
+.repeat-button .speaker,
+.xylophone-replay-btn .speaker {
+  width: 24px;
+  height: 24px;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none'%3E%3Cpath d='M15.8 11.2C16.2 7.4 13.9 4.2 10.4 4.2C6.6 4.2 4.2 7.4 4.2 11.8C4.2 14.8 5.9 16.9 7 19.1C7.8 20.8 7.7 23.6 10.5 23.9C13.1 24.1 14.6 22 14.3 19.6C14 17.6 15.4 14.6 15.8 11.2Z' fill='%23f5c49d' stroke='%232d2142' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M12.2 10.6C12.2 8.2 10.6 7.1 8.9 7.8C7.4 8.4 7.1 10.5 7.9 12.2C8.6 13.6 10.2 14.1 10.5 15.8C10.8 17.2 9.8 18.4 8.8 18.4' stroke='%232d2142' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M19 10.2Q21.8 14 19 17.8' stroke='%237f49c9' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M22.5 7.4Q26.5 14 22.5 20.6' stroke='%237f49c9' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.repeat-button .speaker::before,
+.repeat-button .speaker::after,
+.xylophone-replay-btn .speaker::before,
+.xylophone-replay-btn .speaker::after {
+  content: none;
+}
 
 .hero {
   min-height: 352px;

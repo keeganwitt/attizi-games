@@ -164,6 +164,7 @@ export function renderSlimeRound(board, {
   let finishing = false;
   let squished = 0;
   let audioCtx;
+  let activeEwVoice;
   let pendingEwTimer;
   let squishOnEnd;
   let frameId;
@@ -209,18 +210,20 @@ export function renderSlimeRound(board, {
   function playSquishSfx(onDone) {
     clearPendingEw();
     if (!isSoundOn()) {
-      pendingEwTimer = schedule(onDone, 320);
+      if (onDone) pendingEwTimer = schedule(onDone, 320);
       return;
     }
-    squishOnEnd = () => {
-      clearPendingEw();
-      pendingEwTimer = schedule(onDone, 120);
-    };
-    squishAudio.addEventListener("ended", squishOnEnd, { once: true });
-    pendingEwTimer = schedule(() => {
-      clearPendingEw();
-      onDone();
-    }, 1050);
+    if (onDone) {
+      squishOnEnd = () => {
+        clearPendingEw();
+        pendingEwTimer = schedule(onDone, 120);
+      };
+      squishAudio.addEventListener("ended", squishOnEnd, { once: true });
+      pendingEwTimer = schedule(() => {
+        clearPendingEw();
+        onDone();
+      }, 1050);
+    }
     try {
       squishAudio.pause();
       squishAudio.currentTime = 0;
@@ -399,8 +402,9 @@ export function renderSlimeRound(board, {
     actor.squished = true;
     button.dataset.squished = "true";
     button.disabled = true;
+    button.tabIndex = -1;
+    button.setAttribute("aria-hidden", "true");
     placeActor(actor);
-    schedule(() => button.remove(), reducedMotion ? 260 : 1050);
 
     squished += 1;
     pips[squished - 1]?.classList.add("is-filled");
@@ -408,23 +412,39 @@ export function renderSlimeRound(board, {
     pipsWrap.setAttribute("aria-label", `${squished} of ${targetCount} slimes squished`);
 
     const isFinal = squished >= targetCount;
+    const ewPlaying = Boolean(activeEwVoice && !activeEwVoice.paused && !activeEwVoice.ended);
+    const shouldEw = !ewPlaying && Math.random() < 1 / 3;
+
     if (isFinal) {
       finishing = true;
       for (const item of field.children) item.disabled = true;
       updateStars(stars, round + 1, total);
-      feedback.textContent = "Eeeeeewwww! You squished them all!";
+      feedback.textContent = shouldEw
+        ? "Eeeeeewwww! You squished them all!"
+        : "Squish! You squished them all!";
+      playSquishSfx(() => {
+        if (shouldEw) {
+          triggerEwBanner(slime.color);
+          activeEwVoice = playClip(ewClip);
+          waitForVoice(activeEwVoice, reducedMotion ? 600 : 1000, advanceRound);
+        } else {
+          waitForVoice(activeEwVoice, reducedMotion ? 450 : 750, advanceRound);
+        }
+      });
     } else {
       const left = targetCount - squished;
-      feedback.textContent = `Eeeeeewwww! ${left} more to squish!`;
-    }
-
-    playSquishSfx(() => {
-      triggerEwBanner(slime.color);
-      const ewVoice = playClip(ewClip);
-      if (isFinal) {
-        waitForVoice(ewVoice, reducedMotion ? 600 : 1000, advanceRound);
+      feedback.textContent = shouldEw
+        ? `Eeeeeewwww! ${left} more to squish!`
+        : `Squish! ${left} more to squish!`;
+      if (shouldEw) {
+        playSquishSfx(() => {
+          triggerEwBanner(slime.color);
+          activeEwVoice = playClip(ewClip);
+        });
+      } else {
+        playSquishSfx();
       }
-    });
+    }
   }
 
   const { width: initW, height: initH } = fieldBounds();

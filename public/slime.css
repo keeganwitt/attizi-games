@@ -185,6 +185,7 @@
 }
 .slime-btn[data-squished="true"] {
   z-index: 1;
+  pointer-events: none;
 }
 .slime-btn:focus-visible {
   outline: 4px solid #7f4ac2;
@@ -246,7 +247,7 @@
   animation: slime-squish-flat 250ms cubic-bezier(.22, 1, .36, 1) forwards;
 }
 .slime-btn[data-squished="true"] .slime-splat {
-  animation: slime-splat-pop 950ms 65ms cubic-bezier(.34, 1.56, .64, 1) forwards;
+  animation: slime-splat-pop 420ms 55ms cubic-bezier(.34, 1.45, .64, 1) forwards;
 }
 .slime-btn.is-wrong .slime-whole {
   animation: slime-boing 480ms ease-in-out;
@@ -313,9 +314,8 @@
 
 @keyframes slime-splat-pop {
   0% { transform: scale(0.35, 0.22); opacity: 0; }
-  25% { transform: scale(1.16, 0.94); opacity: 1; }
-  62% { transform: scale(1.06, 1); opacity: 1; }
-  100% { transform: scale(0.72, 0.72); opacity: 0; }
+  45% { transform: scale(1.18, 0.94); opacity: 0.96; }
+  100% { transform: scale(1.06, 0.92); opacity: 0.88; }
 }
 
 @keyframes slime-drop-fly {
@@ -361,5 +361,12 @@
   .slime-whole,
   .slime-drop {
     animation: none;
+  }
+  .slime-btn[data-squished="true"] .slime-whole {
+    opacity: 0;
+  }
+  .slime-btn[data-squished="true"] .slime-splat {
+    opacity: 0.88;
+    transform: scale(1.06, 0.92);
   }
 }

@@ -376,16 +376,15 @@
   height: 100%;
   display: grid;
   place-items: end center;
-  padding-bottom: 4px;
   transition: transform .16s ease;
 }
 .bridge-gap-cue {
   position: absolute;
-  inset: auto 6% 4px 6%;
-  height: clamp(44px, 8.5dvh, 66px);
+  inset: auto 2px 6% 2px;
+  height: clamp(36px, 7.2dvh, 52px);
   display: grid;
   place-items: center;
-  border-radius: 16px;
+  border-radius: 12px;
   border: 3.5px dashed var(--target-color);
   background: color-mix(in srgb, var(--target-color) 18%, #fffdf8);
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--target-color) 24%, transparent);
@@ -393,7 +392,7 @@
   transition: transform .16s ease, box-shadow .16s ease, opacity .18s ease;
 }
 .bridge-gap[data-hovered="true"] .bridge-gap-cue {
-  transform: scale(1.08);
+  transform: scale(1.06);
   box-shadow: 0 0 0 8px color-mix(in srgb, var(--target-color) 38%, transparent);
 }
 .bridge-gap[data-filled="true"] .bridge-gap-cue,
@@ -401,7 +400,7 @@
   opacity: 0;
 }
 .bridge-gap-color-cue {
-  width: 68%;
+  width: 72%;
   height: 46%;
   border-radius: 999px;
   background: var(--cue);
@@ -409,24 +408,32 @@
   box-shadow: inset 0 3px 0 #ffffff66;
 }
 .bridge-gap-cue-svg {
-  width: clamp(38px, 7.2dvh, 56px);
-  height: clamp(38px, 7.2dvh, 56px);
+  width: clamp(34px, 6.4dvh, 48px);
+  height: clamp(34px, 6.4dvh, 48px);
   display: block;
 }
 
 .bridge-gap-slot {
-  position: relative;
-  width: 92%;
-  display: grid;
-  place-items: center;
+  position: absolute;
+  left: -5px;
+  right: -5px;
+  bottom: 8%;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   z-index: 6;
   transform-origin: center center;
 }
-.bridge-gap-slot .bridge-piece-svg {
+.bridge-gap-slot .bridge-plank-piece {
   width: 100%;
-  max-height: clamp(44px, 8.5dvh, 66px);
-  height: auto;
-  display: block;
+  height: 26px;
+  border-radius: 5px;
+  box-shadow: inset 0 3px 0 #ffffff44, 0 4px 0 var(--piece-shade);
+}
+.bridge-gap-slot .bridge-plank-emblem {
+  width: clamp(36px, 6.8dvh, 48px);
+  height: clamp(36px, 6.8dvh, 48px);
 }
 .bridge-gap[data-filled="true"] .bridge-gap-slot {
   animation: bridge-piece-snap 0.28s cubic-bezier(.22, 1, .36, 1);
@@ -611,55 +618,106 @@
 .bridge-tray {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(10px, 2vw, 18px);
-  padding: clamp(8px, 1.4dvh, 14px);
+  gap: clamp(10px, 2.2vw, 22px);
+  padding: clamp(10px, 1.6dvh, 16px) clamp(12px, 2.2vw, 20px);
   border-radius: 22px;
-  background: #fff9ec;
-  border: 2.5px solid #e7d7b8;
+  background: #f8ecd4;
+  border: 2.5px solid #e0c79c;
 }
 
 .bridge-piece {
-  display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 5px;
-  min-height: clamp(84px, 15dvh, 122px);
-  padding: clamp(8px, 1.4dvh, 12px) 10px;
-  border: 3px solid #2d2142;
-  border-radius: 20px;
-  background: #fffdf8;
-  box-shadow: 0 5px 0 #2d214228;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.6dvh, 14px);
+  min-height: clamp(82px, 14.5dvh, 114px);
+  padding: 12px 6px 6px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  cursor: grab;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  transition: transform .14s ease, box-shadow .14s ease, opacity .18s ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .14s ease, opacity .18s ease;
 }
-.bridge-piece:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 7px 0 #2d214230;
+.bridge-piece:focus-visible {
+  outline: 4px solid var(--purple);
+  outline-offset: 2px;
+}
+.bridge-piece:hover:not(:disabled) .bridge-plank-piece {
+  transform: translateY(-3px);
+  filter: brightness(1.04);
 }
 .bridge-piece:active:not(:disabled),
 .bridge-piece.is-dragging {
   z-index: 30;
-  box-shadow: 0 12px 22px #2d214233;
+  cursor: grabbing;
+}
+.bridge-piece.is-dragging .bridge-plank-piece {
+  box-shadow: inset 0 4px 0 #ffffff55, 0 5px 0 var(--piece-shade), 0 14px 22px #2d21423a;
 }
 .bridge-piece[data-used="true"] {
-  opacity: 0.25;
+  opacity: 0.22;
   transform: scale(0.92);
 }
-.bridge-piece-svg {
-  width: clamp(54px, 10vw, 84px);
-  height: auto;
-  max-height: clamp(46px, 8.8dvh, 72px);
-  display: block;
+
+.bridge-plank-piece {
+  position: relative;
+  width: 100%;
+  max-width: 220px;
+  height: clamp(34px, 5.6dvh, 44px);
+  border-radius: 9px;
+  border: 3px solid #2d2142;
+  background: var(--piece-color);
+  box-shadow: inset 0 4px 0 #ffffff55, 0 5px 0 var(--piece-shade), 0 8px 12px #2d214222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: none;
+  transition: transform .14s ease, box-shadow .14s ease, filter .14s ease;
 }
-.bridge-plank-svg {
-  width: clamp(78px, 15vw, 118px);
+.bridge-plank-piece-shape {
+  background: repeating-linear-gradient(
+    90deg,
+    #d99752 0 26px,
+    #c47f3b 26px 29px
+  );
 }
+.bridge-plank-rivet {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fffdf8;
+  border: 2.2px solid #2d2142;
+  transform: translateY(-50%);
+}
+.bridge-plank-rivet-l { left: 9px; }
+.bridge-plank-rivet-r { right: 9px; }
+
+.bridge-plank-emblem {
+  position: relative;
+  z-index: 2;
+  width: clamp(46px, 8.2dvh, 60px);
+  height: clamp(46px, 8.2dvh, 60px);
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 3px 0 #2d214226);
+}
+.bridge-shape-emblem-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .bridge-piece-label {
   font-family: var(--display);
   font-size: clamp(.92rem, 2.2vw, 1.15rem);
+  font-weight: 700;
   line-height: 1.05;
   color: #2d2142;
   pointer-events: none;

@@ -425,21 +425,21 @@ function shapePathMarkup(kind, fill, stroke, strokeWidth = 5) {
 
 function renderPieceVisual(item, mode) {
   if (mode === "shapes") {
-    return `<svg class="bridge-piece-svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-      <rect x="6" y="10" width="88" height="80" rx="18" fill="#f3d299" stroke="#2d2142" stroke-width="4.5"/>
-      <rect x="11" y="15" width="78" height="70" rx="14" fill="#fae6be"/>
-      ${shapePathMarkup(item.kind, item.color, "#2d2142", 4.5)}
-      <path d="M36 33C40 28 45 27 49 27" stroke="#fffdf8" stroke-width="3.6" stroke-linecap="round" opacity=".6"/>
-    </svg>`;
+    return `<span class="bridge-plank-piece bridge-plank-piece-shape" style="--piece-color:#d99752;--piece-shade:#9e6127" aria-hidden="true">
+      <span class="bridge-plank-rivet bridge-plank-rivet-l"></span>
+      <span class="bridge-plank-emblem">
+        <svg class="bridge-shape-emblem-svg" viewBox="0 0 100 100" fill="none">
+          ${shapePathMarkup(item.kind, item.color, "#2d2142", 5.5)}
+          <path d="M36 33C40 28 45 27 49 27" stroke="#fffdf8" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+        </svg>
+      </span>
+      <span class="bridge-plank-rivet bridge-plank-rivet-r"></span>
+    </span>`;
   }
-  return `<svg class="bridge-piece-svg bridge-plank-svg" viewBox="0 0 120 64" fill="none" aria-hidden="true">
-    <rect x="5" y="12" width="110" height="40" rx="12" fill="${item.shade}" stroke="#2d2142" stroke-width="4.5"/>
-    <rect x="5" y="7" width="110" height="36" rx="12" fill="${item.color}" stroke="#2d2142" stroke-width="4.5"/>
-    <path d="M22 18H98" stroke="#fffdf8" stroke-width="3.5" stroke-linecap="round" opacity=".45"/>
-    <path d="M28 31H84" stroke="#2d2142" stroke-width="2.5" stroke-linecap="round" opacity=".2"/>
-    <circle cx="17" cy="25" r="4.2" fill="#fffdf8" stroke="#2d2142" stroke-width="2.4"/>
-    <circle cx="103" cy="25" r="4.2" fill="#fffdf8" stroke="#2d2142" stroke-width="2.4"/>
-  </svg>`;
+  return `<span class="bridge-plank-piece bridge-plank-piece-color" style="--piece-color:${item.color};--piece-shade:${item.shade}" aria-hidden="true">
+    <span class="bridge-plank-rivet bridge-plank-rivet-l"></span>
+    <span class="bridge-plank-rivet bridge-plank-rivet-r"></span>
+  </span>`;
 }
 
 function renderPromptBadge(answer, mode) {
